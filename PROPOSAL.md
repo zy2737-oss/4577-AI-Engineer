@@ -1,47 +1,56 @@
 # Relay: Capstone Proposal
 
-*A model router for everyday work*
-
-**Team:** The Omnissiah’s Five
+## Choosing a model for a recurring workflow
 
 **Team members:** Haoyang (Polly) Peng, Tianhui Zeng, Zhaojie Yan, Jingrui Zhang, and Zhengyuan Wu
 
-## 1. Vision and motivation
+# 1\. Vision and problem
 
-Relay is a single entry point for AI at work. An employee asks for help in plain language, and Relay chooses a model suited to the request. A routine email summary might go to a smaller model, while a code investigation might need a stronger one. Employees can focus on the work without having to keep up with which models are available or what each one does well.
+Relay’s goal is to let employees ask for help in the tools they already use while their company chooses a model suited to the work. Before changing the model behind a recurring task, an engineering team needs to answer two questions. Which answers would get worse, and how much would it cost to get one right?
 
-## 2. Who it is for
+# 2\. User and buyer
 
-Relay is designed for employees who use AI across their work, from writing and research to technical problem solving. Over time, it could sit behind tools employees already use and choose among models their organization has approved. The goal is to make model selection automatic while balancing output quality, cost, and response time.
+Our first user is an engineer maintaining a financial-report Q\&A feature for analysts. Our buyer hypothesis is that the VP of Engineering who owns the model budget will approve a switch if the engineer can show the effect on accuracy, cost and response time. We will test that hypothesis by asking an engineer and a budget owner to use the prototype report to make a switch-or-keep decision and explain what evidence they still need.
 
-## 3. MVP
+# 3\. MVP and customer journey
 
-One local Python script accepts a plain-language request in the terminal. It demonstrates two tasks: summarizing an email and analyzing a short code snippet. An explicit summary request goes to the cheaper model. Code analysis and unclear requests go to the stronger model. The script makes one model call and shows the selected model, its answer, and the estimated API cost.
+The demo follows one workflow. An analyst gives an AI assistant a report excerpt and asks, “How much did revenue grow from last year?” Some questions take one calculation. Others require finding several figures and combining them. Relay will use examples of both to recommend a model for this workflow.
 
-**Demo scope:** Paste an email and a code question into the same prompt, one at a time. The demo uses a simple rule and one provider. It needs no web app or connection to company systems.
+**Set up.** In a local Streamlit app, the engineer loads a file of report excerpts, questions and expected answers. They set the acceptable quality loss before running the comparison.
 
-## 4. Data
+**Inspect.** The engineer sees the three models side by side and opens a disagreement to see the question, expected answer and each model’s response. The VP sees the proposed switch, correct answers per 100, cost per 1,000 correct answers and response time against the current model.
 
-We will write 24 fictional work requests, split evenly between email summaries and code questions, and define what a good answer must include for each. We will use eight requests to try the prompt and rule, then reserve 16 for evaluation. All emails and code examples will be created for the project.
+**Try it.** The engineer applies the recommendation to one new question in the app. The selected model answers directly. Relay saves the choice for that workflow and can rerun the benchmark when the model or workload changes. [RouteLLM](https://arxiv.org/abs/2406.18665) explores the related question of choosing a model for each incoming request.
 
-## 5. Models and APIs
+# 4\. Data and scoring
 
-**One provider.** We plan to use Claude Haiku 5.5 for routine requests and Claude Sonnet 5.5 for the stronger tier. Each model receives the original request and returns a plain-text answer. Model selection runs in Python and does not require another model call.
+We will use [FinQA](https://github.com/czyssrs/FinQA), a public dataset of expert-written questions about financial reports. We will draw 50 numeric questions from the published training set for development and 300 from the labeled public test set. The two samples will use different source reports. Both sets will include one-step and multi-step questions. We will publish the sampling seed and IDs. Models receive only the question, table and surrounding text. The annotated calculation and answer stay with the scorer.
 
-**Prototype cost.** We will estimate cost from the API’s reported input and output tokens using the provider’s published prices. We will budget up to \$2 for the small benchmark and demo, with input and output limits and no automatic retries.
+A Python scorer will compare the returned value and unit with the published answer after converting equivalent units. Counts must match exactly. For rounded values, the question or answer key sets the required precision. Wrong units, missing answers and malformed responses fail. Two teammates will independently score 30 development outputs with model names hidden, reconcile disagreements and freeze the scoring rules before the final run.
 
-Source: [Anthropic API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+# 5\. Models and API budget
 
-## 6. Evaluation
+A Python runner sends the same prompt and excerpt to Haiku 5.5, Sonnet 5.5 and Opus 5.5 through one Claude API. Opus represents the current premium default. We will save the model IDs, settings, billed tokens, elapsed time and response for every attempt. At 2,000 input and 200 output tokens per call, 350 questions × 3 models would cost about \$6.40 at [standard API prices](https://platform.claude.com/docs/en/about-claude/pricing). We will check usage on the first 10 development questions and set a \$20 spending cap.
 
-Freeze the routing rule, then compare Relay, always Haiku, and always Sonnet on the same 16 held-out requests. Check each summary for the required facts and each code answer for the correct diagnosis and a workable fix. Record how many answers pass and the total API cost for each approach.
+# 6\. Evaluation and switching rule
 
-**Success target:** At least 14 of 16 answers pass, with no more than one additional failure versus always Sonnet and at least 20% lower API cost. If always Haiku clears the same quality bar at lower cost, use it for these tasks and report that routing added no value in this test.
+**What counts as viable?** Our proposed demo standard is at least 90% correct on the 300 held-out questions, with a loss of at most five percentage points versus Opus. We will compare models on the same questions and report results separately for one-step and multi-step work.
 
-## 7. Risks and fallbacks
+**How much does a correct answer cost?** Following [Cost-of-Pass](https://arxiv.org/abs/2504.13359), we divide all billed API spend, including failed attempts, by the number of correct answers. We will show median and 95th-percentile response times and list the one-time benchmark cost separately.
 
-**Task type may not predict difficulty.** Include easy code questions and tricky summaries so the experiment can show where the rule breaks.
+# 7\. Decision, risks and fallbacks
 
-**The examples cover a small slice of work.** Report results separately for each task and avoid drawing conclusions about tasks we did not test.
+Relay will recommend the lowest model tier that clears the quality bar and costs less per correct answer than Opus. To qualify, the lower confidence bound on its accuracy difference from Opus must also be at least −5 percentage points. We will use paired resampling by source report and one-sided 97.5% bounds for the two planned comparisons. If neither cheaper tier qualifies, Relay will explain why. If even Opus misses the accuracy floor, the report will flag the workflow for review.
 
-**The API may be unavailable during the demo.** Save a completed run with the original requests, model choices, outputs, and costs so we can show the results offline.
+| Risk | Fallback |
+| :---- | :---- |
+| Public questions may be familiar to models. | Write 20 fresh variations with changed figures, verify the answers by hand and report this stress test separately. |
+| A near tie leaves the switch uncertain. | Keep the current model when evidence is inconclusive. Show the interval and the cases where the models disagree. |
+| A scoring shortcut hides errors. | Audit percentage and rounding cases during development. Log raw answers alongside scores so a reviewer can inspect each call. |
+| API access or credits run out. | Save each completed call and resume from the last one. Demonstrate the saved run offline and label it as a replay. |
+
+## Build plan and technical appendix
+
+The team can divide the build across five deliverables covering the labeled dataset, the API runner and cost log, the scorer and human audit, the statistical comparison, and the Streamlit report. We will run ten questions end to end, freeze the prompt and scoring plan, then run the held-out set once.
+
+The appendix will include the dataset split, prompt, model versions and rates, scorer rules, human agreement, per-question results and the command to reproduce the report. A completed benchmark and one fresh query are enough to demonstrate the decision from start to finish.
