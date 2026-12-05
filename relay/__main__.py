@@ -16,7 +16,7 @@ def main() -> int:
     live = commands.add_parser("live", help="make billable Claude API calls")
     live.add_argument("--dataset", type=Path, default=DEMO_PATH, help="JSON question array or Relay run")
     live.add_argument("--output", type=Path, required=True, help="new JSON run file")
-    live.add_argument("--limit", type=int, choices=range(1, 11), default=3, help="pilot question limit (default 3)")
+    live.add_argument("--limit", type=int, choices=range(1, 351), default=3, help="pilot question limit (default 3)")
     args = parser.parse_args()
 
     try:

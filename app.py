@@ -1,6 +1,7 @@
 """Launch with python -m streamlit run app.py."""
 
 from pathlib import Path
+import json
 
 import streamlit as st
 
@@ -13,11 +14,17 @@ st.title("Relay")
 st.write("Compare Claude models for financial-report Q&A.")
 
 with st.sidebar:
+    blind_demo = st.toggle("Label-free review demo", value=True)
     uploaded = st.file_uploader("Open a Relay run", type=["json"])
     floor = st.slider("Minimum accuracy (%)", 0, 100, 90)
     loss = st.slider("Maximum loss vs. Opus (percentage points)", 0, 30, 5)
 
 try:
+    raw = uploaded.getvalue() if uploaded else (DEMO_PATH.with_name("blind_demo.json") if blind_demo else DEMO_PATH).read_bytes()
+    if json.loads(raw).get("schema_version") == 2:
+        from relay.review_ui import render
+        render(json.loads(raw))
+        st.stop()
     run = load_run(uploaded.getvalue() if uploaded else DEMO_PATH.read_bytes())
 except (OSError, ValueError, KeyError, TypeError, RecursionError):
     st.error("Upload a valid Relay run JSON file, or clear the upload to see the bundled demo.")

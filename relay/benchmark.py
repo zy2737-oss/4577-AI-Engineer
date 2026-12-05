@@ -24,7 +24,7 @@ UNITS = {
     "count": ("count", Decimal(1)),
     "x": ("multiple", Decimal(1)),
 }
-STEPS = ("One step", "Multi-step")
+STEPS = ("One step", "Multi-step", "Unclassified")
 
 
 def reject_constant(token: str):

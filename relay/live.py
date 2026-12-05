@@ -1,6 +1,7 @@
 """Collect paired, metered Claude API pilot results."""
 
 from dataclasses import asdict
+from types import SimpleNamespace
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -71,12 +72,22 @@ def save_run(path: Path, run: dict):
 
 def collect(dataset: Path, output: Path, limit: int, key: str) -> int:
     data = read_json(dataset.read_bytes())
-    questions = load_questions(data["questions"] if isinstance(data, dict) else data)[:limit]
+    blind = isinstance(data, dict) and data.get("schema_version") == 2
+    if blind:
+        from .review import FIELDS
+        rows = data["questions"]
+        if not rows or any(set(row) != set(FIELDS) or any(not isinstance(row[k], str) or not row[k].strip() for k in FIELDS) for row in rows):
+            raise ValueError("Expected public question fields only")
+        if len({row['id'] for row in rows}) != len(rows):
+            raise ValueError("Duplicate question IDs")
+        questions = [SimpleNamespace(**row) for row in rows[:limit]]
+    else:
+        questions = load_questions(data["questions"] if isinstance(data, dict) else data)[:limit]
     if any(len(question.excerpt) + len(question.question) > 12_000 for question in questions):
         raise ValueError("The pilot supports up to 12,000 characters per question and excerpt")
 
     run = {
-        "schema_version": 1,
+        "schema_version": 2 if blind else 1,
         "mode": "live",
         "settings": {
             "prompt": PROMPT,
@@ -86,7 +97,7 @@ def collect(dataset: Path, output: Path, limit: int, key: str) -> int:
             "max_retries": 0,
             "rates_usd_per_million": MODELS,
         },
-        "questions": [asdict(item) for item in questions],
+        "questions": [vars(item) if blind else asdict(item) for item in questions],
         "attempts": [],
     }
     output.parent.mkdir(parents=True, exist_ok=True)
