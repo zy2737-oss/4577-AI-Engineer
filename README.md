@@ -1,63 +1,42 @@
-# 4577 AI Engineering — Team Repository
+# Relay
 
-Columbia IEOR E4577 section 005, 2026.
+Relay helps engineers decide whether a cheaper model can handle financial-report Q&A at an acceptable quality level. It compares Claude Haiku, Sonnet and Opus on the same questions, using Opus as the current model. Built for Columbia IEOR E4577.
 
-Project topic and proposal: pending team agreement.
+[Project proposal](PROPOSAL.md) · [December 5 checkpoint status](docs/intermediate-status.md)
 
-## Week 1 setup
+## Run the demo
 
-Prerequisites: Python 3.11+, Git, Google Cloud CLI, and access to the course Google Cloud project and credits.
+From the repository root, with Python 3.11 or newer:
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-cp .env.example .env
+python -m pip install -r requirements-relay.txt
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-For the exact dependency versions verified on the setup Mac, install `requirements.lock.txt` instead of `requirements.txt`.
+Open [Relay on localhost](http://localhost:8501). The app loads ten fictional report questions and 30 scripted responses with simulated token counts and timings. It runs the scorer and calculates the comparison locally, without credentials or API calls. For a dependency-free terminal demo, run `python3 -m relay demo` with Python 3.11 or newer.
 
-On this Mac, Python 3.11 is also available at `/Users/jerryyan/miniconda3/bin/python`.
-The local Google Cloud CLI is installed under `.tools/google-cloud-sdk` (ignored by Git).
-On other machines, follow [Google's CLI installation instructions](https://cloud.google.com/sdk/docs/install).
+1. Compare correct answers per 100, cost per 1,000 correct answers, and median and p95 latency.
+2. Under **Inspect answers**, open a disagreement and compare the expected value and unit with each raw response.
+3. Raise **Minimum accuracy** from 90% to 95% to see the pilot decision change from trying Sonnet to reviewing the workflow.
 
-From the repository root, activate both Python and the local CLI:
+## What works today
+
+- The scorer checks both value and unit. It normalizes equivalent USD denominations and percent/basis-point values, checks counts exactly, and uses the answer key's decimal precision when specified. Percentage-point changes have their own unit.
+- The report compares paired questions, shows results by question type and counts wrong or malformed responses as failures. Cost per 1,000 correct divides known API cost by the number of correct answers and scales by 1,000. It is unavailable for a model with zero correct answers or missing usage records.
+- The pilot decision uses the observed accuracy floor, allowed loss versus Opus and cost per correct answer. The demo's values illustrate the decision rule. Report-level confidence bounds and held-out FinQA results are planned for the final milestone.
+
+## Collect a live pilot
+
+Set `ANTHROPIC_API_KEY` in your shell or in a local `.env` file. Then run:
 
 ```bash
-source scripts/activate.sh
-gcloud --version
+python -m relay live --limit 3 --output runs/pilot.json
 ```
 
-Redeem the **course** credits using the instructor's link. Then fill in `.env` with your actual course Project ID, region, and a Gemini model ID available in that project. Do not commit `.env` or credentials.
+This sends the first three demo questions to each of the three Claude models, for up to nine billable calls. It sends the excerpt and question, while the answer key stays local. The runner writes a snapshot after each call with the raw answer, model ID, usage, estimated cost and elapsed time. An API error stops the pilot and preserves the partial snapshot. Open the resulting JSON via **Open a Relay run**. Each run requires a fresh output filename.
 
-Authenticate in the browser with the account that has access to the course project:
+Use `--dataset path/to/questions.json` for a JSON array that follows the fields under `questions` in [the bundled run](relay/demo.json). The pilot accepts up to ten questions per run and uses the same prompt, effort and output limit for all three models. Standard rates are taken from [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing). Live access has yet to be verified with the team's Claude account.
 
-```bash
-gcloud auth login
-gcloud auth application-default login
-```
-
-Replace `YOUR-PROJECT-ID` below with that same course Project ID:
-
-```bash
-gcloud config set project YOUR-PROJECT-ID
-gcloud services enable aiplatform.googleapis.com --project YOUR-PROJECT-ID
-gcloud auth application-default set-quota-project YOUR-PROJECT-ID
-python 01-introduction-to-ai-engineering/test_setup.py --check-only
-python 01-introduction-to-ai-engineering/test_setup.py
-```
-
-The final command makes a **real, potentially billable API request**. Week 1 model access passes only when it prints a nonempty model response followed by `PASS`. The local check alone does not verify API enablement, billing, permissions, model availability, or live inference.
-
-## Status (2026-11-07)
-
-- Team repository created. Collaborators include `ciro-greco`, `thevoid12`, `mike10wu`, `tianazeng`, and `zy2737-oss` (verified through GitHub).
-- Local setup verification is documented in [docs/week1-status.md](docs/week1-status.md).
-- Course credits, project selection, browser authentication, Vertex AI enablement, and a real model response remain unverified.
-
-## Provenance
-
-Requirements come from the [2026 course syllabus](https://github.com/ciro-greco/AI-engineering-and-applications-IEORE4577-005/blob/main/SYLLABUS-2026.md).
-At inspection on 2026-11-07, the official Week 1 directory contained only a lecture PDF; the README and `test_setup.py` referenced by the syllabus were absent.
-This repository's requirements, activation helper, and smoke-check script are team setup files, not copies of instructor-provided code.
-The smoke check follows the [Google Gen AI SDK](https://github.com/googleapis/python-genai) client interface.
+[Week 1 Vertex AI setup](docs/week1-setup.md) is available for the separate course exercise.

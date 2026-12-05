@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "settings": {
+    "provenance": "Fictional source reports, scripted responses, simulated usage and latency."
+  },
+  "questions": [
+    {
+      "id": "demo-01",
+      "report_id": "alder",
+      "steps": "One step",
+      "excerpt": "Alder Retail. Revenue was USD 120 million in 2025 and USD 100 million in 2024.",
+      "question": "By what percent did revenue increase from 2024 to 2025?",
+      "value": "20",
+      "unit": "%",
+      "decimals": null
+    },
+    {
+      "id": "demo-02",
+      "report_id": "alder",
+      "steps": "Multi-step",
+      "excerpt": "Alder Retail. All figures are USD millions. 2025 net sales: 120. Product cost: 63. Freight-in: 12. Both costs are included in cost of sales.",
+      "question": "What was 2025 gross profit after product cost and freight-in?",
+      "value": "45",
+      "unit": "USD million",
+      "decimals": null
+    },
+    {
+      "id": "demo-03",
+      "report_id": "birch",
+      "steps": "Multi-step",
+      "excerpt": "Birch Equipment. 2025 revenue was USD 247 million. Pretax income was USD 41 million and tax expense was USD 10 million.",
+      "question": "What was net income as a percentage of revenue? Round to one decimal place.",
+      "value": "12.6",
+      "unit": "%",
+      "decimals": 1
+    },
+    {
+      "id": "demo-04",
+      "report_id": "cedar",
+      "steps": "One step",
+      "excerpt": "Cedar Stores. At fiscal year-end 2025 the group operated 183 stores, up from 176 at the previous year-end.",
+      "question": "How many stores did the group operate at fiscal year-end 2025?",
+      "value": "183",
+      "unit": "count",
+      "decimals": null
+    },
+    {
+      "id": "demo-05",
+      "report_id": "dogwood",
+      "steps": "Multi-step",
+      "excerpt": "Dogwood Power. All figures are USD millions. Long-term debt: 220. Short-term debt: 80. Common equity: 175. Preferred equity: 25.",
+      "question": "What was total debt divided by total equity, expressed as a multiple?",
+      "value": "1.5",
+      "unit": "x",
+      "decimals": null
+    },
+    {
+      "id": "demo-06",
+      "report_id": "elm",
+      "steps": "One step",
+      "excerpt": "Elm Foods. Operating cash flow was USD 74 million and cash capital expenditure was USD 39 million.",
+      "question": "What was free cash flow, defined as operating cash flow less capital expenditure?",
+      "value": "35",
+      "unit": "USD million",
+      "decimals": null
+    },
+    {
+      "id": "demo-07",
+      "report_id": "elm",
+      "steps": "One step",
+      "excerpt": "Elm Foods. Interest expense was USD 10 million in 2025 and USD 14 million in 2024.",
+      "question": "What was the signed change in interest expense from 2024 to 2025?",
+      "value": "-4",
+      "unit": "USD million",
+      "decimals": null
+    },
+    {
+      "id": "demo-08",
+      "report_id": "fir",
+      "steps": "Multi-step",
+      "excerpt": "Fir Software reports USD 90 million of domestic revenue and USD 60 million of international revenue. Together these make up all revenue.",
+      "question": "What share of total revenue was international, as a percentage?",
+      "value": "40",
+      "unit": "%",
+      "decimals": null
+    },
+    {
+      "id": "demo-09",
+      "report_id": "fir",
+      "steps": "One step",
+      "excerpt": "Fir Software. Operating expenses totaled USD 41.7 million in 2025 and USD 37.5 million in 2024.",
+      "question": "By how many millions of dollars did operating expenses increase?",
+      "value": "4.2",
+      "unit": "USD million",
+      "decimals": null
+    },
+    {
+      "id": "demo-10",
+      "report_id": "grove",
+      "steps": "One step",
+      "excerpt": "Grove Transport. Operating margin was 17.4% in 2025 and 19.0% in 2024.",
+      "question": "What was the signed change in operating margin in percentage points?",
+      "value": "-1.6",
+      "unit": "pp",
+      "decimals": null
+    }
+  ],
+  "attempts": [
+    {
+      "question_id": "demo-01",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 2000, \"unit\": \"bp\"}",
+      "elapsed_ms": 383,
+      "input_tokens": 193,
+      "output_tokens": 34,
+      "cost_usd": 3.63e-05
+    },
+    {
+      "question_id": "demo-01",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 20, \"unit\": \"%\"}",
+      "elapsed_ms": 812,
+      "input_tokens": 193,
+      "output_tokens": 49,
+      "cost_usd": 0.000876
+    },
+    {
+      "question_id": "demo-01",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 20, \"unit\": \"%\"}",
+      "elapsed_ms": 1271,
+      "input_tokens": 193,
+      "output_tokens": 64,
+      "cost_usd": 0.002052
+    },
+    {
+      "question_id": "demo-02",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 57, \"unit\": \"USD million\"}",
+      "elapsed_ms": 406,
+      "input_tokens": 196,
+      "output_tokens": 38,
+      "cost_usd": 3.86e-05
+    },
+    {
+      "question_id": "demo-02",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 45000, \"unit\": \"USD thousand\"}",
+      "elapsed_ms": 844,
+      "input_tokens": 196,
+      "output_tokens": 53,
+      "cost_usd": 0.000922
+    },
+    {
+      "question_id": "demo-02",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 45, \"unit\": \"USD million\"}",
+      "elapsed_ms": 1312,
+      "input_tokens": 196,
+      "output_tokens": 68,
+      "cost_usd": 0.002144
+    },
+    {
+      "question_id": "demo-03",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 12.6, \"unit\": \"count\"}",
+      "elapsed_ms": 429,
+      "input_tokens": 199,
+      "output_tokens": 42,
+      "cost_usd": 4.09e-05
+    },
+    {
+      "question_id": "demo-03",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 12.55, \"unit\": \"%\"}",
+      "elapsed_ms": 876,
+      "input_tokens": 199,
+      "output_tokens": 57,
+      "cost_usd": 0.000968
+    },
+    {
+      "question_id": "demo-03",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 12.6, \"unit\": \"%\"}",
+      "elapsed_ms": 1353,
+      "input_tokens": 199,
+      "output_tokens": 72,
+      "cost_usd": 0.002236
+    },
+    {
+      "question_id": "demo-04",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 183, \"unit\": \"count\"}",
+      "elapsed_ms": 452,
+      "input_tokens": 202,
+      "output_tokens": 30,
+      "cost_usd": 3.52e-05
+    },
+    {
+      "question_id": "demo-04",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 183, \"unit\": \"count\"}",
+      "elapsed_ms": 908,
+      "input_tokens": 202,
+      "output_tokens": 45,
+      "cost_usd": 0.000854
+    },
+    {
+      "question_id": "demo-04",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 183, \"unit\": \"count\"}",
+      "elapsed_ms": 1394,
+      "input_tokens": 202,
+      "output_tokens": 60,
+      "cost_usd": 0.002008
+    },
+    {
+      "question_id": "demo-05",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 1.5, \"unit\": \"x\"}",
+      "elapsed_ms": 475,
+      "input_tokens": 205,
+      "output_tokens": 34,
+      "cost_usd": 3.75e-05
+    },
+    {
+      "question_id": "demo-05",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 1.5, \"unit\": \"x\"}",
+      "elapsed_ms": 940,
+      "input_tokens": 205,
+      "output_tokens": 49,
+      "cost_usd": 0.0009
+    },
+    {
+      "question_id": "demo-05",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 1.5, \"unit\": \"x\"}",
+      "elapsed_ms": 1435,
+      "input_tokens": 205,
+      "output_tokens": 64,
+      "cost_usd": 0.0021
+    },
+    {
+      "question_id": "demo-06",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 35000000, \"unit\": \"USD\"}",
+      "elapsed_ms": 498,
+      "input_tokens": 208,
+      "output_tokens": 38,
+      "cost_usd": 3.98e-05
+    },
+    {
+      "question_id": "demo-06",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 35, \"unit\": \"USD million\"}",
+      "elapsed_ms": 972,
+      "input_tokens": 208,
+      "output_tokens": 53,
+      "cost_usd": 0.000946
+    },
+    {
+      "question_id": "demo-06",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 35, \"unit\": \"USD million\"}",
+      "elapsed_ms": 1476,
+      "input_tokens": 208,
+      "output_tokens": 68,
+      "cost_usd": 0.002192
+    },
+    {
+      "question_id": "demo-07",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 4, \"unit\": \"USD million\"}",
+      "elapsed_ms": 521,
+      "input_tokens": 211,
+      "output_tokens": 42,
+      "cost_usd": 4.21e-05
+    },
+    {
+      "question_id": "demo-07",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": -4, \"unit\": \"USD million\"}",
+      "elapsed_ms": 1004,
+      "input_tokens": 211,
+      "output_tokens": 57,
+      "cost_usd": 0.000992
+    },
+    {
+      "question_id": "demo-07",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": -4000, \"unit\": \"USD thousand\"}",
+      "elapsed_ms": 1517,
+      "input_tokens": 211,
+      "output_tokens": 72,
+      "cost_usd": 0.002284
+    },
+    {
+      "question_id": "demo-08",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 40, \"unit\": \"%\"}",
+      "elapsed_ms": 544,
+      "input_tokens": 214,
+      "output_tokens": 30,
+      "cost_usd": 3.64e-05
+    },
+    {
+      "question_id": "demo-08",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "International revenue was 40% of total.",
+      "elapsed_ms": 1036,
+      "input_tokens": 214,
+      "output_tokens": 45,
+      "cost_usd": 0.000878
+    },
+    {
+      "question_id": "demo-08",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 40, \"unit\": \"%\"}",
+      "elapsed_ms": 1558,
+      "input_tokens": 214,
+      "output_tokens": 60,
+      "cost_usd": 0.002056
+    },
+    {
+      "question_id": "demo-09",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": 4.2, \"unit\": \"USD million\"}",
+      "elapsed_ms": 567,
+      "input_tokens": 217,
+      "output_tokens": 34,
+      "cost_usd": 3.87e-05
+    },
+    {
+      "question_id": "demo-09",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": 4.2, \"unit\": \"USD million\"}",
+      "elapsed_ms": 1068,
+      "input_tokens": 217,
+      "output_tokens": 49,
+      "cost_usd": 0.000924
+    },
+    {
+      "question_id": "demo-09",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": 4200000, \"unit\": \"USD\"}",
+      "elapsed_ms": 1599,
+      "input_tokens": 217,
+      "output_tokens": 64,
+      "cost_usd": 0.002148
+    },
+    {
+      "question_id": "demo-10",
+      "tier": "Haiku",
+      "model_id": "claude-haiku-5-5",
+      "response": "{\"value\": -1.6, \"unit\": \"pp\"}",
+      "elapsed_ms": 590,
+      "input_tokens": 220,
+      "output_tokens": 38,
+      "cost_usd": 4.1e-05
+    },
+    {
+      "question_id": "demo-10",
+      "tier": "Sonnet",
+      "model_id": "claude-sonnet-5-5",
+      "response": "{\"value\": -1.6, \"unit\": \"pp\"}",
+      "elapsed_ms": 1100,
+      "input_tokens": 220,
+      "output_tokens": 53,
+      "cost_usd": 0.00097
+    },
+    {
+      "question_id": "demo-10",
+      "tier": "Opus",
+      "model_id": "claude-opus-5-5",
+      "response": "{\"value\": -1.6, \"unit\": \"%\"}",
+      "elapsed_ms": 1640,
+      "input_tokens": 220,
+      "output_tokens": 68,
+      "cost_usd": 0.00224
+    }
+  ]
+}
