@@ -16,9 +16,9 @@ Our first user is an engineer maintaining a financial-report Q\&A feature for an
 
 The demo follows one workflow. An analyst gives an AI assistant a report excerpt and asks, “How much did revenue grow from last year?” Some questions take one calculation. Others require finding several figures and combining them. Relay will use examples of both to recommend a model for this workflow.
 
-**Set up.** In a local Streamlit app, the engineer loads a file of report excerpts, questions and expected answers. They set the acceptable quality loss before running the comparison.
+**Set up.** In a local Streamlit app, the engineer loads a file of report excerpts and questions. They set the acceptable quality loss before running the comparison.
 
-**Inspect.** The engineer sees the three models side by side and opens a disagreement to see the question, expected answer and each model’s response. The VP sees the proposed switch, correct answers per 100, cost per 1,000 correct answers and response time against the current model.
+**Inspect.** A reviewer independently checks disagreements and a random sample of matching answers against the report. After locking those judgments, the engineer can compare the named models side by side. The VP sees the proposed switch, correct answers per 100, cost per 1,000 correct answers and response time against the current model.
 
 **Try it.** The engineer applies the recommendation to one new question in the app. The selected model answers directly. Relay saves the choice for that workflow and can rerun the benchmark when the model or workload changes. [RouteLLM](https://arxiv.org/abs/2406.18665) explores the related question of choosing a model for each incoming request.
 
@@ -26,21 +26,21 @@ The demo follows one workflow. An analyst gives an AI assistant a report excerpt
 
 We will use [FinQA](https://github.com/czyssrs/FinQA), a public dataset of expert-written questions about financial reports. We will draw 50 numeric questions from the published training set for development and 300 from the labeled public test set. The two samples will use different source reports. Both sets will include one-step and multi-step questions. We will publish the sampling seed and IDs. Models receive only the question, table and surrounding text. The annotated calculation and answer stay with the scorer.
 
-A Python scorer will compare the returned value and unit with the published answer after converting equivalent units. Counts must match exactly. For rounded values, the question or answer key sets the required precision. Wrong units, missing answers and malformed responses fail. Two teammates will independently score 30 development outputs with model names hidden, reconcile disagreements and freeze the scoring rules before the final run.
+A Python scorer will compare the returned value and unit with an independently reviewed answer after converting equivalent units. The published key is available for a separate post-lock check. Counts must match exactly. For rounded values, the reviewer records a tolerance based on the source precision. Wrong units, missing answers and malformed responses fail. Two teammates will independently score 30 development outputs with model names hidden, reconcile disagreements and freeze the scoring rules before the final run.
 
 # 5\. Models and API budget
 
-A Python runner sends the same prompt and excerpt to Haiku 5.5, Sonnet 5.5 and Opus 5.5 through one Claude API. Opus represents the current premium default. We will save the model IDs, settings, billed tokens, elapsed time and response for every attempt. At 2,000 input and 200 output tokens per call, 350 questions × 3 models would cost about \$6.40 at [standard API prices](https://platform.claude.com/docs/en/about-claude/pricing). We will check usage on the first 10 development questions and set a \$20 spending cap.
+A Python runner sends the same prompt and excerpt to GPT-5.6 Luna, Terra and Sol through the OpenAI Responses API. Sol is the premium reference. We record model IDs, settings, usage, elapsed time and responses. At 2,000 uncached input and 200 total output tokens per call, 350 questions across three models would cost about $8.06 at the listed standard rates. The local budget is $20. The five-question classroom pilot provides an initial cost check. [Standard pricing](https://developers.openai.com/api/docs/pricing)
 
 # 6\. Evaluation and switching rule
 
-**What counts as viable?** Our proposed demo standard is at least 90% correct on the 300 held-out questions, with a loss of at most five percentage points versus Opus. We will compare models on the same questions and report results separately for one-step and multi-step work.
+**What counts as viable?** Our proposed demo standard is at least 90% correct on the 300 held-out questions, with a loss of at most five percentage points versus Sol. We will compare models on the same questions and report results separately for one-step and multi-step work.
 
 **How much does a correct answer cost?** Following [Cost-of-Pass](https://arxiv.org/abs/2504.13359), we divide all billed API spend, including failed attempts, by the number of correct answers. We will show median and 95th-percentile response times and list the one-time benchmark cost separately.
 
 # 7\. Decision, risks and fallbacks
 
-Relay will recommend the lowest model tier that clears the quality bar and costs less per correct answer than Opus. To qualify, the lower confidence bound on its accuracy difference from Opus must also be at least −5 percentage points. We will use paired resampling by source report and one-sided 97.5% bounds for the two planned comparisons. If neither cheaper tier qualifies, Relay will explain why. If even Opus misses the accuracy floor, the report will flag the workflow for review.
+Relay will recommend the lowest model tier that clears the quality bar and costs less per correct answer than Sol. To qualify, the lower confidence bound on its accuracy difference from Sol must also be at least −5 percentage points. We will use paired resampling by source report and one-sided 97.5% bounds for the two planned comparisons. If neither cheaper tier qualifies, Relay will explain why. If even Sol misses the accuracy floor, the report will flag the workflow for review.
 
 | Risk | Fallback |
 | :---- | :---- |

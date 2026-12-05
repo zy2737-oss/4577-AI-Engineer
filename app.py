@@ -1,39 +1,55 @@
-"""Launch with python -m streamlit run app.py."""
-
+"""Start with python -m streamlit run app.py."""
 from pathlib import Path
 import json
-
 import streamlit as st
-
-from relay.benchmark import BASELINE, MODELS, STEPS, compare, load_run, suggest
+from relay.benchmark import STEPS, compare, load_run, suggest
+from relay.models import tiers_for
+from relay.review_ui import render
+from relay.workspace import setup, fresh_question
+from relay.live import RUNS
 
 DEMO_PATH = Path(__file__).parent / "relay" / "demo.json"
-
 st.set_page_config(page_title="Relay | Model evaluation", layout="wide")
 st.title("Relay")
-st.write("Compare Claude models for financial-report Q&A.")
-
-with st.sidebar:
-    blind_demo = st.toggle("Label-free review demo", value=True)
-    uploaded = st.file_uploader("Open a Relay run", type=["json"])
-    floor = st.slider("Minimum accuracy (%)", 0, 100, 90)
-    loss = st.slider("Maximum loss vs. Opus (percentage points)", 0, 30, 5)
-
+st.write("Which model can answer your financial-report questions at the lowest cost per correct answer?")
+mode = st.sidebar.radio("Workspace", ["Free demo", "OpenAI comparison", "Saved comparison", "Try a new question"])
 try:
-    raw = uploaded.getvalue() if uploaded else (DEMO_PATH.with_name("blind_demo.json") if blind_demo else DEMO_PATH).read_bytes()
+    if mode == "Try a new question":
+        fresh_question()
+        st.stop()
+    if mode == "OpenAI comparison":
+        render(setup())
+        st.stop()
+    if mode == "Free demo":
+        preview = st.sidebar.radio("Demo view", ["Review anonymous answers", "See a finished example"])
+        raw = (DEMO_PATH.with_name("blind_demo.json") if preview.startswith("Review") else DEMO_PATH).read_bytes()
+    else:
+        uploaded = st.file_uploader("Open a saved Relay run", type=["json"])
+        files = sorted(RUNS.glob("comparison-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if uploaded:
+            raw = uploaded.getvalue()
+        elif files:
+            saved = st.selectbox("Saved on this computer", files, format_func=lambda p:p.stem)
+            raw = saved.read_bytes()
+        else:
+            st.info("Start a comparison or open a previously exported run.")
+            st.stop()
     if json.loads(raw).get("schema_version") == 2:
-        from relay.review_ui import render
         render(json.loads(raw))
         st.stop()
-    run = load_run(uploaded.getvalue() if uploaded else DEMO_PATH.read_bytes())
-except (OSError, ValueError, KeyError, TypeError, RecursionError):
-    st.error("Upload a valid Relay run JSON file, or clear the upload to see the bundled demo.")
+    run = load_run(raw)
+    tiers = tiers_for(run.attempts)
+    reference = tiers[-1]
+except (OSError, ValueError, RuntimeError, KeyError, TypeError, RecursionError) as exc:
+    st.error(str(exc))
     st.stop()
+floor = st.sidebar.slider("Minimum accuracy (%)", 0, 100, 90)
+loss = st.sidebar.slider("Maximum loss vs. reference (percentage points)", 0, 30, 5)
 
 if run.mode == "fixture":
     st.info("Simulated demo. Excerpts are fictional, responses are scripted, and usage and timing are illustrative.")
 else:
-    st.info("Live Claude pilot. Costs are estimates from reported token usage and standard rates.")
+    st.info("Saved live comparison. Costs are estimates from reported token usage and standard rates.")
 
 summaries, outcomes = compare(run, run.questions)
 decision, reason = suggest(summaries, floor / 100, loss / 100)
@@ -41,7 +57,7 @@ st.subheader(decision)
 st.caption(f"{reason} Pilot decision based on observed rates. Report-level confidence bounds are pending.")
 
 st.subheader("Model comparison")
-st.caption(f"{len(run.questions)} paired questions · Current model {BASELINE} · All costs in USD")
+st.caption(f"{len(run.questions)} paired questions · Current model {reference} · All costs in USD")
 rows = []
 for tier, summary in summaries.items():
     rows.append({
@@ -84,7 +100,7 @@ st.subheader("Inspect answers")
 disagreements_only = st.toggle("Show scoring disagreements only", value=True)
 visible = [
     question for question in run.questions
-    if not disagreements_only or len({outcomes[question.id, tier][1] == "Correct" for tier in MODELS}) > 1
+    if not disagreements_only or len({outcomes[question.id, tier][1] == "Correct" for tier in tiers}) > 1
 ]
 if not visible:
     st.caption("No questions match this filter.")
@@ -99,7 +115,7 @@ st.write(f"**Expected answer** {question.value} {question.unit}")
 with st.expander(f"Report excerpt · {question.report_id} · {question.steps}"):
     st.text(question.excerpt)
 
-for tier, column in zip(MODELS, st.columns(len(MODELS))):
+for tier, column in zip(tiers, st.columns(len(tiers))):
     attempt, result = outcomes[question.id, tier]
     with column:
         st.markdown(f"**{tier} · {result}**")

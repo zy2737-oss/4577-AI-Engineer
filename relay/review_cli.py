@@ -4,6 +4,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 from .benchmark import Question, score
+from .models import tiers_for
 from .review import FIELDS, create_session, estimate, fingerprint, validate
 
 
@@ -56,7 +57,7 @@ def main():
                 write_new(args.output, create_session(run, args.audit_size, args.seed))
             else:
                 session = json.loads(args.session.read_text())
-                result = estimate(run, session)
+                result = estimate(run, session, **session.get("policy", {}))
                 if not result['rows']:
                     raise ValueError(result['decision'])
                 frozen = dict(run_hash=fingerprint(run), session_hash=fingerprint(session), result=result)
@@ -72,7 +73,7 @@ def main():
                     truth = {}
                     for q in run['questions']:
                         labeled = Question(**q, **key[q['id']])
-                        truth[q['id']] = {t: score(labeled, latest[q['id'], t]) == 'Correct' for t in ('Haiku', 'Sonnet', 'Opus')}
+                        truth[q['id']] = {t: score(labeled, latest[q['id'], t]) == 'Correct' for t in tiers_for(run['attempts'])}
                     metrics = []
                     for row in result['rows']:
                         t = row['model']

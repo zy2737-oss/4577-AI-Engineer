@@ -1,88 +1,47 @@
 # Relay
 
-Relay helps engineering teams decide whether a cheaper language model can replace their current model for a recurring workflow without an unacceptable loss in quality. The first use case is financial-report question answering, comparing Claude Haiku and Sonnet against Opus.
+Relay helps an engineering team choose a model for a recurring workflow. Give it financial-report excerpts and questions, then compare the cost of getting a correct answer from three models. The reviewer can work directly from the source report, even when the team has no answer key.
 
-The current prototype focuses on teams that do not have a labeled evaluation set. It sends model disagreements to a human reviewer, audits a random sample of matching answers, and uses those reviews to estimate accuracy, cost per correct answer, and uncertainty. Built for Columbia IEOR E4577.
+## Start on your computer
 
-[Project proposal](PROPOSAL.md) · [Blind-review workflow and statistical assumptions](docs/blind-review.md) · [Implementation status](docs/intermediate-status.md)
+Use Python 3.11 or 3.12. From the project folder:
 
-## Run the offline demo
-
-From the repository root, using Python 3.11 or newer:
-
-```bash
+```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-relay.txt
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Open [Relay on localhost](http://localhost:8501). No API key or paid calls are needed for the demo.
+In Windows PowerShell, create the environment with `py -3.11 -m venv .venv`. Use `.\.venv\Scripts\python.exe` in place of `python` for the last two commands. The browser opens the local app. The Week 1 Vertex setup is separate and documented [here](docs/week1-setup.md).
 
-**The bundled demo contains ten fictional financial-report questions and 30 scripted model responses. Costs, usage, and timings are simulated. These are demonstration fixtures, not evidence of real model performance.**
+## Give a classroom demo
 
-### Review workflow
+1. Open **Free demo → See a finished example** for a ready-made comparison of ten fictional questions. The team's original responses, times and costs are scripted and retain their original model names.
+2. Open **Free demo → Review anonymous answers** to try the reviewer role. Start the queue, read an excerpt, enter your answer with a unit and show the calculation. Python grades all three anonymized responses against your entry. Mark an ambiguous case **Needs a second look** to revisit it before locking.
+3. For real responses, open **OpenAI comparison → 5-question pilot**. Click **Run comparison** to send up to 15 billable requests. The same questions go to GPT-5.6 Luna, Terra and Sol. Sol is the premium reference. Completed responses are saved locally and reused.
+4. Review every disagreement or missing answer plus the frozen sample of matching answers. Click **Lock reviews and see the report** after completing the queue. Reviewers can then see model identities, estimated accuracy, cost per correct answer, latency and the evidence behind the decision. Export the report or reopen it under **Saved comparison**.
+5. The 300-question held-out study can select a workflow default once the quality and cost rules pass. Save the choice and go to **Try a new question** to send one report excerpt to that model. The five-question pilot is for practicing the workflow.
 
-1. Leave **Label-free review demo** enabled. Choose an agreement-audit sample size and random seed, then click **Freeze review queue**.
-2. Select a question and read its source excerpt. Enter your reviewer name, independently calculated answer, and supporting calculation.
-3. Mark each anonymous answer A/B/C as **Correct**, **Wrong**, or **Unresolved**, then click **Save review**. Complete every selected question before requesting an estimate.
-4. Open **Decision report and export** to inspect estimates and export the review manifest or report. This section reveals model identities, so reviewers should open it after their review is complete.
+## Use your own key
 
-Reviews are saved locally under `runs/` and resume when the same run is opened again. This directory is excluded from Git. To explore the earlier answer-key-based comparison, disable **Label-free review demo**. A terminal version of that older demo is also available:
+In the app, expand **API key** and paste a key in **Session key**, or copy `.env.example` to `.env` and set `OPENAI_API_KEY` there. On a Mac, `python -m relay.credentials` opens a local window to save or replace the key in Keychain. The app checks the session field, environment, local .env and existing Relay Keychain entry in that order. Each teammate supplies their own key. The free demo works without one.
 
-```bash
-python -m relay demo
-```
+All live requests use the OpenAI Responses API. A local ledger limits reserved and estimated API costs to $20 per checkout. An interrupted run resumes from completed calls. Ambiguous charges stay reserved until reconciled with provider usage. The cost shown for a reused response represents the original call. Replaying it makes no new paid call. The limit applies to this copy of Relay, and the provider's billing dashboard is the authority for actual charges.
 
-## Implemented features
+## Data included
 
-| Feature | Current behavior |
-| --- | --- |
-| Label separation | Version 2 question records contain source material and public metadata only. Answer keys are stored separately. |
-| Answer normalization | Exact numeric comparisons after compatible unit conversions; malformed outputs enter mandatory review. |
-| Review selection | Review every question with any model disagreement and a reproducible random sample of unanimous answers. |
-| Human review | Anonymous answer labels, independent answers, evidence, unresolved verdicts, persistent progress, and a save history. |
-| Evaluation | Sampling-weighted accuracy, paired accuracy differences, all-attempt API costs, and conservative uncertainty bounds. |
-| Recommendation | Require quality bounds to pass and estimated cost per correct answer to improve before suggesting a cheaper-model pilot. |
-| Final validation | Freeze a completed report, then explicitly unseal a normalized answer key to measure estimation error and reviewer agreement. |
-| FinQA preparation | Reproducible numeric-question sampling, source-file fingerprints, and optional exclusion of development reports. |
+The repository includes **50 development questions and 300 held-out questions**, plus the relevant financial-report text and tables. Both sets are balanced between one-step and multi-step questions. There are no overlapping source reports between the two sets. These are excerpts, not complete annual-report PDFs. A separately stored, provisionally normalized public answer key is available for cross-checking after review. See [data provenance, license and rebuild instructions](data/finqa/README.md).
 
-Small samples can produce wide bounds and an inconclusive recommendation. The statistical assumptions and limitations are documented in the [workflow guide](docs/blind-review.md). Human review time is not included in API cost metrics.
+**My own questions** accepts a JSON array with the same fields as [the development set](data/finqa/development.json). Use `private/` for local inputs. The repository ignores this directory, `runs/`, `.env` and local Streamlit secrets. Saved comparisons and review downloads contain source material and reviewer entries, so keep personal exports in `private/` or `runs/`.
 
-## Prepare and run a real experiment
+## Reproduce and inspect
 
-Download an official dataset JSON from [FinQA](https://github.com/czyssrs/FinQA), then prepare a small pilot:
-
-```bash
-python -m relay.finqa /path/to/train.json --count 20 --seed 4577 \
-  --output runs/finqa-pilot-20.json \
-  --key runs/private/finqa-pilot-20-raw-key.json
-```
-
-Set `ANTHROPIC_API_KEY` in your environment or local `.env` file. Verify the model IDs and rates in `relay/benchmark.py` against your provider account before collecting responses:
-
-```bash
-python -m relay live --dataset runs/finqa-pilot-20.json --limit 20 \
-  --output runs/finqa-live.json
-```
-
-**This command makes billable API requests.** The runner supports up to 350 questions and saves a snapshot after each attempt. It stops on an API error, preserves partial results, and requires a fresh output filename for each run. Automatic resume and a spending cap are not implemented. Upload a completed run using **Open a Relay run** to begin review.
-
-FinQA's raw answers require explicit unit and precision reconciliation before final answer-key scoring. They are not automatically converted into validated scoring labels. No live FinQA benchmark or team human-review results are included in this repository.
-
-## Tests and project files
-
-```bash
+```sh
 python -m unittest discover -s tests -v
-python -m compileall -q relay app.py
+python -m relay demo
+# Optional, billable, five bundled questions
+python -m relay live --limit 5 --output runs/comparison-pilot.json
 ```
 
-- `app.py` and `relay/review_ui.py`: Streamlit comparison and human-review interfaces.
-- `relay/review.py`: queue generation, persistence, weighted estimates, and decision bounds.
-- `relay/finqa.py` and `relay/review_cli.py`: dataset preparation, report freezing, and post-review validation.
-- `relay/live.py`: model calls and usage logging.
-- `relay/demo.json` and `relay/blind_demo.json`: labeled and label-free versions of the simulated fixture.
-
-Keep API credentials, private answer keys, live run logs, and personal review records out of Git. The existing `.gitignore` excludes `.env`, `.venv/`, and `runs/`.
-
-[Week 1 Vertex AI setup](docs/week1-setup.md) covers the separate course exercise. The [proposal](PROPOSAL.md) describes the intended final study; the current implementation uses the conservative bounds documented in the workflow guide rather than the proposal's planned cluster bootstrap.
+See the [review method and limits](docs/blind-review.md), [study status](docs/intermediate-status.md) and [project proposal](PROPOSAL.md).

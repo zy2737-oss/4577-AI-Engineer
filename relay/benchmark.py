@@ -7,12 +7,8 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 from statistics import median
 
-MODELS = {
-    "Haiku": ("claude-haiku-5-5", 0.10, 0.50),
-    "Sonnet": ("claude-sonnet-5-5", 2.00, 10.00),
-    "Opus": ("claude-opus-5-5", 4.00, 20.00),
-}
-BASELINE = "Opus"
+from .models import ARCHIVE, MODELS, tiers_for
+
 UNITS = {
     "USD": ("currency", Decimal(1)),
     "USD thousand": ("currency", Decimal(1000)),
@@ -84,9 +80,12 @@ class Attempt:
     error: str | None = None
     request_id: str | None = None
     stop_reason: str | None = None
+    reused: bool = False
+    cached_tokens: int | None = None
+    cache_write_tokens: int | None = None
 
     def __post_init__(self):
-        if self.tier not in MODELS or not isinstance(self.response, str):
+        if self.tier not in (*MODELS, *ARCHIVE) or not isinstance(self.response, str):
             raise ValueError("Invalid model tier or response")
         if not isinstance(self.model_id, str) or not self.model_id:
             raise ValueError("Missing model ID")
@@ -187,7 +186,7 @@ def compare(run: Run, questions: list[Question]):
 
     outcomes = {}
     summaries = {}
-    for tier in MODELS:
+    for tier in tiers_for(run.attempts):
         tier_attempts = []
         latencies = []
         correct = 0
@@ -213,17 +212,18 @@ def compare(run: Run, questions: list[Question]):
 
 
 def suggest(summaries: dict[str, ModelSummary], floor: float, max_loss: float) -> tuple[str, str]:
-    baseline = summaries[BASELINE]
+    *candidates, reference = summaries
+    baseline = summaries[reference]
     if any(summary.answered < summary.total for summary in summaries.values()):
         return "Comparison incomplete", "Complete the paired benchmark before comparing the tiers."
     if not baseline.correct or baseline.accuracy < floor:
-        return "Review the workflow", "Opus falls below the accuracy floor."
+        return "Review the workflow", f"{reference} falls below the accuracy floor."
     if any(summary.unknown_costs for summary in summaries.values()):
         return "Cost evidence incomplete", "Some requests lack usage data."
     minimum = max(floor, baseline.accuracy - max_loss)
-    for tier in ("Haiku", "Sonnet"):
+    for tier in candidates:
         candidate = summaries[tier]
         if candidate.accuracy + 1e-12 >= minimum and candidate.cost_per_1000 is not None:
             if baseline.cost_per_1000 is not None and candidate.cost_per_1000 < baseline.cost_per_1000:
                 return f"Try {tier} in the next pilot", f"{tier} clears the sample thresholds at lower cost per correct answer."
-    return "Keep Opus for now", "The cheaper tiers missed the sample quality or cost thresholds."
+    return f"Keep {reference} for now", "The cheaper tiers missed the sample quality or cost thresholds."
