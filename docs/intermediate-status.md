@@ -1,22 +1,13 @@
-# Relay implementation status · December 5, 2026
+# Study status
 
-## Implemented
+The software includes an offline fixture, a five-question live pilot, room for larger development runs, and a 300-question report-disjoint held-out set. A local spending ledger and snapshots support interruption and resumption. An engineer can review disagreements, audit agreements, lock the result, inspect the public reference, and apply a qualifying model to a new question. A fresh checkout starts with no recorded live results.
 
-Relay now provides a local Streamlit workflow for evaluating a model switch without requiring an answer key during review. It normalizes model outputs, queues all disagreements, samples unanimous answers reproducibly, and records human verdicts with evidence and save history. The report estimates weighted accuracy, paired accuracy differences, cost per correct answer, and conservative uncertainty bounds.
+Before drawing conclusions, the team should verify model access on its project, run the pilot, independently check the scoring policy, and complete the blinded held-out study. Review disagreements about percentage-point units, scaling and precision. The public comparison key uses a reproducible approximation for normalized units. Record corrections separately with source evidence. The pilot is too small to estimate the commercial savings of a deployment.
 
-The app defaults to a simulated blind-review demo with ten fictional questions and 30 scripted responses. The older labeled comparison remains available. FinQA preparation and separate answer-key export are implemented, as are report freezing and explicit post-review validation against a normalized key.
-
-## Validation performed
-
-Unit tests cover unit normalization, malformed answers, deterministic sampling, run/session binding, label rejection, weighted accuracy, paired differences, costs, and incomplete review handling. A Streamlit AppTest checked initial rendering and the frozen review form. A synthetic integration check exercised data separation, completed fixture review, report freezing, and unsealing; it recovered the fixture's exact accuracy under a full audit. These checks do not constitute a live model evaluation or independent human review.
-
-## Remaining work
-
-- Verify provider model IDs, rates, account access, and live inference before collecting responses.
-- Run the FinQA pilot and have team members complete independent human reviews.
-- Reconcile FinQA answer units and precision under a frozen scoring policy before final validation.
-- Add review-time measurement and a second-reviewer reconciliation workflow.
-- Prepare report-disjoint development and held-out samples with the intended difficulty breakdown.
-- Add resumable collection, spending limits, and the proposed fresh-question workflow.
-
-The current uncertainty bounds are conservative and assume independent source reports and correct human verdicts. They are not the cluster bootstrap proposed for the final study. See [the workflow guide](blind-review.md) for formulas and limitations. No live benchmark results, credentials, or personal review records are committed.
+| Risk | Handling |
+| --- | --- |
+| Shared model errors | Randomly audit matching answers and weight them by their sampling probability. |
+| Public benchmark exposure | Use new, hand-verified examples as a separate stress test. |
+| Uncertain human label | Record the evidence, flag the case, and obtain a second reviewer before locking. |
+| Wide intervals or uncertain spend | Withhold a switch when cost or quality evidence is insufficient. |
+| Class internet or provider access | Use the bundled simulated comparison or reopen a saved live run locally. |

@@ -10,3 +10,6 @@ __pycache__/
 application_default_credentials.json
 *service-account*.json
 /runs/
+.streamlit/secrets.toml
+/private/
+*.sqlite3*

@@ -5,10 +5,15 @@ import math
 import random
 from datetime import datetime, timezone
 from decimal import localcontext
+from statistics import median
+from functools import lru_cache
+import numpy as np
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .benchmark import Attempt, MODELS, UNITS, number, read_json
+from .benchmark import Attempt, UNITS, number, read_json
+
+from .models import tiers_for
 
 FIELDS = ('id', 'report_id', 'steps', 'excerpt', 'question')
 
@@ -26,6 +31,7 @@ def validate(run):
     for q in questions:
         if set(q) != set(FIELDS) or any(not isinstance(q[k], str) or not q[k].strip() for k in FIELDS):
             raise ValueError('Only public question fields are allowed; remove labels and calculation annotations')
+    tiers = tiers_for(run['attempts'])
     known = {q['id'] for q in questions}
     latest = {}
     for row in run['attempts']:
@@ -33,7 +39,7 @@ def validate(run):
         if a.question_id not in known:
             raise ValueError('Unknown question ID')
         latest[a.question_id, a.tier] = a
-    if any((q['id'], t) not in latest for q in questions for t in MODELS):
+    if any((q['id'], t) not in latest for q in questions for t in tiers):
         raise ValueError('Finish all model attempts before creating the review queue')
     return latest
 
@@ -55,19 +61,20 @@ def normalize(attempt):
 
 def create_session(run, audit_size=5, seed=4577):
     latest = validate(run)
+    tiers = tiers_for(run['attempts'])
     if type(audit_size) is not int or audit_size < 0:
         raise ValueError('Audit size must be a nonnegative integer')
     required, agreements = [], []
     for q in run['questions']:
-        answers = [normalize(latest[q['id'], t]) for t in MODELS]
+        answers = [normalize(latest[q['id'], t]) for t in tiers]
         (agreements if None not in answers and len(set(answers)) == 1 else required).append(q['id'])
     rng = random.Random(seed)
     sampled = rng.sample(sorted(agreements), min(audit_size, len(agreements)))
     aliases = {}
     for qid in sorted(required + sampled):
-        tiers = list(MODELS)
-        rng.shuffle(tiers)
-        aliases[qid] = dict(zip(('A', 'B', 'C'), tiers))
+        shuffled = list(tiers)
+        rng.shuffle(shuffled)
+        aliases[qid] = dict(zip(('A', 'B', 'C'), shuffled))
     return dict(version=1, run_hash=fingerprint(run), seed=seed, audit_size=audit_size,
                 required=required, agreements=agreements, sampled=sampled, aliases=aliases, reviews={})
 
@@ -79,22 +86,26 @@ def check_session(run, session):
     for qid, review in session['reviews'].items():
         if qid not in expected['aliases']:
             raise ValueError('Unexpected review ID')
-        _validate_review(review)
+        _validate_review(review, expected['aliases'][qid].values())
 
 
-def _validate_review(review):
-    if set(review['grades']) != set(MODELS) or any(v not in ('Correct', 'Wrong', 'Unresolved') for v in review['grades'].values()):
+def _validate_review(review, tiers):
+    if set(review['grades']) != set(tiers) or any(v not in ('Correct', 'Wrong', 'Unresolved') for v in review['grades'].values()):
         raise ValueError('Record one verdict per model')
     if any(not isinstance(review.get(k), str) or not review[k].strip() for k in ('reviewer', 'evidence', 'answer', 'timestamp')):
         raise ValueError('Reviewer, independent answer, evidence and timestamp are required')
 
 
-def record(session, qid, grades, reviewer, answer, evidence):
+def record(session, qid, grades, reviewer, answer, evidence, label=None):
+    if session.get("locked"):
+        raise ValueError("This review has been locked.")
     if qid not in session['aliases']:
         raise ValueError('Question is not in the frozen queue')
     review = dict(grades=grades, reviewer=reviewer, answer=answer, evidence=evidence,
                   timestamp=datetime.now(timezone.utc).isoformat())
-    _validate_review(review)
+    if label is not None:
+        review['label'] = label
+    _validate_review(review, session['aliases'][qid].values())
     session.setdefault('history', []).append(dict(question_id=qid, **review))
     session['reviews'][qid] = review
 
@@ -112,6 +123,23 @@ def save(path, session):
             temporary.unlink(missing_ok=True)
 
 
+@lru_cache(maxsize=256)
+def success_bounds(population, sample, hits):
+    """Equal-tailed 95% exact bounds for successes in the finite agreement pool."""
+    if sample == population:
+        return hits, hits
+    divisor = math.comb(population, sample)
+    def accepted(total, upper_tail):
+        low, high = max(0, sample - population + total), min(total, sample)
+        ks = range(max(low, hits), high+1) if upper_tail else range(low, min(hits, high)+1)
+        mass = sum(math.comb(total, k)*math.comb(population-total, sample-k) for k in ks)
+        return 40 * mass >= divisor
+    possibilities = range(hits, population - sample + hits + 1)
+    lower = next(t for t in possibilities if accepted(t, True))
+    upper = next(t for t in reversed(possibilities) if accepted(t, False))
+    return lower, upper
+
+
 def estimate(run, session, floor=.90, max_loss=.05):
     check_session(run, session)
     ids = session['required'] + session['sampled']
@@ -122,51 +150,116 @@ def estimate(run, session, floor=.90, max_loss=.05):
         return {'decision': 'Evidence incomplete: audit matching answers', 'rows': []}
     # Equal normalized answers must receive equal correctness judgments.
     latest = validate(run)
+    tiers = tiers_for(run['attempts'])
+    reference = tiers[-1]
     for qid in ids:
-        for t in MODELS:
-            for u in MODELS:
+        for t in tiers:
+            for u in tiers:
                 a, b = normalize(latest[qid, t]), normalize(latest[qid, u])
                 if a is not None and a == b and reviews[qid]['grades'][t] != reviews[qid]['grades'][u]:
                     return {'decision': 'Resolve inconsistent verdicts on equivalent answers', 'rows': []}
     n = len(run['questions'])
     population, sample = len(session['agreements']), len(session['sampled'])
-    # Hoeffding for simple random sampling without replacement; zero error at census.
-    audit_radius = 0 if population == sample else math.sqrt(math.log(2 / .025) / (2 * sample))
-    counts = {}
+    common_hits = sum(reviews[q]['grades'][reference] == 'Correct' for q in session['sampled'])
+    common_estimate = population * common_hits / sample if sample else 0
+    common_low, common_high = success_bounds(population, sample, common_hits)
+    groups = {}
     for q in run['questions']:
-        counts[q['report_id']] = counts.get(q['report_id'], 0) + 1
-    # Independent report clusters, fixed observed cluster weights. Conservative bounds.
-    weight_sq = sum((size / n) ** 2 for size in counts.values())
-    accuracy_radius = math.sqrt(weight_sq * math.log(1 / .025) / 2)
-    difference_radius = math.sqrt(2 * weight_sq * math.log(1 / .025))
+        groups.setdefault(q['report_id'], []).append(q['id'])
+    groups = list(groups.values())
+    sizes = np.array([len(g) for g in groups])
+    draws = np.random.default_rng(4577).integers(len(groups), size=(3000, len(groups)))
+    denominator = sizes[draws].sum(axis=1)
     rows = []
-    for tier in MODELS:
-        correct = lambda q: int(reviews[q]['grades'][tier] == 'Correct')
-        estimated = sum(correct(q) for q in session['required'])
-        estimated += population * sum(correct(q) for q in session['sampled']) / sample if sample else 0
-        accuracy = estimated / n
-        delta = sum(correct(q) - int(reviews[q]['grades']['Opus'] == 'Correct') for q in session['required']) / n
+    required = set(session['required'])
+    for tier in tiers:
+        hits = sum(reviews[q]['grades'][tier] == 'Correct' for q in required)
+        estimated = hits + common_estimate
+        def gap(q):
+            if q not in required:
+                return 0
+            grades = reviews[q]['grades']
+            return int(grades[tier] == 'Correct') - int(grades[reference] == 'Correct')
+        differences = np.array([sum(gap(q) for q in group) for group in groups])
+        delta = float(differences.sum() / n)
+        resamples = differences[draws].sum(axis=1) / denominator
+        gap_low = float(np.quantile(resamples, .025))
+        bound = 'paired report bootstrap'
+        if tier != reference and (len(groups) < 2 or np.ptp(resamples) < 1e-12):
+            radius = math.sqrt(2 * sum((len(group)/n)**2 for group in groups) * math.log(1/.025))
+            gap_low = max(-1, delta - radius)
+            bound = 'conservative bound for a degenerate bootstrap'
         attempts = [a for a in run['attempts'] if a['tier'] == tier]
         cost = None if any(a['cost_usd'] is None for a in attempts) else sum(a['cost_usd'] for a in attempts)
-        rows.append(dict(model=tier, accuracy=accuracy,
-                         accuracy_lower=max(0, accuracy - population / n * audit_radius - accuracy_radius),
-                         accuracy_upper=min(1, accuracy + population / n * audit_radius + accuracy_radius),
-                         paired_difference=delta, difference_lower=max(-1, delta - difference_radius) if tier != 'Opus' else 0,
-                         cost_per_correct=cost / estimated if cost is not None and estimated else None,
-                         total_cost=cost))
-        low, high = rows[-1]['accuracy_lower'], rows[-1]['accuracy_upper']
-        rows[-1]['cost_per_correct_lower'] = cost / (n * high) if cost is not None and high else None
-        rows[-1]['cost_per_correct_upper'] = cost / (n * low) if cost is not None and low else None
-    decision = 'Keep Opus: insufficient evidence for a switch'
+        latencies = [latest[q['id'], tier].elapsed_ms for q in run['questions'] if not latest[q['id'], tier].error]
+        rows.append(dict(model=tier, accuracy=estimated/n, estimated_correct=estimated,
+                         accuracy_lower=(hits+common_low)/n, accuracy_upper=(hits+common_high)/n,
+                         paired_difference=delta, difference_lower=gap_low, difference_method=bound,
+                         cost_per_correct=cost/estimated if cost is not None and estimated else None,
+                         cost_per_correct_lower=cost/(hits+common_high) if cost is not None and hits+common_high else None,
+                         cost_per_correct_upper=cost/(hits+common_low) if cost is not None and hits+common_low else None,
+                         total_cost=cost, median_ms=median(latencies) if latencies else None,
+                         p95_ms=float(np.quantile(latencies, .95)) if latencies else None))
     baseline = rows[-1]
-    if baseline['accuracy_lower'] < floor:
-        decision = 'Review workflow: Opus has not established the accuracy floor'
+    selected = None
+    if run.get('settings', {}).get('purpose') != 'holdout' or run['mode'] != 'live':
+        decision = 'Practice run complete. Use the held-out study to choose a workflow default.'
+    elif baseline['accuracy_lower'] < floor:
+        decision = f'{reference} has not established the accuracy floor on this benchmark.'
+    elif any(row['total_cost'] is None for row in rows):
+        decision = 'Reconcile unknown API charges before choosing a model.'
     else:
+        selected = reference
         for row in rows[:-1]:
             if (row['accuracy_lower'] >= floor and row['difference_lower'] >= -max_loss
                 and row['cost_per_correct'] is not None and baseline['cost_per_correct'] is not None
                 and row['cost_per_correct'] < baseline['cost_per_correct']):
-                decision = 'Pilot ' + row['model'] + ': quality bounds pass; estimated cost is lower'
+                selected = row['model']
                 break
-    return dict(decision=decision, rows=rows, audit_population=population, audit_sample=sample,
-                reviewed=len(ids), total=n, report_clusters=len(counts))
+        decision = f'Use {selected} for this workflow.' if selected != reference else f'Keep {reference}. Neither lower tier cleared all thresholds.'
+    by_step = []
+    for step in sorted({q['steps'] for q in run['questions']}):
+        subset = {q['id'] for q in run['questions'] if q['steps'] == step}
+        audit = subset.intersection(session['sampled'])
+        matches = subset.intersection(session['agreements'])
+        shared = len(matches) * sum(reviews[q]['grades'][reference] == 'Correct' for q in audit) / len(audit) if audit else 0
+        row = {'Question type': step, 'Questions': len(subset), 'Matching answers audited': len(audit)}
+        for tier in tiers:
+            successes = sum(reviews[q]['grades'][tier] == 'Correct' for q in subset.intersection(required))
+            row[tier] = None if matches and not audit else (successes + shared)/len(subset)
+        by_step.append(row)
+    new_calls = [a for a in run['attempts'] if not a.get('reused', False)]
+    new_cost = None if any(a['cost_usd'] is None for a in new_calls) else sum(a['cost_usd'] for a in new_calls)
+    return dict(decision=decision, selected=selected, rows=rows, by_step=by_step,
+                new_calls=len(new_calls), new_call_cost=new_cost,
+                audit_population=population, audit_sample=sample, reviewed=len(ids), total=n,
+                report_clusters=len(groups), floor=floor, max_loss=max_loss)
+
+
+def grade_numeric(attempts, qid, tiers, value, unit, tolerance):
+    if not value.strip():
+        raise ValueError('Enter the value you calculated from the report.')
+    expected, tolerance = number(value), number(tolerance)
+    if unit not in UNITS or tolerance < 0:
+        raise ValueError('Choose a unit and a nonnegative tolerance.')
+    if unit == 'count' and (tolerance != 0 or expected != expected.to_integral_value()):
+        raise ValueError('Use a whole number and zero tolerance for counts.')
+    family, factor = UNITS[unit]
+    grades = {}
+    with localcontext() as ctx:
+        ctx.prec = 80
+        for tier in tiers:
+            actual = normalize(attempts[qid, tier])
+            matches = actual and actual[0] == family and abs(actual[1] / factor - expected) <= tolerance
+            grades[tier] = 'Correct' if matches else 'Wrong'
+    return grades
+
+
+def persist_review(path, session, previous):
+    from filelock import FileLock
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(path) + '.lock', timeout=5):
+        current = read_json(path.read_bytes()) if path.exists() else None
+        if current != previous:
+            raise ValueError('Another reviewer updated this run. Refresh before saving.')
+        save(path, session)

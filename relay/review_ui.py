@@ -1,61 +1,148 @@
-"""Streamlit blind review, stored locally under ignored runs/."""
+"""Blind numeric adjudication and an explicitly locked decision report."""
+from copy import deepcopy
 import json
-from pathlib import Path
+import math
 import streamlit as st
-from .review import create_session, validate, fingerprint, check_session, record, save, estimate
+from .benchmark import UNITS, Question, score
+from .live import ROOT, RUNS
+from .models import MODELS, tiers_for
+from .review import (create_session, validate, fingerprint, check_session, record, persist_review,
+                     save, estimate, grade_numeric)
+
+
+def review_form(q, latest, session):
+    qid = q["id"]
+    st.subheader(q["question"])
+    with st.expander("Read source report · " + q["report_id"], expanded=True):
+        st.text(q["excerpt"])
+    previous = session["reviews"].get(qid, {})
+    label = previous.get("label", {})
+    aliases = session["aliases"][qid]
+    with st.expander("Inspect the three anonymous answers"):
+        for alias, tier in aliases.items():
+            a = latest[qid, tier]
+            st.write("Answer " + alias)
+            st.code(a.response or "No usable response", language=None)
+    with st.form("review-" + session["run_hash"][:12] + qid):
+        reviewer = st.text_input("Reviewer", value=previous.get("reviewer", st.session_state.get("reviewer_name", "")))
+        a, b, c = st.columns(3)
+        value = a.text_input("Your calculated value", value=label.get("value", ""))
+        unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label["unit"]) if label else None,
+                           placeholder="Select unit")
+        tolerance = c.text_input("Allowed difference (±)", value=label.get("tolerance", "0"),
+                                 help="Use the same unit as your answer. For counts enter 0.")
+        evidence = st.text_area("Source figures or calculation", value=previous.get("evidence", ""))
+        unresolved = st.checkbox("Needs a second look", value=bool(previous and "Unresolved" in previous["grades"].values()))
+        if not st.form_submit_button("Save review", type="primary"):
+            return False
+        if not reviewer.strip() or not evidence.strip():
+            raise ValueError("Enter a reviewer name and the source figures, calculation or reason for uncertainty.")
+        if unresolved:
+            grades = {t: "Unresolved" for t in aliases.values()}
+            record(session, qid, grades, reviewer, "Unresolved", evidence)
+        else:
+            grades = grade_numeric(latest, qid, aliases.values(), value, unit, tolerance)
+            record(session, qid, grades, reviewer, f"{value} {unit}", evidence,
+                   dict(value=value, unit=unit, tolerance=tolerance))
+        st.session_state["reviewer_name"] = reviewer.strip()
+        return True
+
+
+def show_report(run, session, latest):
+    result = session["locked"]
+    st.subheader(result["decision"])
+    st.caption(f"{result['total']} questions across {result['report_clusters']} reports · "
+               f"{result['reviewed']} reviewed · {result['audit_sample']}/{result['audit_population']} matching answers audited")
+    if run["mode"] == "live" and "new_calls" in result:
+        cost = result["new_call_cost"]
+        dollars = f"${cost:.5f}" if cost is not None else "uncertain"
+        st.write(f"New calls in this comparison: {result['new_calls']} · Estimated new spend: {dollars}")
+    st.dataframe([{"Model":r["model"], "Estimated accuracy": f"{r['accuracy']:.1%}",
+                   "Audit interval":f"{r['accuracy_lower']:.1%} – {r['accuracy_upper']:.1%}",
+                   "Gap vs. reference": f"{100*r['paired_difference']:+.1f} pp",
+                   "Lower gap bound": f"{100*r['difference_lower']:+.1f} pp",
+                   "USD / correct":r["cost_per_correct"], "API cost (USD)":r["total_cost"],
+                   "Median ms":r["median_ms"], "p95 ms":r["p95_ms"]} for r in result["rows"]],
+                 hide_index=True, width="stretch", column_config={
+                     col:st.column_config.NumberColumn(format="$%.6f") for col in ("USD / correct","API cost (USD)")})
+    st.caption("Accuracy uses all disagreements and a weighted sample of agreements. The audit interval applies to this question set. Cost excludes review time.")
+    with st.expander("Accuracy by question type"):
+        st.dataframe(result["by_step"], hide_index=True, column_config={
+            t: st.column_config.NumberColumn(format="percent") for t in tiers_for(run["attempts"])})
+    with st.expander("Reviewed answers and source calculations"):
+        qid = st.selectbox("Reviewed question", list(session["reviews"]))
+        review = session["reviews"][qid]
+        st.write(review["answer"], "·", review["evidence"])
+        st.dataframe([{"Model":t, "Answer":latest[qid,t].response, "Verdict":v} for t,v in review["grades"].items()], hide_index=True)
+    if result.get("selected") in MODELS and st.button("Use this model for new questions"):
+        save(RUNS / "workflow.json", {"model":result["selected"], "run":session["run_hash"]})
+        st.success("Saved. Open Try a new question in the sidebar.")
+    if run["mode"] == "live" and st.checkbox("Cross-check against the bundled published key"):
+        from .live import bundled
+        sources = {q["id"]:q for split in ("development","holdout") for q in bundled(split)}
+        if all(sources.get(q["id"]) == q for q in run["questions"]):
+            key = json.loads((ROOT / "data/finqa/published-key.json").read_bytes())
+            rows = []
+            for t in tiers_for(run["attempts"]):
+                correct = {q["id"]: score(Question(**q, **key[q["id"]]), latest[q["id"],t]) == "Correct" for q in run["questions"]}
+                conflicts = [qid for qid,r in session["reviews"].items() if (r["grades"][t]=="Correct") != correct[qid]]
+                rows.append({"Model":t,"Published-key correct":sum(correct.values()),"Total":len(correct),
+                             "Review differences":", ".join(conflicts) or "None"})
+            st.dataframe(rows, hide_index=True)
+            st.caption("Published units and rounding are provisional. Inspect discrepancies before using these figures in the study.")
+        else:
+            st.info("No matching published key for these source questions.")
+    with st.expander("Export"):
+        for label, data, name in [("Comparison",run,"comparison"),("Review history",session,"review"),("Decision report",result,"decision")]:
+            st.download_button(label, json.dumps(data, indent=2), name + ".json", mime="application/json")
 
 
 def render(run):
     latest = validate(run)
-    st.info('Blind review · simulated data' if run['mode'] == 'fixture' else 'Blind review · live responses')
-    path = Path(__file__).resolve().parents[1] / 'runs' / ('review-' + fingerprint(run) + '.json')
-    if path.exists():
-        session = json.loads(path.read_text())
-        check_session(run, session)
-    else:
-        size = st.number_input('Number of matching answers to audit', min_value=0, value=5)
-        seed = st.number_input('Sampling seed', min_value=0, value=4577)
-        if not st.button('Freeze review queue'):
-            st.stop()
-        session = create_session(run, int(size), int(seed))
-        save(path, session)
+    fixture = run["mode"] == "fixture"
+    st.info("Offline classroom example · scripted responses and illustrative costs" if fixture else "Live responses · independent review")
+    path = RUNS / ("review-" + fingerprint(run) + ".json")
+    if not path.exists():
+        st.subheader("Prepare the review")
+        st.write("Check every disagreement against the report. Also check a random sample of matching answers to catch shared mistakes.")
+        matches = len(create_session(run, 0)["agreements"])
+        size = st.number_input(f"Matching questions to audit ({matches} available)", min_value=0,
+                               value=math.ceil(.20 * matches), step=1, disabled=not matches)
+        if matches and not 1 <= size <= matches:
+            st.info("Select at least one matching answer and at most the available number.")
+            return
+        if st.button("Start blind review", type="primary"):
+            session = create_session(run, int(size))
+            session["policy"] = run.get("settings", {}).get("policy", {"floor":.90, "max_loss":.05})
+            persist_review(path, session, None)
+            st.rerun()
+        return
+    session = json.loads(path.read_bytes())
+    check_session(run, session)
+    if session.get("locked"):
+        show_report(run, session, latest)
+        return
+    original = deepcopy(session)
+    queue = list(session["aliases"])
+    done = [qid for qid,r in session["reviews"].items() if "Unresolved" not in r["grades"].values()]
+    remaining = [qid for qid in queue if qid not in done]
+    st.progress(len(done)/len(queue) if queue else 1., text=f"{len(done)} of {len(queue)} questions checked")
+    st.caption(f"{len(session['required'])} disagreements or missing answers · {len(session['sampled'])} matching answers selected")
+    if not remaining and st.button("Lock reviews and see the report", type="primary"):
+        result = estimate(run, session, **session.get("policy", {}))
+        if not result["rows"]:
+            raise ValueError(result["decision"])
+        session["locked"] = result
+        persist_review(path, session, original)
         st.rerun()
-    st.caption(f"Required: {len(session['required'])} · Random audit: {len(session['sampled'])}/{len(session['agreements'])} · Reviewed: {len(session['reviews'])}")
-    questions = {q['id']: q for q in run['questions']}
-    queue = list(session['aliases'])
+    questions = {q["id"]:q for q in run["questions"]}
     if queue:
-        qid = st.selectbox('Review question', queue)
-        q = questions[qid]
-        st.write(q['question'])
-        st.text(q['excerpt'])
-        st.caption('Independently calculate the answer from the report. Equivalent numerical answers must receive the same verdict.')
-        aliases = session['aliases'][qid]
-        previous = session['reviews'].get(qid, {})
-        with st.form('review-' + qid):
-            reviewer = st.text_input('Reviewer', value=previous.get('reviewer', ''))
-            answer = st.text_input('Independent answer and unit', value=previous.get('answer', ''))
-            evidence = st.text_area('Source evidence and calculation', value=previous.get('evidence', ''))
-            grades = {}
-            options = ['Unresolved', 'Correct', 'Wrong']
-            for alias, tier in aliases.items():
-                a = latest[qid, tier]
-                st.write('Answer ' + alias)
-                st.code(a.error or a.response or 'Empty response', language=None)
-                grades[tier] = st.selectbox('Verdict ' + alias, options, index=options.index(previous.get('grades', {}).get(tier, 'Unresolved')))
-            if st.form_submit_button('Save review'):
-                try:
-                    record(session, qid, grades, reviewer, answer, evidence)
-                    save(path, session)
-                    st.rerun()
-                except ValueError as exc:
-                    st.error(str(exc))
-    with st.expander('Decision report and export (reveals model identities)'):
-        floor = st.slider('Required accuracy (%)', 0, 100, 90)
-        loss = st.slider('Allowed loss (percentage points)', 0, 30, 5)
-        result = estimate(run, session, floor / 100, loss / 100)
-        st.write(result['decision'])
-        if result['rows']:
-            st.dataframe(result['rows'], hide_index=True)
-        st.caption('Conservative one-sided bounds assume independent source reports and correct human verdicts. Small runs may remain inconclusive. Cost per correct is a point estimate; review labor is excluded. Normalization uses exact unit conversion without answer-key precision.')
-        st.download_button('Export review and sampling manifest', json.dumps(session, indent=2), 'review.json')
-        st.download_button('Export decision report', json.dumps(result, indent=2), 'decision.json')
+        selector = "pick-" + session["run_hash"]
+        if st.session_state.pop("advance-" + selector, False):
+            st.session_state[selector] = (remaining or queue)[0]
+        qid = st.selectbox("Review question", queue, index=queue.index((remaining or queue)[0]), key=selector,
+                           format_func=lambda i: ("✓ " if i in done else "") + i)
+        if review_form(questions[qid], latest, session):
+            persist_review(path, session, original)
+            st.session_state["advance-" + selector] = True
+            st.rerun()
