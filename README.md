@@ -54,4 +54,4 @@ python -m relay benchmark
 python -m relay live --limit 5 --output runs/comparison-pilot.json
 ```
 
-See the [review method and limits](docs/blind-review.md), [study status](docs/intermediate-status.md) and [project proposal](PROPOSAL.md).
+See the [intermediate status note](docs/intermediate-status.md), [review method and limits](docs/blind-review.md) and [project proposal](PROPOSAL.md).
