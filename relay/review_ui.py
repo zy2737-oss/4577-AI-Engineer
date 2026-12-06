@@ -100,7 +100,7 @@ def show_report(run, session, latest):
 def render(run):
     latest = validate(run)
     fixture = run["mode"] == "fixture"
-    st.info("Offline classroom example · scripted responses and illustrative costs" if fixture else "Live responses · independent review")
+    st.info("Free offline demo · example tiers, scripted responses and simulated costs" if fixture else "Live responses · independent review")
     path = RUNS / ("review-" + fingerprint(run) + ".json")
     if not path.exists():
         st.subheader("Prepare the review")

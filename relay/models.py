@@ -13,13 +13,14 @@ MODELS = {
     "Terra": Model("gpt-5.6-terra", 2.00, 0.20, 12.00),
     "Sol": Model("gpt-5.6-sol", 5.00, 0.50, 30.00),
 }
-# Original team fixtures and saved runs retain their historical identities.
+DEMO = ("Budget", "Standard", "Premium")
+# Keep support for opening earlier exported comparisons.
 ARCHIVE = ("Haiku", "Sonnet", "Opus")
 
 
 def tiers_for(attempts):
     names = {a["tier"] if isinstance(a, dict) else a.tier for a in attempts}
-    for trio in (tuple(MODELS), ARCHIVE):
+    for trio in (tuple(MODELS), DEMO, ARCHIVE):
         if names and names.issubset(trio):
             return trio
     raise ValueError("Expected one supported model lineup per run")
