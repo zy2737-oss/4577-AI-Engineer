@@ -17,7 +17,7 @@ In Windows PowerShell, create the environment with `py -3.11 -m venv .venv`. Use
 
 ## Give a classroom demo
 
-1. Open **Free demo → See a finished example** for a ready-made comparison of ten fictional questions. The team's original responses, times and costs are scripted and retain their original model names.
+1. Open **Free demo → See a finished example** for a ready-made comparison of ten fictional questions. Budget, Standard and Premium are example tiers with scripted responses and simulated costs and timings.
 2. Open **Free demo → Review anonymous answers** to try the reviewer role. Start the queue, read an excerpt, enter your answer with a unit and show the calculation. Python grades all three anonymized responses against your entry. Mark an ambiguous case **Needs a second look** to revisit it before locking.
 3. For real responses, open **OpenAI comparison → 5-question pilot**. Click **Run comparison** to send up to 15 billable requests. The same questions go to GPT-5.6 Luna, Terra and Sol. Sol is the premium reference. Completed responses are saved locally and reused.
 4. Review every disagreement or missing answer plus the frozen sample of matching answers. Click **Lock reviews and see the report** after completing the queue. Reviewers can then see model identities, estimated accuracy, cost per correct answer, latency and the evidence behind the decision. Export the report or reopen it under **Saved comparison**.

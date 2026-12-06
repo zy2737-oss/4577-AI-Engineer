@@ -47,18 +47,25 @@ floor = st.sidebar.slider("Minimum accuracy (%)", 0, 100, 90)
 loss = st.sidebar.slider("Maximum loss vs. reference (percentage points)", 0, 30, 5)
 
 if run.mode == "fixture":
-    st.info("Simulated demo. Excerpts are fictional, responses are scripted, and usage and timing are illustrative.")
+    st.info("Free offline demo. Budget, Standard and Premium are example tiers. Responses, costs and times are simulated. "
+            "Choose OpenAI comparison in the sidebar to test Luna, Terra and Sol.")
 else:
     st.info("Saved live comparison. Costs are estimates from reported token usage and standard rates.")
 
 summaries, outcomes = compare(run, run.questions)
 decision, reason = suggest(summaries, floor / 100, loss / 100)
-st.subheader(decision)
-st.caption(f"{reason} Pilot decision based on observed rates. Report-level confidence bounds are pending.")
+if run.mode == "fixture":
+    st.subheader("Example decision")
+    st.write(decision)
+    st.caption(reason)
+else:
+    st.subheader(decision)
+    st.caption(f"{reason} Pilot decision based on observed rates. Report-level confidence bounds are pending.")
 
 st.subheader("Model comparison")
-st.caption(f"{len(run.questions)} paired questions · Current model {reference} · All costs in USD")
+st.caption(f"{len(run.questions)} paired questions · Reference tier {reference} · All costs in USD")
 rows = []
+spend_label = "Simulated cost" if run.mode == "fixture" else "Known spend"
 for tier, summary in summaries.items():
     rows.append({
         "Model": tier,
@@ -66,7 +73,7 @@ for tier, summary in summaries.items():
         "Responses": f"{summary.answered}/{summary.total}",
         "Correct per 100": round(summary.accuracy * 100, 1),
         "Cost / 1,000 correct": summary.cost_per_1000,
-        "Known spend": summary.estimated_cost,
+        spend_label: summary.estimated_cost,
         "p50 (ms)": summary.median_ms,
         "p95 (ms)": summary.p95_ms,
     })
@@ -77,7 +84,7 @@ st.dataframe(
     width="stretch",
     column_config={
         "Cost / 1,000 correct": st.column_config.NumberColumn(format="$%.3f"),
-        "Known spend": st.column_config.NumberColumn(format="$%.5f"),
+        spend_label: st.column_config.NumberColumn(format="$%.5f"),
         "p50 (ms)": st.column_config.NumberColumn(format="%.0f"),
         "p95 (ms)": st.column_config.NumberColumn(format="%.0f"),
     },

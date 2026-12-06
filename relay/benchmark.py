@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 from statistics import median
 
-from .models import ARCHIVE, MODELS, tiers_for
+from .models import ARCHIVE, DEMO, MODELS, tiers_for
 
 UNITS = {
     "USD": ("currency", Decimal(1)),
@@ -85,7 +85,7 @@ class Attempt:
     cache_write_tokens: int | None = None
 
     def __post_init__(self):
-        if self.tier not in (*MODELS, *ARCHIVE) or not isinstance(self.response, str):
+        if self.tier not in (*MODELS, *DEMO, *ARCHIVE) or not isinstance(self.response, str):
             raise ValueError("Invalid model tier or response")
         if not isinstance(self.model_id, str) or not self.model_id:
             raise ValueError("Missing model ID")
