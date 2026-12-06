@@ -2,7 +2,7 @@
 
 Relay opens a recorded OpenAI benchmark on 50 source-verified FinQA test questions. Its 150 requests yielded 47/50 for GPT-6 Luna, 50/50 for GPT-6.2 Sol and 50/50 for GPT-6.2 Astra. Sol matched Astra while costing 75.6% less at standard rates on these questions. [Recorded results and sources](../data/finqa/benchmark50/README.md)
 
-The app supports a five-question live pilot, larger runs, a local spending ledger, resumption, blind review, report locking and a fresh-question workflow. Next, reconcile independent teammate reviews and prepare a final holdout that excludes the 37 source reports shared by the prepared holdout and the recorded benchmark. The 50-question result measures performance on the screened questions.
+The guided evaluation supports 5-, 10- and 30-question live pilots, resumption with a local spending ledger, blind review, report locking and a fresh-question test. The rebuilt 300-question holdout replaced 79 questions from 37 previously exposed reports and has 150 one-step and 150 multi-step questions. It shares no source reports with the development set or recorded benchmark. Independent teammate review and subsequent holdout collection are pending.
 
 | Risk | Handling |
 | --- | --- |

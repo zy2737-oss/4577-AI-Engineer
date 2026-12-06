@@ -1,130 +1,96 @@
-"""Start with python -m streamlit run app.py."""
+"""Launch Relay with python -m streamlit run app.py."""
 import json
+
 import streamlit as st
-from relay.benchmark import STEPS, compare, load_run, suggest
-from relay.models import tiers_for
+
+from relay import review_ui, workspace
+from relay.benchmark import load_run
+from relay.models import MODELS, PREVIOUS_OPENAI
 from relay.published_benchmark import benchmark_run, scored_benchmark
-from relay.review_ui import render
-from relay.workspace import setup, fresh_question
-from relay.live import RUNS
+from relay.report_ui import show_scored_report
+from relay.review import can_save_choice
+
+
+STEPS = ("Set up evaluation", "Review answers", "See the decision", "Try the model")
+
+
+def show_steps(current):
+    with st.sidebar:
+        st.header("Evaluation")
+        for index, label in enumerate(STEPS):
+            if index < current:
+                st.markdown(f"✓ {label}")
+            elif index == current:
+                st.markdown(f"**{index + 1}. {label}**")
+            else:
+                st.caption(label)
+        if current in (0, 3):
+            return workspace.credential_input()
+    return ""
+
+
+def show_evaluation(run, path):
+    if run["schema_version"] == 1:
+        show_steps(2)
+        show_scored_report(load_run(json.dumps(run)))
+        return
+    if not workspace.is_complete(run):
+        workspace.resume(run, path, show_steps(0))
+        return
+
+    latest, review_path, session = review_ui.load_review(run)
+    result = session.get("locked") if session else None
+    if result is None:
+        show_steps(1)
+        st.header("Review answers")
+        review_ui.render_review(run, latest, review_path, session)
+        return
+
+    selected = result.get("selected")
+    model_ids = {attempt.model_id for (_, tier), attempt in latest.items() if tier == selected}
+    recommendation = next(iter(model_ids)) if len(model_ids) == 1 and can_save_choice(run) else None
+    if st.session_state.get("try_model") == session["run_hash"]:
+        typed = show_steps(3)
+        if st.button("Back to decision"):
+            st.session_state.pop("try_model", None)
+            st.rerun()
+        workspace.fresh_question(typed, recommendation)
+        return
+
+    show_steps(2)
+    st.header("See the decision")
+    review_ui.show_report(run, session, latest)
+    supported_ids = {model.id for lineup in (MODELS, PREVIOUS_OPENAI) for model in lineup.values()}
+    if any(attempt.model_id in supported_ids for attempt in latest.values()):
+        if st.button("Try the model", type="primary"):
+            st.session_state["try_model"] = session["run_hash"]
+            st.rerun()
+
 
 st.set_page_config(page_title="Relay | Model evaluation", layout="wide")
 st.title("Relay")
-st.write("Which model can answer your financial-report questions at the lowest cost per correct answer?")
-mode = st.sidebar.radio("Workspace", ["FinQA benchmark", "OpenAI comparison", "Saved comparison", "Try a new question"])
+mode = st.sidebar.radio("Workspace", ("FinQA benchmark", "Evaluation"))
+
 try:
-    if mode == "Try a new question":
-        fresh_question()
-        st.stop()
-    if mode == "OpenAI comparison":
-        render(setup())
-        st.stop()
     if mode == "FinQA benchmark":
-        view = st.sidebar.radio("Benchmark view", ["Results", "Review anonymous answers"])
-        if view == "Review anonymous answers":
-            render(benchmark_run())
-            st.stop()
-        run = scored_benchmark()
-    else:
-        uploaded = st.file_uploader("Open a saved Relay run", type=["json"])
-        files = sorted(RUNS.glob("comparison-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-        if uploaded:
-            raw = uploaded.getvalue()
-        elif files:
-            saved = st.selectbox("Saved on this computer", files, format_func=lambda p:p.stem)
-            raw = saved.read_bytes()
+        view = st.sidebar.radio("Benchmark view", ("Results", "Review anonymous answers"))
+        if view == "Results":
+            show_scored_report(scored_benchmark(), published=True)
         else:
-            st.info("Start a comparison or open a previously exported run.")
-            st.stop()
-        data = json.loads(raw)
-        if data.get("schema_version") == 2:
-            render(data)
-            st.stop()
-        run = load_run(raw)
-    tiers = tiers_for(run.attempts)
-    reference = tiers[-1]
+            show_evaluation(benchmark_run(), None)
+    elif st.session_state.get("evaluation"):
+        if st.button("Set up another evaluation"):
+            st.session_state.pop("evaluation", None)
+            st.session_state.pop("try_model", None)
+            st.rerun()
+        show_evaluation(*st.session_state["evaluation"])
+    else:
+        typed = show_steps(0)
+        st.header("Set up a model evaluation")
+        st.write("Compare three models on the same financial-report questions.")
+        evaluation = workspace.open_previous() or workspace.setup(typed)
+        if evaluation:
+            st.session_state["evaluation"] = evaluation
+            st.rerun()
 except (OSError, ValueError, RuntimeError, KeyError, TypeError, RecursionError) as exc:
     st.error(str(exc))
-    st.stop()
-floor = st.sidebar.slider("Minimum accuracy (%)", 0, 100, 90)
-loss = st.sidebar.slider("Maximum loss vs. reference (percentage points)", 0, 30, 5)
-
-if mode == "FinQA benchmark":
-    st.info("Recorded OpenAI responses on 50 source-verified FinQA test questions. Opening this benchmark makes zero API calls.")
-else:
-    st.info("Saved live comparison. Costs are estimates from reported token usage and standard rates.")
-
-summaries, outcomes = compare(run, run.questions)
-decision, reason = suggest(summaries, floor / 100, loss / 100)
-st.subheader(decision)
-st.caption(f"{reason} This comparison uses the observed accuracy and cost on these questions.")
-
-st.subheader("Model comparison")
-st.caption(f"{len(run.questions)} paired questions · Reference tier {reference} · All costs in USD")
-rows = []
-spend_label = "Estimated spend"
-for tier, summary in summaries.items():
-    rows.append({
-        "Model": tier,
-        "Correct": f"{summary.correct}/{summary.total}",
-        "Responses": f"{summary.answered}/{summary.total}",
-        "Correct per 100": round(summary.accuracy * 100, 1),
-        "Cost / 1,000 correct": summary.cost_per_1000,
-        spend_label: summary.estimated_cost,
-        "p50 (ms)": summary.median_ms,
-        "p95 (ms)": summary.p95_ms,
-    })
-
-st.dataframe(
-    rows,
-    hide_index=True,
-    width="stretch",
-    column_config={
-        "Cost / 1,000 correct": st.column_config.NumberColumn(format="$%.3f"),
-        spend_label: st.column_config.NumberColumn(format="$%.5f"),
-        "p50 (ms)": st.column_config.NumberColumn(format="%.0f"),
-        "p95 (ms)": st.column_config.NumberColumn(format="%.0f"),
-    },
-)
-
-st.subheader("Accuracy by question type")
-step_rows = []
-for step in STEPS:
-    subset = [question for question in run.questions if question.steps == step]
-    if subset:
-        by_model, _ = compare(run, subset)
-        step_rows.append({
-            "Question type": step,
-            "Questions": len(subset),
-            **{tier: f"{row.correct}/{row.total}" for tier, row in by_model.items()},
-        })
-st.dataframe(step_rows, hide_index=True, width="stretch")
-
-st.subheader("Inspect answers")
-disagreements_only = st.toggle("Show scoring disagreements only", value=True)
-visible = [
-    question for question in run.questions
-    if not disagreements_only or len({outcomes[question.id, tier][1] == "Correct" for tier in tiers}) > 1
-]
-if not visible:
-    st.caption("No questions match this filter.")
-    st.stop()
-
-question_by_id = {question.id: question for question in visible}
-selected = st.selectbox(
-    "Question", list(question_by_id), format_func=lambda key: f"{key} · {question_by_id[key].question}"
-)
-question = question_by_id[selected]
-st.write(f"**Expected answer** {question.value} {question.unit}")
-with st.expander(f"Report excerpt · {question.report_id} · {question.steps}"):
-    st.text(question.excerpt)
-
-for tier, column in zip(tiers, st.columns(len(tiers))):
-    attempt, result = outcomes[question.id, tier]
-    with column:
-        st.markdown(f"**{tier} · {result}**")
-        if attempt:
-            st.code(attempt.error or attempt.response or "Empty response", language=None, wrap_lines=True)
-            st.caption(f"{attempt.model_id} · {attempt.elapsed_ms:.0f} ms")
-            if attempt.cost_usd is not None:
-                st.caption(f"{attempt.input_tokens} input / {attempt.output_tokens} output tokens · ${attempt.cost_usd:.5f}")

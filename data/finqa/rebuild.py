@@ -43,7 +43,8 @@ def convert(row):
                 exact=not pct and executed == target and target == target.to_integral_value(),
                 steps="multi-step" if len(qa["steps"])>1 else "one-step")
 
-def write_splits(splits):
+def write_splits(splits, output):
+    output.mkdir(parents=True, exist_ok=True)
     keys = {}
     for split, rows in splits.items():
         public = []
@@ -54,11 +55,38 @@ def write_splits(splits):
                                    decimals=None if row["exact"] else max(0, -key.as_tuple().exponent))
             public.append(dict(id=row["id"], report_id=row["report"], question=row["question"],
                                excerpt=row["context"], steps="One step" if row["steps"] == "one-step" else "Multi-step"))
-        (ROOT / (split + ".json")).write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "published-key.json").write_text(json.dumps(keys, indent=2) + "\n", encoding="utf-8")
+        (output / (split + ".json")).write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output / "published-key.json").write_text(json.dumps(keys, indent=2) + "\n", encoding="utf-8")
 
 
-def build(cache=None):
+def clean_holdout(original, pool, excluded_reports):
+    retained_ids = {row["id"] for row in original if row["report"] not in excluded_reports}
+    used_reports = {row["report"] for row in original if row["id"] in retained_ids}
+    rng = random.Random(SEED + 1)
+    replacements = {}
+    for step in ("multi-step", "one-step"):
+        missing = sum(row["steps"] == step and row["id"] not in retained_ids for row in original)
+        eligible = sorted((row for row in pool if row["steps"] == step
+                           and row["report"] not in excluded_reports and row["id"] not in retained_ids),
+                          key=lambda row: row["id"])
+        if len(eligible) < missing:
+            raise ValueError(f"Only {len(eligible)} eligible replacements for {missing} {step} rows")
+        rng.shuffle(eligible)
+        chosen = []
+        for row in eligible:
+            if len(chosen) == missing:
+                break
+            if row["report"] not in used_reports:
+                chosen.append(row)
+                used_reports.add(row["report"])
+        chosen_ids = {row["id"] for row in chosen}
+        remainder = (row for row in eligible if row["id"] not in chosen_ids)
+        chosen.extend(next(remainder) for _ in range(missing - len(chosen)))
+        replacements[step] = iter(chosen)
+    return [row if row["id"] in retained_ids else next(replacements[row["steps"]]) for row in original]
+
+
+def build(cache=None, output=ROOT):
     rng = random.Random(SEED)
     out = {}
     locked = set()
@@ -69,15 +97,25 @@ def build(cache=None):
             with urlopen(BASE+src+".json", timeout=120) as response:
                 raw = json.load(response)
         pool = [case for row in raw if (case:=convert(row)) and case["report"] not in locked]
+        if name == "holdout":
+            holdout_pool = pool
         parts = [rng.sample([x for x in pool if x["steps"]==kind], n//2)
                  for kind in ["one-step","multi-step"]]
         rows = [x for pair in zip(*parts) for x in pair]
         locked.update(x["report"] for x in rows)
         out[name] = rows
-    write_splits(out)
-    print("Prepared 50 development and 300 held-out questions.")
+    benchmark = json.loads((ROOT / "benchmark50" / "run.json").read_bytes())
+    blocked = {row["report_id"] for row in benchmark["questions"]}
+    blocked.update(row["report"] for row in out["development"])
+    original = out["holdout"]
+    out["holdout"] = clean_holdout(original, holdout_pool, blocked)
+    write_splits(out, output)
+    replacements = sum(old["id"] != new["id"] for old, new in zip(original, out["holdout"]))
+    print(f"Prepared 50 development and 300 held-out questions; replaced {replacements} previously exposed holdout questions.")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--cache",type=Path)
-    build(parser.parse_args().cache)
+    parser.add_argument("--output", type=Path, default=ROOT)
+    args = parser.parse_args()
+    build(args.cache, args.output)

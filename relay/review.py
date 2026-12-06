@@ -14,8 +14,25 @@ from tempfile import NamedTemporaryFile
 from .benchmark import Attempt, UNITS, number, read_json
 
 from .models import tiers_for
+from .published_benchmark import DIRECTORY, benchmark_run
 
 FIELDS = ('id', 'report_id', 'steps', 'excerpt', 'question')
+
+
+@lru_cache(maxsize=1)
+def exposed_reports():
+    development = read_json((DIRECTORY.parent / "development.json").read_bytes())
+    return frozenset(q["report_id"] for q in development + benchmark_run()["questions"])
+
+
+def holdout_overlap(run):
+    return {q["report_id"] for q in run["questions"]} & exposed_reports()
+
+
+def can_save_choice(run):
+    return (run["mode"] == "live"
+            and run.get("settings", {}).get("purpose") == "holdout"
+            and not holdout_overlap(run))
 
 
 def fingerprint(run):
@@ -204,6 +221,8 @@ def estimate(run, session, floor=.90, max_loss=.05):
     selected = None
     if run.get('settings', {}).get('purpose') != 'holdout' or run['mode'] != 'live':
         decision = 'Practice run complete. Use the held-out study to choose a workflow default.'
+    elif not can_save_choice(run):
+        decision = 'This holdout reuses earlier source reports. Use a report-disjoint holdout to choose a workflow default.'
     elif baseline['accuracy_lower'] < floor:
         decision = f'{reference} has not established the accuracy floor on this benchmark.'
     elif any(row['total_cost'] is None for row in rows):

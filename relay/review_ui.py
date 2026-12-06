@@ -8,7 +8,7 @@ from .live import ROOT, RUNS
 from .models import MODELS, PREVIOUS_OPENAI, tiers_for
 from .published_benchmark import benchmark_key, benchmark_run
 from .review import (create_session, validate, fingerprint, check_session, record, persist_review,
-                     save, estimate, grade_numeric)
+                     save, estimate, grade_numeric, can_save_choice, holdout_overlap)
 
 
 def review_form(q, latest, session):
@@ -80,7 +80,10 @@ def show_report(run, session, latest):
     selected = result.get("selected")
     model_ids = {attempt.model_id for (_, tier), attempt in latest.items() if tier == selected}
     supported = {profile[selected].id for profile in (MODELS, PREVIOUS_OPENAI) if selected in profile}
-    if len(model_ids) == 1 and model_ids <= supported and st.button("Use this model for new questions"):
+    if run.get("settings", {}).get("purpose") == "holdout" and (overlap := holdout_overlap(run)):
+        st.warning(f"This saved evaluation shares {len(overlap)} reports with an earlier dataset. Its report remains available for inspection.")
+    if (len(model_ids) == 1 and model_ids <= supported and can_save_choice(run)
+            and st.button("Use this model for new questions")):
         save(RUNS / "workflow.json", {"model":selected, "model_id":next(iter(model_ids)), "run":session["run_hash"]})
         st.success("Saved. Open Try a new question in the sidebar.")
     if run["mode"] == "live" and st.checkbox("Cross-check against the bundled published key"):
@@ -108,11 +111,17 @@ def show_report(run, session, latest):
             st.download_button(label, json.dumps(data, indent=2), name + ".json", mime="application/json")
 
 
-def render(run):
+def load_review(run):
     latest = validate(run)
-    st.info("Recorded model responses · independent review")
     path = RUNS / ("review-" + fingerprint(run) + ".json")
-    if not path.exists():
+    session = json.loads(path.read_bytes()) if path.exists() else None
+    if session is not None:
+        check_session(run, session)
+    return latest, path, session
+
+
+def render_review(run, latest, path, session):
+    if session is None:
         st.subheader("Prepare the review")
         st.write("Check every disagreement against the report. Also check a random sample of matching answers to catch shared mistakes.")
         matches = len(create_session(run, 0)["agreements"])
@@ -126,11 +135,6 @@ def render(run):
             session["policy"] = run.get("settings", {}).get("policy", {"floor":.90, "max_loss":.05})
             persist_review(path, session, None)
             st.rerun()
-        return
-    session = json.loads(path.read_bytes())
-    check_session(run, session)
-    if session.get("locked"):
-        show_report(run, session, latest)
         return
     original = deepcopy(session)
     queue = list(session["aliases"])

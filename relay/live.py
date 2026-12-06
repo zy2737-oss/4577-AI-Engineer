@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .benchmark import Attempt, UNITS, read_json
-from .models import MODELS, REFERENCE
+from .models import MODELS, PREVIOUS_OPENAI
 from .review import FIELDS, save
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,14 +134,16 @@ def metered_call(client, tier, question, model=None):
     return attempt, False
 
 
-def run_settings(purpose, policy=None):
-    return {"purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": REFERENCE, "effort": "low",
+def run_settings(purpose, policy=None, models=None):
+    models = MODELS if models is None else models
+    return {"purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": tuple(models)[-1], "effort": "low",
         "prompt": PROMPT, "max_output_tokens": LIMIT, "response_format": FORMAT, "rates_per_million":
-        {t: asdict(m) for t, m in MODELS.items()}}
+        {t: asdict(m) for t, m in models.items()}}
 
 
 def run_comparison(client, questions, purpose, output, progress=None, policy=None):
     questions = public_questions(questions)
+    models = MODELS
     run = dict(schema_version=2, mode="live", questions=questions, attempts=[],
                settings=run_settings(purpose, policy))
     output = Path(output)
@@ -150,26 +152,33 @@ def run_comparison(client, questions, purpose, output, progress=None, policy=Non
     with FileLock(str(output) + ".lock", timeout=0):
         if output.exists():
             prior = read_json(output.read_bytes())
+            previous_settings = run_settings(purpose, policy, PREVIOUS_OPENAI)
+            if prior.get("settings") == previous_settings:
+                models = PREVIOUS_OPENAI
+                run["settings"] = previous_settings
             if any(prior.get(k) != v for k, v in run.items() if k != "attempts"):
                 raise ValueError("This filename belongs to a different run. Choose a new filename.")
             saved = prior.get("attempts", [])
-            order = [(q["id"], t) for q in questions for t in MODELS]
+            order = [(q["id"], t) for q in questions for t in models]
             if [(a["question_id"], a["tier"]) for a in saved] != order[:len(saved)]:
                 raise ValueError("The saved run contains an unexpected attempt order.")
             for row in saved:
-                Attempt(**row)
+                attempt = Attempt.from_record(row)
+                model_id = models[attempt.tier].id
+                if attempt.model_id != model_id and not attempt.model_id.startswith(model_id + "-"):
+                    raise ValueError("The saved response was produced by a different model.")
             run["attempts"] = saved
         completed = {(a["question_id"], a["tier"]) for a in run["attempts"]}
         for q in questions:
-            for tier in MODELS:
+            for tier in models:
                 if (q["id"], tier) in completed:
                     continue
-                attempt, reused = metered_call(client, tier, q)
+                attempt, reused = metered_call(client, tier, q, models[tier])
                 attempt["reused"] = reused
                 run["attempts"].append(attempt)
                 save(output, run)
                 if progress:
-                    progress(len(run["attempts"]), len(questions) * len(MODELS), reused)
+                    progress(len(run["attempts"]), len(questions) * len(models), reused)
     return run
 
 

@@ -4,7 +4,7 @@ On December 5, 2026 Relay collected one response from GPT-6 Luna, GPT-6.2 Sol an
 
 The benchmark draws 50 different annual reports from the [official FinQA test split](https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json), using seed 4577 to order arithmetic candidates for screening. It contains 25 one-step and 25 multi-step questions, with 30 percentage answers and 20 USD answers. The program was independently recalculated and checked against the excerpt, question, source units and published reference before model calls. Scoring converts compatible units and rounds to the published reference precision. The verified references reflect a single source audit. [FinQA license](../LICENSE)
 
-The benchmark had no reports in common with the earlier ten-question development pilot. It overlaps with 37 reports and 11 questions in the repository’s prepared 300-question holdout. The recorded benchmark is an exploratory test result.
+The benchmark had no reports in common with the earlier ten-question development pilot. It overlapped with 37 reports and 11 questions in the original 300-question holdout. The current holdout uses a new, report-disjoint set of replacements. The recorded benchmark is an exploratory test result.
 
 - [Recorded run](run.json) contains excerpts, questions, model outputs, timing, token counts and estimated costs.
 - [Audited answer key](answer-key.json) contains the values, units and precision used in scoring. [Source audit](source-audit.json) records the evidence and calculation for each question.

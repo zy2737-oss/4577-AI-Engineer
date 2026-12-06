@@ -6,10 +6,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from relay import live
+from relay import live, workspace
 from relay.benchmark import compare
-from relay.models import MODELS, tiers_for
-from relay.published_benchmark import DIRECTORY, scored_benchmark
+from relay.models import MODELS, PREVIOUS_OPENAI, tiers_for
+from relay.published_benchmark import DIRECTORY, benchmark_run, scored_benchmark
 from relay.review import (check_session, create_session, estimate, grade_numeric,
                           persist_review, record, validate)
 
@@ -42,6 +42,7 @@ class WorkflowTests(unittest.TestCase):
         dev, test = (live.public_questions(live.bundled(s)) for s in ("development", "holdout"))
         self.assertEqual((len(dev),len(test)), (50,300))
         self.assertFalse({q["report_id"] for q in dev} & {q["report_id"] for q in test})
+        self.assertFalse({q["report_id"] for q in benchmark_run()["questions"]} & {q["report_id"] for q in test})
         key = json.loads((live.ROOT / "data/finqa/published-key.json").read_bytes())
         self.assertEqual(set(key), {q["id"] for q in dev+test})
         for rows in (dev, test):
@@ -114,6 +115,33 @@ class WorkflowTests(unittest.TestCase):
     def test_older_saved_lineup_keeps_its_reference(self):
         self.assertEqual(tiers_for([{"tier": "Luna", "model_id": "gpt-5.6-luna"}]), ("Luna", "Terra", "Sol"))
 
+    def test_resume_older_lineup_uses_original_models(self):
+        q = self.rows[0]
+        first, _ = live.metered_call(self.client, "Luna", q, PREVIOUS_OPENAI["Luna"])
+        prior = dict(schema_version=2, mode="live", questions=[q], attempts=[first],
+                     settings=live.run_settings("pilot", models=PREVIOUS_OPENAI))
+        self.output.write_text(json.dumps(prior))
+        resumed = live.run_comparison(self.client, [q], "pilot", self.output)
+        self.assertEqual([body["model"] for body in self.client.responses.calls],
+                         [model.id for model in PREVIOUS_OPENAI.values()])
+        self.assertEqual(resumed["settings"], prior["settings"])
+        self.assertEqual(len(validate(resumed)), 3)
+
+    def test_duplicate_attempts_do_not_make_a_run_complete(self):
+        question = self.rows[0]
+        attempt = dict(question_id=question["id"], tier="Luna", model_id=MODELS["Luna"].id)
+        self.assertFalse(workspace.is_complete(dict(questions=[question], attempts=[attempt] * 3)))
+
+    def test_exposed_reports_do_not_qualify_a_workflow_default(self):
+        run = live.run_comparison(self.client, self.rows, "holdout", self.output)
+        session = create_session(run, 1)
+        for qid in session["aliases"]:
+            record(session, qid, dict.fromkeys(MODELS, "Correct"), "Reviewer", "5 %", "Source calculation")
+        report = estimate(run, session)
+        self.assertTrue(report["rows"])
+        self.assertIsNone(report["selected"])
+        self.assertIn("reuses earlier source reports", report["decision"])
+
     def test_classroom_pilot_in_app(self):
         import contextlib
         from streamlit.testing.v1 import AppTest
@@ -123,10 +151,13 @@ class WorkflowTests(unittest.TestCase):
         self.enterContext(patch.object(workspace, "get_key", return_value="test-credential"))
         self.enterContext(patch.object(workspace, "client_for", return_value=contextlib.nullcontext(self.client)))
         app = AppTest.from_file(str(live.ROOT / "app.py"), default_timeout=30).run()
-        app.sidebar.radio[0].set_value("OpenAI comparison").run()
+        self.assertEqual(list(app.dataframe[0].value["Correct"]), ["47/50", "50/50", "50/50"])
+        app.sidebar.radio[0].set_value("Evaluation").run()
+        self.assertTrue(any("30 questions" in option
+                            for w in app.selectbox if w.label == "Question set" for option in w.options))
         def button(label):
             return next(w for w in app.button if w.label == label)
-        button("Run comparison").click().run()
+        button("Run evaluation").click().run()
         self.assertEqual(len(self.client.responses.calls), 15)
         button("Start blind review").click().run()
         fields = {w.label:w for w in app.text_input}
@@ -142,6 +173,23 @@ class WorkflowTests(unittest.TestCase):
         next(w for w in app.checkbox if "published key" in w.label).check().run()
         self.assertFalse(list(app.exception))
         self.assertEqual(len(self.client.responses.calls), 15)
+
+        button("Set up another evaluation").click().run()
+        button("Continue evaluation").click().run()
+        self.assertTrue(any(w.value == "See the decision" for w in app.header))
+        self.assertEqual(len(self.client.responses.calls), 15)
+        button("Try the model").click().run()
+        self.assertTrue(any(w.value == "Try the model on a new question" for w in app.header))
+        self.assertEqual(len(self.client.responses.calls), 15)
+        next(w for w in app.selectbox if w.label == "Model").set_value(MODELS["Sol"].id)
+        next(w for w in app.text_input if w.label == "Question").set_value("How much did revenue grow?")
+        app.text_area[0].set_value("Revenue rose from USD 100 million to USD 105 million.")
+        button("Ask this model").click().run()
+        self.assertFalse(list(app.exception))
+        self.assertEqual(len(self.client.responses.calls), 16)
+        self.assertEqual(self.client.responses.calls[-1]["model"], MODELS["Sol"].id)
+        button("Back to decision").click().run()
+        self.assertTrue(any(w.value == "See the decision" for w in app.header))
 
     def test_sdk_serialization_and_usage(self):
         import httpx2

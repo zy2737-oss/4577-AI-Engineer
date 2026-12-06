@@ -15,7 +15,7 @@
   "original_frozen_question_file_sha256": "e81322d426595027e2cd9dd4bd7bc92bab72f026adfc3088ae69b3b452fbbbff",
   "original_frozen_reference_sha256": "b7cbf4c2d37932c6040c82ed8c4b51775f66b0d0decbb26bde0450dbe90a1834",
   "original_frozen_source_audit_sha256": "d9f09bdf588681b84af7761190698a6e7e7887ad8eaf570c6d31258f1eca9969",
-  "overlap_with_other_bundled_finqa_sets": {
+  "overlap_with_original_bundled_finqa_sets": {
     "development": {
       "shared_questions": 0,
       "shared_reports": 1
