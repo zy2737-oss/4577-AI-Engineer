@@ -76,7 +76,7 @@ def show_report(run, session, latest):
         st.dataframe([{"Model":t, "Answer":latest[qid,t].response, "Verdict":v} for t,v in review["grades"].items()], hide_index=True)
     if result.get("selected") in MODELS and st.button("Use this model for new questions"):
         save(RUNS / "workflow.json", {"model":result["selected"], "run":session["run_hash"]})
-        st.success("Saved. Open Try a new question in the sidebar.")
+        st.success("Saved as the default for this workflow.")
     if run["mode"] == "live" and st.checkbox("Cross-check against the bundled published key"):
         from .live import bundled
         sources = {q["id"]:q for split in ("development","holdout") for q in bundled(split)}
@@ -97,12 +97,17 @@ def show_report(run, session, latest):
             st.download_button(label, json.dumps(data, indent=2), name + ".json", mime="application/json")
 
 
-def render(run):
+def load_review(run):
     latest = validate(run)
-    fixture = run["mode"] == "fixture"
-    st.info("Free offline demo · example tiers, scripted responses and simulated costs" if fixture else "Live responses · independent review")
     path = RUNS / ("review-" + fingerprint(run) + ".json")
-    if not path.exists():
+    session = json.loads(path.read_bytes()) if path.exists() else None
+    if session:
+        check_session(run, session)
+    return latest, path, session
+
+
+def render_review(run, latest, path, session):
+    if session is None:
         st.subheader("Prepare the review")
         st.write("Check every disagreement against the report. Also check a random sample of matching answers to catch shared mistakes.")
         matches = len(create_session(run, 0)["agreements"])
@@ -116,11 +121,6 @@ def render(run):
             session["policy"] = run.get("settings", {}).get("policy", {"floor":.90, "max_loss":.05})
             persist_review(path, session, None)
             st.rerun()
-        return
-    session = json.loads(path.read_bytes())
-    check_session(run, session)
-    if session.get("locked"):
-        show_report(run, session, latest)
         return
     original = deepcopy(session)
     queue = list(session["aliases"])

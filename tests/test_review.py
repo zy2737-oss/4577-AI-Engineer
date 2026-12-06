@@ -7,7 +7,7 @@ from relay.benchmark import Attempt
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
-        self.run = json.loads(Path('relay/blind_demo.json').read_text())
+        self.run = json.loads(Path('tests/fixtures/blind_demo.json').read_text())
 
     def test_normalization(self):
         a = Attempt('q', 'Haiku', 'model', '{"value":1,"unit":"USD million"}', 0, 0, 0, 0)

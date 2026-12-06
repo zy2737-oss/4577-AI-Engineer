@@ -108,10 +108,9 @@ class WorkflowTests(unittest.TestCase):
         self.enterContext(patch.object(workspace, "get_key", return_value="test-credential"))
         self.enterContext(patch.object(workspace, "client_for", return_value=contextlib.nullcontext(self.client)))
         app = AppTest.from_file(str(live.ROOT / "app.py"), default_timeout=30).run()
-        app.sidebar.radio[0].set_value("OpenAI comparison").run()
         def button(label):
             return next(w for w in app.button if w.label == label)
-        button("Run comparison").click().run()
+        button("Run evaluation").click().run()
         self.assertEqual(len(self.client.responses.calls), 15)
         button("Start blind review").click().run()
         fields = {w.label:w for w in app.text_input}
@@ -127,6 +126,23 @@ class WorkflowTests(unittest.TestCase):
         next(w for w in app.checkbox if "published key" in w.label).check().run()
         self.assertFalse(list(app.exception))
         self.assertEqual(len(self.client.responses.calls), 15)
+
+        button("Set up another evaluation").click().run()
+        button("Continue evaluation").click().run()
+        self.assertTrue(any(w.value == "See the decision" for w in app.header))
+        self.assertEqual(len(self.client.responses.calls), 15)
+        button("Try the model").click().run()
+        self.assertTrue(any(w.value == "Try the model on a new question" for w in app.header))
+        self.assertEqual(len(self.client.responses.calls), 15)
+        next(w for w in app.selectbox if w.label == "Model").set_value("Terra")
+        next(w for w in app.text_input if w.label == "Question").set_value("How much did revenue grow?")
+        app.text_area[0].set_value("Revenue rose from USD 100 million to USD 105 million.")
+        button("Ask this model").click().run()
+        self.assertFalse(list(app.exception))
+        self.assertEqual(len(self.client.responses.calls), 16)
+        self.assertEqual(self.client.responses.calls[-1]["model"], MODELS["Terra"].id)
+        button("Back to decision").click().run()
+        self.assertTrue(any(w.value == "See the decision" for w in app.header))
 
     def test_sdk_serialization_and_usage(self):
         import httpx2
