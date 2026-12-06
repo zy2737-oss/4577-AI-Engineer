@@ -1,18 +1,17 @@
 """Start with python -m streamlit run app.py."""
-from pathlib import Path
 import json
 import streamlit as st
 from relay.benchmark import STEPS, compare, load_run, suggest
 from relay.models import tiers_for
+from relay.published_benchmark import benchmark_run, scored_benchmark
 from relay.review_ui import render
 from relay.workspace import setup, fresh_question
 from relay.live import RUNS
 
-DEMO_PATH = Path(__file__).parent / "relay" / "demo.json"
 st.set_page_config(page_title="Relay | Model evaluation", layout="wide")
 st.title("Relay")
 st.write("Which model can answer your financial-report questions at the lowest cost per correct answer?")
-mode = st.sidebar.radio("Workspace", ["Free demo", "OpenAI comparison", "Saved comparison", "Try a new question"])
+mode = st.sidebar.radio("Workspace", ["FinQA benchmark", "OpenAI comparison", "Saved comparison", "Try a new question"])
 try:
     if mode == "Try a new question":
         fresh_question()
@@ -20,9 +19,12 @@ try:
     if mode == "OpenAI comparison":
         render(setup())
         st.stop()
-    if mode == "Free demo":
-        preview = st.sidebar.radio("Demo view", ["Review anonymous answers", "See a finished example"])
-        raw = (DEMO_PATH.with_name("blind_demo.json") if preview.startswith("Review") else DEMO_PATH).read_bytes()
+    if mode == "FinQA benchmark":
+        view = st.sidebar.radio("Benchmark view", ["Results", "Review anonymous answers"])
+        if view == "Review anonymous answers":
+            render(benchmark_run())
+            st.stop()
+        run = scored_benchmark()
     else:
         uploaded = st.file_uploader("Open a saved Relay run", type=["json"])
         files = sorted(RUNS.glob("comparison-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
@@ -34,10 +36,11 @@ try:
         else:
             st.info("Start a comparison or open a previously exported run.")
             st.stop()
-    if json.loads(raw).get("schema_version") == 2:
-        render(json.loads(raw))
-        st.stop()
-    run = load_run(raw)
+        data = json.loads(raw)
+        if data.get("schema_version") == 2:
+            render(data)
+            st.stop()
+        run = load_run(raw)
     tiers = tiers_for(run.attempts)
     reference = tiers[-1]
 except (OSError, ValueError, RuntimeError, KeyError, TypeError, RecursionError) as exc:
@@ -46,26 +49,20 @@ except (OSError, ValueError, RuntimeError, KeyError, TypeError, RecursionError) 
 floor = st.sidebar.slider("Minimum accuracy (%)", 0, 100, 90)
 loss = st.sidebar.slider("Maximum loss vs. reference (percentage points)", 0, 30, 5)
 
-if run.mode == "fixture":
-    st.info("Free offline demo. Budget, Standard and Premium are example tiers. Responses, costs and times are simulated. "
-            "Choose OpenAI comparison in the sidebar to test Luna, Terra and Sol.")
+if mode == "FinQA benchmark":
+    st.info("Recorded OpenAI responses on 50 source-verified FinQA test questions. Opening this benchmark makes zero API calls.")
 else:
     st.info("Saved live comparison. Costs are estimates from reported token usage and standard rates.")
 
 summaries, outcomes = compare(run, run.questions)
 decision, reason = suggest(summaries, floor / 100, loss / 100)
-if run.mode == "fixture":
-    st.subheader("Example decision")
-    st.write(decision)
-    st.caption(reason)
-else:
-    st.subheader(decision)
-    st.caption(f"{reason} Pilot decision based on observed rates. Report-level confidence bounds are pending.")
+st.subheader(decision)
+st.caption(f"{reason} This comparison uses the observed accuracy and cost on these questions.")
 
 st.subheader("Model comparison")
 st.caption(f"{len(run.questions)} paired questions · Reference tier {reference} · All costs in USD")
 rows = []
-spend_label = "Simulated cost" if run.mode == "fixture" else "Known spend"
+spend_label = "Estimated spend"
 for tier, summary in summaries.items():
     rows.append({
         "Model": tier,

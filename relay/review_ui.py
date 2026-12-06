@@ -5,7 +5,8 @@ import math
 import streamlit as st
 from .benchmark import UNITS, Question, score
 from .live import ROOT, RUNS
-from .models import MODELS, tiers_for
+from .models import MODELS, PREVIOUS_OPENAI, tiers_for
+from .published_benchmark import benchmark_key, benchmark_run
 from .review import (create_session, validate, fingerprint, check_session, record, persist_review,
                      save, estimate, grade_numeric)
 
@@ -53,7 +54,9 @@ def show_report(run, session, latest):
     st.subheader(result["decision"])
     st.caption(f"{result['total']} questions across {result['report_clusters']} reports · "
                f"{result['reviewed']} reviewed · {result['audit_sample']}/{result['audit_population']} matching answers audited")
-    if run["mode"] == "live" and "new_calls" in result:
+    if run.get("settings", {}).get("purpose") == "benchmark":
+        st.caption("Opening this recorded comparison makes zero API calls.")
+    elif "new_calls" in result:
         cost = result["new_call_cost"]
         dollars = f"${cost:.5f}" if cost is not None else "uncertain"
         st.write(f"New calls in this comparison: {result['new_calls']} · Estimated new spend: {dollars}")
@@ -74,14 +77,19 @@ def show_report(run, session, latest):
         review = session["reviews"][qid]
         st.write(review["answer"], "·", review["evidence"])
         st.dataframe([{"Model":t, "Answer":latest[qid,t].response, "Verdict":v} for t,v in review["grades"].items()], hide_index=True)
-    if result.get("selected") in MODELS and st.button("Use this model for new questions"):
-        save(RUNS / "workflow.json", {"model":result["selected"], "run":session["run_hash"]})
+    selected = result.get("selected")
+    model_ids = {attempt.model_id for (_, tier), attempt in latest.items() if tier == selected}
+    supported = {profile[selected].id for profile in (MODELS, PREVIOUS_OPENAI) if selected in profile}
+    if len(model_ids) == 1 and model_ids <= supported and st.button("Use this model for new questions"):
+        save(RUNS / "workflow.json", {"model":selected, "model_id":next(iter(model_ids)), "run":session["run_hash"]})
         st.success("Saved. Open Try a new question in the sidebar.")
     if run["mode"] == "live" and st.checkbox("Cross-check against the bundled published key"):
         from .live import bundled
         sources = {q["id"]:q for split in ("development","holdout") for q in bundled(split)}
-        if all(sources.get(q["id"]) == q for q in run["questions"]):
-            key = json.loads((ROOT / "data/finqa/published-key.json").read_bytes())
+        verified = {q["id"]: q for q in benchmark_run()["questions"]}
+        is_verified = all(verified.get(q["id"]) == q for q in run["questions"])
+        if is_verified or all(sources.get(q["id"]) == q for q in run["questions"]):
+            key = benchmark_key() if is_verified else json.loads((ROOT / "data/finqa/published-key.json").read_bytes())
             rows = []
             for t in tiers_for(run["attempts"]):
                 correct = {q["id"]: score(Question(**q, **key[q["id"]]), latest[q["id"],t]) == "Correct" for q in run["questions"]}
@@ -89,7 +97,10 @@ def show_report(run, session, latest):
                 rows.append({"Model":t,"Published-key correct":sum(correct.values()),"Total":len(correct),
                              "Review differences":", ".join(conflicts) or "None"})
             st.dataframe(rows, hide_index=True)
-            st.caption("Published units and rounding are provisional. Inspect discrepancies before using these figures in the study.")
+            if is_verified:
+                st.caption("The benchmark references were checked against their source reports before collection.")
+            else:
+                st.caption("Published units and rounding are provisional. Inspect discrepancies before using these figures in the study.")
         else:
             st.info("No matching published key for these source questions.")
     with st.expander("Export"):
@@ -99,8 +110,7 @@ def show_report(run, session, latest):
 
 def render(run):
     latest = validate(run)
-    fixture = run["mode"] == "fixture"
-    st.info("Free offline demo · example tiers, scripted responses and simulated costs" if fixture else "Live responses · independent review")
+    st.info("Recorded model responses · independent review")
     path = RUNS / ("review-" + fingerprint(run) + ".json")
     if not path.exists():
         st.subheader("Prepare the review")

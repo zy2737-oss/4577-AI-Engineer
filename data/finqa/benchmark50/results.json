@@ -1,0 +1,154 @@
+{
+  "source": "FinQA official test split at 0f16e2867befa6840783e58be38c9efb9229d742",
+  "scoring": "Frozen reference value and unit, equivalent USD denominations and rounding to the published answer precision.",
+  "requests": 150,
+  "distinct_reports": 50,
+  "total_estimated_cost_usd": 0.7186289250000001,
+  "models": {
+    "Luna": {
+      "tier": "Luna",
+      "total": 50,
+      "answered": 50,
+      "correct": 47,
+      "estimated_cost": 0.008726425000000001,
+      "unknown_costs": 0,
+      "median_ms": 995.9879380039638,
+      "p95_ms": 1715.6427500012796,
+      "model_ids": [
+        "gpt-6-luna"
+      ],
+      "accuracy": 0.94,
+      "cost_per_correct": 0.0001856686170212766,
+      "verdicts": {
+        "Correct": 47,
+        "Wrong value": 3
+      },
+      "input_tokens": 55513,
+      "output_tokens": 4303,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 40945
+    },
+    "Sol": {
+      "tier": "Sol",
+      "total": 50,
+      "answered": 50,
+      "correct": 50,
+      "estimated_cost": 0.1394685,
+      "unknown_costs": 0,
+      "median_ms": 802.6342709927121,
+      "p95_ms": 1112.9402910009958,
+      "model_ids": [
+        "gpt-6.2-sol"
+      ],
+      "accuracy": 1.0,
+      "cost_per_correct": 0.00278937,
+      "verdicts": {
+        "Correct": 50
+      },
+      "input_tokens": 55513,
+      "output_tokens": 797,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 40945
+    },
+    "Astra": {
+      "tier": "Astra",
+      "total": 50,
+      "answered": 50,
+      "correct": 50,
+      "estimated_cost": 0.5704340000000001,
+      "unknown_costs": 0,
+      "median_ms": 1762.9350620045443,
+      "p95_ms": 2554.5254169992404,
+      "model_ids": [
+        "gpt-6.2-astra"
+      ],
+      "accuracy": 1.0,
+      "cost_per_correct": 0.011408680000000003,
+      "verdicts": {
+        "Correct": 50
+      },
+      "input_tokens": 55513,
+      "output_tokens": 1111,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 40945
+    }
+  },
+  "subgroups": {
+    "one_step": {
+      "Luna": {
+        "correct": 24,
+        "total": 25
+      },
+      "Sol": {
+        "correct": 25,
+        "total": 25
+      },
+      "Astra": {
+        "correct": 25,
+        "total": 25
+      }
+    },
+    "multi_step": {
+      "Luna": {
+        "correct": 23,
+        "total": 25
+      },
+      "Sol": {
+        "correct": 25,
+        "total": 25
+      },
+      "Astra": {
+        "correct": 25,
+        "total": 25
+      }
+    },
+    "percent": {
+      "Luna": {
+        "correct": 28,
+        "total": 30
+      },
+      "Sol": {
+        "correct": 30,
+        "total": 30
+      },
+      "Astra": {
+        "correct": 30,
+        "total": 30
+      }
+    },
+    "usd": {
+      "Luna": {
+        "correct": 19,
+        "total": 20
+      },
+      "Sol": {
+        "correct": 20,
+        "total": 20
+      },
+      "Astra": {
+        "correct": 20,
+        "total": 20
+      }
+    }
+  },
+  "paired": {
+    "Luna vs Sol": {
+      "both_correct": 47,
+      "left_only": 0,
+      "right_only": 3,
+      "both_wrong": 0
+    },
+    "Luna vs Astra": {
+      "both_correct": 47,
+      "left_only": 0,
+      "right_only": 3,
+      "both_wrong": 0
+    },
+    "Sol vs Astra": {
+      "both_correct": 50,
+      "left_only": 0,
+      "right_only": 0,
+      "both_wrong": 0
+    }
+  }
+}

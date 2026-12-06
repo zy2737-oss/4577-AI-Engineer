@@ -1,0 +1,1733 @@
+[
+  {
+    "id": "GIS/2018/page_110.pdf-3",
+    "report_id": "GIS/2018",
+    "steps": "One step",
+    "question": "what was the percent of the total noncancelable future lease commitments for operating leases that was due in 2020",
+    "program": "divide(115.7, 559.3)",
+    "evidence": {
+      "table_2": "in millions the fiscal 2020 of operating leases is 115.7 ; the fiscal 2020 of capital leases is 0.2 ;",
+      "table_7": "in millions the total noncancelable future lease commitments of operating leases is $ 559.3 ; the total noncancelable future lease commitments of capital leases is $ 0.5 ;"
+    },
+    "published_answer": "20.7%",
+    "executed_value": "0.2068657250134096191668156624",
+    "reference": "20.7",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "in millions",
+      "operating leases",
+      "capital leases"
+    ],
+    "source_units": [
+      "noncancelable future lease commitments are : in millions operating leases capital leases ."
+    ],
+    "literal_operands": [
+      "115.7",
+      "559.3"
+    ],
+    "candidate": "P1-02",
+    "audit_note": "Fiscal 2020 operating leases are 115.7 of 559.3 in total noncancelable operating lease commitments.",
+    "label": {
+      "value": "20.7",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "AMT/2003/page_102.pdf-1",
+    "report_id": "AMT/2003",
+    "steps": "One step",
+    "question": "what portion of the redemption amount of 6.25% ( 6.25 % ) notes was in accrued interest?",
+    "program": "divide(4.8, 221.9)",
+    "evidence": {
+      "table_8": "2004 the accreted value of the related warrants of $ 73684 is -44247 ( 44247 ) ;",
+      "text_8": "the total aggregate redemption price was $ 221.9 million , including $ 4.8 million in accrued interest ."
+    },
+    "published_answer": "2.2%",
+    "executed_value": "0.02163136547994592158630013520",
+    "reference": "2.2",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "2004",
+      "$ 73684"
+    ],
+    "source_units": [
+      "giving effect to the issuance of the 7.50% ( 7.50 % ) notes and the use of the net proceeds to redeem all of the outstanding 6.25% ( 6.25 % ) notes ; repurchases of $ 36.2 million principal amount of the 5.0% ( 5.0 % ) notes ; and a voluntary prepayment of $ 21.0 million of the term a loan under the credit fa"
+    ],
+    "literal_operands": [
+      "221.9",
+      "4.8"
+    ],
+    "candidate": "P1-04",
+    "audit_note": "The redemption narrative specifies 4.8 million of accrued interest within the total 221.9 million redemption price.",
+    "label": {
+      "value": "2.2",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "HOLX/2006/page_100.pdf-1",
+    "report_id": "HOLX/2006",
+    "steps": "One step",
+    "question": "what percentage of the estimated purchase price is goodwill?",
+    "program": "divide(6900, 31300)",
+    "evidence": {
+      "table_6": "net tangible assets acquired as of may 2 2006 the goodwill of $ 23700 is 6900 ;",
+      "table_7": "net tangible assets acquired as of may 2 2006 the estimated purchase price of $ 23700 is $ 31300 ;"
+    },
+    "published_answer": "22%",
+    "executed_value": "0.2204472843450479233226837061",
+    "reference": "22",
+    "decimals": 0,
+    "group": "P1",
+    "table_header": [
+      "net tangible assets acquired as of may 2 2006",
+      "$ 23700"
+    ],
+    "source_units": [
+      "notes to consolidated financial statements ( continued ) ( in thousands , except per share data ) company 2019s consolidated financial statements from the date of acquisition as part of its other business segment ."
+    ],
+    "literal_operands": [
+      "31300",
+      "6900"
+    ],
+    "candidate": "P1-05",
+    "audit_note": "The May 2 acquisition allocation gives goodwill of 6900 and an estimated purchase price of 31300.",
+    "label": {
+      "value": "22",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "HOLX/2009/page_127.pdf-3",
+    "report_id": "HOLX/2009",
+    "steps": "One step",
+    "question": "what percent of the purchase was in cash?",
+    "program": "divide(2094800, 6156900)",
+    "evidence": {
+      "table_5": "cash portion of consideration the total estimated purchase price of $ 2094800 is $ 6156900 ;",
+      "text_14": "( i ) purchase price the purchase price is as follows: ."
+    },
+    "published_answer": "34%",
+    "executed_value": "0.3402361578066884308661826569",
+    "reference": "34",
+    "decimals": 0,
+    "group": "P1",
+    "table_header": [
+      "cash portion of consideration",
+      "$ 2094800"
+    ],
+    "source_units": [
+      "notes to consolidated financial statements ( continued ) ( in thousands , except per share data ) cytyc , headquartered in marlborough , massachusetts , is a diversified diagnostic and medical device company that designs , develops , manufactures , and markets innovative and clinically effective diagnostics a"
+    ],
+    "literal_operands": [
+      "2094800",
+      "6156900"
+    ],
+    "candidate": "P1-06",
+    "audit_note": "Cytyc merger consideration includes 2094800 in cash out of the 6156900 aggregate purchase price.",
+    "label": {
+      "value": "34",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "MS/2007/page_179.pdf-1",
+    "report_id": "MS/2007",
+    "steps": "One step",
+    "question": "what percentage of the net assets acquired is goodwill?",
+    "program": "divide(247, 1676)",
+    "evidence": {
+      "table_2": "the goodwill of at february 17 2006 ( dollars in millions ) is 247 ;",
+      "table_7": "the net assets acquired of at february 17 2006 ( dollars in millions ) is $ 1676 ;"
+    },
+    "published_answer": "15%",
+    "executed_value": "0.1473747016706443914081145585",
+    "reference": "15",
+    "decimals": 0,
+    "group": "P1",
+    "table_header": [
+      "",
+      "at february 17 2006 ( dollars in millions )"
+    ],
+    "source_units": [
+      "the following table summarizes the fair values of the assets acquired and the liabilities assumed at the date of the acquisition : at february 17 , 2006 ( dollars in millions ) ."
+    ],
+    "literal_operands": [
+      "1676",
+      "247"
+    ],
+    "candidate": "P1-07",
+    "audit_note": "The February 17 acquisition table lists 247 of goodwill and 1676 of net assets acquired.",
+    "label": {
+      "value": "15",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "UPS/2010/page_52.pdf-1",
+    "report_id": "UPS/2010",
+    "steps": "One step",
+    "question": "what percentage of total expected cash outflow to satisfy contractual obligations and commitments as of december 31 , 2010 are due in 2012?",
+    "program": "divide(1334, 23556)",
+    "evidence": {
+      "table_8": "commitment type the total of 2011 is $ 2944 ; the total of 2012 is $ 1334 ; the total of 2013 is $ 3515 ; the total of 2014 is $ 2059 ; the total of 2015 is $ 820 ; the total of after 2016 is $ 12884 ; the total of total is $ 23556 ;"
+    },
+    "published_answer": "6%",
+    "executed_value": "0.05663100696213278994735948378",
+    "reference": "6",
+    "decimals": 0,
+    "group": "P1",
+    "table_header": [
+      "commitment type",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "after 2016",
+      "total"
+    ],
+    "source_units": [
+      "the following table summarizes the expected cash outflow to satisfy our contractual obligations and commitments as of december 31 , 2010 ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "1334",
+      "23556"
+    ],
+    "candidate": "P1-08",
+    "audit_note": "Contractual-obligation table totals 1334 due in 2012 versus 23556 across all years.",
+    "label": {
+      "value": "6",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "AAL/2013/page_172.pdf-4",
+    "report_id": "AAL/2013",
+    "steps": "One step",
+    "question": "what portion of the total bankruptcy settlement obligations are related to single-dip equity obligations?",
+    "program": "divide(1246, 5424)",
+    "evidence": {
+      "table_1": "aag series a preferred stock the single-dip equity obligations of $ 3329 is 1246 ;",
+      "table_3": "aag series a preferred stock the total of $ 3329 is $ 5424 ;"
+    },
+    "published_answer": "23.0%",
+    "executed_value": "0.2297197640117994100294985251",
+    "reference": "23.0",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "aag series a preferred stock",
+      "$ 3329"
+    ],
+    "source_units": [
+      "bankruptcy settlement obligations as of december 31 , 2013 , the components of \"claims and other bankruptcy settlement obligations\" on american's consolidated balance sheet are as follows ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "1246",
+      "5424"
+    ],
+    "candidate": "P1-09",
+    "audit_note": "Single-dip equity obligation is 1246 and the bankruptcy-related table total is 5424.",
+    "label": {
+      "value": "23.0",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "IP/2006/page_75.pdf-4",
+    "report_id": "IP/2006",
+    "steps": "One step",
+    "question": "what was the percentage of total future minimum commitments under existing non-cancelable leases and purchase obligations associated with purchase obligations in 2007",
+    "program": "divide(2329, 2473)",
+    "evidence": {
+      "table_2": "in millions the purchase obligations ( bc ) of 2007 is 2329 ; the purchase obligations ( bc ) of 2008 is 462 ; the purchase obligations ( bc ) of 2009 is 362 ; the purchase obligations ( bc ) of 2010 is 352 ; the purchase obligations ( bc ) of 2011 is 323 ; the purchase obligations ( bc ) of thereafter is 1794 ;",
+      "table_3": "in millions the total of 2007 is $ 2473 ; the total of 2008 is $ 579 ; the total of 2009 is $ 456 ; the total of 2010 is $ 426 ; the total of 2011 is $ 383 ; the total of thereafter is $ 1904 ;"
+    },
+    "published_answer": "94.2%",
+    "executed_value": "0.9417711281843914274160938132",
+    "reference": "94.2",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "in millions",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "thereafter"
+    ],
+    "source_units": [
+      "at december 31 , 2006 , total future minimum commitments under existing non-cancelable leases and purchase obligations were as follows : in millions 2007 2008 2009 2010 2011 thereafter ."
+    ],
+    "literal_operands": [
+      "2329",
+      "2473"
+    ],
+    "candidate": "P1-10",
+    "audit_note": "The 2007 column gives 2329 of purchase obligations and 2473 combined commitments.",
+    "label": {
+      "value": "94.2",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "ALXN/2016/page_153.pdf-4",
+    "report_id": "ALXN/2016",
+    "steps": "One step",
+    "question": "what portion of total outstanding term loan is due in the next 12 months as of december 31 , 2016?",
+    "program": "divide(175, 3081)",
+    "evidence": {
+      "text_16": "at december 31 , 2016 , we had $ 3081 outstanding on the term loan and zero outstanding on the revolving facility .",
+      "text_20": "based upon our intent and ability to make payments during 2017 , we included $ 175 within current liabilities on our consolidated balance sheet as of december 31 , 2016 , net of current deferred financing costs ."
+    },
+    "published_answer": "5.7%",
+    "executed_value": "0.05679974034404414151249594288",
+    "reference": "5.7",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "2017",
+      "$ 2014"
+    ],
+    "source_units": [
+      "notes to consolidated financial statements for the years ended december 31 , 2016 , 2015 and 2014 ( amounts in millions except per share amounts ) depending upon our consolidated net leverage ratio ( as calculated in accordance with the credit agreement ) ."
+    ],
+    "literal_operands": [
+      "175",
+      "3081"
+    ],
+    "candidate": "P1-12",
+    "audit_note": "The 2016 term-loan balance is 3081; the payable amount included in current liabilities for 2017 is 175.",
+    "label": {
+      "value": "5.7",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "STT/2011/page_69.pdf-4",
+    "report_id": "STT/2011",
+    "steps": "One step",
+    "question": "what percentage of restructuring cost comes from employee-related costs?",
+    "program": "divide(190, 289)",
+    "evidence": {
+      "table_3": "( in millions ) the total of employee-related costs is $ 190 ; the total of real estate consolidation is $ 58 ; the total of information technology costs is $ 41 ; the total of total is $ 289 ;"
+    },
+    "published_answer": "65.7%",
+    "executed_value": "0.6574394463667820069204152249",
+    "reference": "65.7",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "( in millions )",
+      "employee-related costs",
+      "real estate consolidation",
+      "information technology costs",
+      "total"
+    ],
+    "source_units": [
+      "the following table presents the charges by type of cost : ( in millions ) employee-related real estate consolidation information technology costs total ."
+    ],
+    "literal_operands": [
+      "190",
+      "289"
+    ],
+    "candidate": "P1-13",
+    "audit_note": "The restructuring table gives 190 of employee-related costs and 289 total costs.",
+    "label": {
+      "value": "65.7",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "CMCSA/2015/page_67.pdf-1",
+    "report_id": "CMCSA/2015",
+    "steps": "One step",
+    "question": "what was the percentage cable distribution systems capital expenditures of the capital expenditures incurred in cable communications segment capital expenditures in 2015?",
+    "program": "divide(2424, 7034)",
+    "evidence": {
+      "table_1": "year ended december 31 ( in millions ) the cable distribution system of 2015 is $ 2424 ; the cable distribution system of 2014 is $ 2047 ; the cable distribution system of 2013 is $ 1819 ;",
+      "table_3": "year ended december 31 ( in millions ) the other equipment of 2015 is 756 ; the other equipment of 2014 is 613 ; the other equipment of 2013 is 527 ;",
+      "table_5": "year ended december 31 ( in millions ) the total of 2015 is $ 7034 ; the total of 2014 is $ 6154 ; the total of 2013 is $ 5403 ;"
+    },
+    "published_answer": "34%",
+    "executed_value": "0.3446118851293716235427921524",
+    "reference": "34",
+    "decimals": 0,
+    "group": "P1",
+    "table_header": [
+      "year ended december 31 ( in millions )",
+      "2015",
+      "2014",
+      "2013"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "2424",
+      "7034"
+    ],
+    "candidate": "P1-15",
+    "audit_note": "2015 cable distribution system capital spending is 2424 against 7034 total cable communications capital spending.",
+    "label": {
+      "value": "34",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "IPG/2008/page_72.pdf-4",
+    "report_id": "IPG/2008",
+    "steps": "One step",
+    "question": "what percentage of balance of unrecognized tax benefits at the end of 2008 would impact the effective tax rate if recognized?",
+    "program": "divide(131.8, 148.8)",
+    "evidence": {
+      "table_7": "the balance at end of period of 2008 is $ 148.8 ; the balance at end of period of 2007 is $ 134.8 ;",
+      "text_4": "included in the total amount of unrecognized tax benefits of $ 148.8 as of december 31 , 2008 , is $ 131.8 of tax benefits that , if recognized , would impact the effective tax rate and $ 17.1 of tax benefits that , if recognized , would result in adjustments to other tax accounts , primarily deferred taxes ."
+    },
+    "published_answer": "88.6%",
+    "executed_value": "0.8857526881720430107526881720",
+    "reference": "88.6",
+    "decimals": 1,
+    "group": "P1",
+    "table_header": [
+      "",
+      "2008",
+      "2007"
+    ],
+    "source_units": [
+      "notes to consolidated financial statements 2014 ( continued ) ( amounts in millions , except per share amounts ) withholding taxes on temporary differences resulting from earnings for certain foreign subsidiaries which are permanently reinvested outside the u.s ."
+    ],
+    "literal_operands": [
+      "131.8",
+      "148.8"
+    ],
+    "candidate": "P1-18",
+    "audit_note": "The 2008 text explicitly identifies 131.8 of the 148.8 unrecognized tax benefit balance that would affect the effective tax rate.",
+    "label": {
+      "value": "88.6",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "DISCA/2014/page_64.pdf-1",
+    "report_id": "DISCA/2014",
+    "steps": "Multi-step",
+    "question": "what was the percentage cumulative total shareholder return on disca common stock for the five year period ended december 31 , 2014?",
+    "program": "subtract(224.65, const_100), divide(#0, const_100)",
+    "evidence": {
+      "table_1": "the disca of december 312009 is $ 100.00 ; the disca of december 312010 is $ 135.96 ; the disca of december 312011 is $ 133.58 ; the disca of december 312012 is $ 206.98 ; the disca of december 312013 is $ 294.82 ; the disca of december 312014 is $ 224.65 ;"
+    },
+    "published_answer": "124.65%",
+    "executed_value": "1.2465",
+    "reference": "124.65",
+    "decimals": 2,
+    "group": "P2",
+    "table_header": [
+      "",
+      "december 312009",
+      "december 312010",
+      "december 312011",
+      "december 312012",
+      "december 312013",
+      "december 312014"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "224.65"
+    ],
+    "candidate": "P2-01",
+    "audit_note": "DISCA is 224.65 at December 2014 on a December 2009 starting investment of 100 including reinvested dividends.",
+    "label": {
+      "value": "124.65",
+      "unit": "%",
+      "decimals": 2
+    }
+  },
+  {
+    "id": "AMT/2007/page_127.pdf-4",
+    "report_id": "AMT/2007",
+    "steps": "Multi-step",
+    "question": "what is the growth rate in the price of shares purchased by employees from 2006 to 2007?",
+    "program": "subtract(33.93, 24.98), divide(#0, 24.98)",
+    "evidence": {
+      "text_20": "during the 2007 , 2006 and 2005 , offering periods , employees purchased 48886 , 53210 and 50119 shares , respectively , at weighted average prices per share of $ 33.93 , $ 24.98 and $ 15.32 , respectively ."
+    },
+    "published_answer": "35.8%",
+    "executed_value": "0.3582866293034427542033626902",
+    "reference": "35.8",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "",
+      "2007",
+      "2006",
+      "2005"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "24.98",
+      "33.93"
+    ],
+    "candidate": "P2-02",
+    "audit_note": "Narrative lists employee share prices of 33.93 in 2007 and 24.98 in 2006.",
+    "label": {
+      "value": "35.8",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "CB/2010/page_83.pdf-2",
+    "report_id": "CB/2010",
+    "steps": "Multi-step",
+    "question": "what is the percent change in the fair value financial market instruments as part of the hedging strategy during 2010 compare to 2009?",
+    "program": "subtract(21, 47), divide(#0, 47)",
+    "evidence": {
+      "text_17": "ace tempest life re owned financial market instruments as part of the hedging strategy with a fair value of $ 21 million and $ 47 million at december 31 , 2010 , and 2009 , respectively ."
+    },
+    "published_answer": "-55.3%",
+    "executed_value": "-0.5531914893617021276595744681",
+    "reference": "-55.3",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "year of first payment eligibility",
+      "percent ofliving benefitaccount values"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "21",
+      "47"
+    ],
+    "candidate": "P2-03",
+    "audit_note": "Hedging instruments fair values were 21 million in 2010 and 47 million in 2009.",
+    "label": {
+      "value": "-55.3",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "UAA/2016/page_42.pdf-3",
+    "report_id": "UAA/2016",
+    "steps": "Multi-step",
+    "question": "what was the percentage change in inventories from 2015 to 2016?",
+    "program": "subtract(917491, 783031), divide(#0, 783031)",
+    "evidence": {
+      "table_3": "( in thousands ) the inventories of at december 31 , 2016 is 917491 ; the inventories of at december 31 , 2015 is 783031 ; the inventories of at december 31 , 2014 is 536714 ; the inventories of at december 31 , 2013 is 469006 ; the inventories of at december 31 , 2012 is 319286 ;"
+    },
+    "published_answer": "17%",
+    "executed_value": "0.1717173394156808606555806858",
+    "reference": "17",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "( in thousands )",
+      "at december 31 , 2016",
+      "at december 31 , 2015",
+      "at december 31 , 2014",
+      "at december 31 , 2013",
+      "at december 31 , 2012"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "783031",
+      "917491"
+    ],
+    "candidate": "P2-04",
+    "audit_note": "Inventory table shows 917491 at 2016 year end and 783031 at 2015 year end.",
+    "label": {
+      "value": "17",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "LMT/2015/page_89.pdf-3",
+    "report_id": "LMT/2015",
+    "steps": "Multi-step",
+    "question": "what was the percentage change in diluted earnings per common share from continuing operations from 2014 to 2015?",
+    "program": "subtract(11.24, 10.79), divide(#0, 10.79)",
+    "evidence": {
+      "table_4": "the diluted earnings per common share from continuing operations of 2015 is 11.24 ; the diluted earnings per common share from continuing operations of 2014 is 10.79 ;"
+    },
+    "published_answer": "4%",
+    "executed_value": "0.04170528266913809082483781279",
+    "reference": "4",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "",
+      "2015",
+      "2014"
+    ],
+    "source_units": [
+      "supplemental pro forma financial information ( unaudited ) the following table presents summarized unaudited pro forma financial information as if sikorsky had been included in our financial results for the entire years in 2015 and 2014 ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "10.79",
+      "11.24"
+    ],
+    "candidate": "P2-05",
+    "audit_note": "The specified continuing-operations diluted earnings per share were 11.24 in 2015 and 10.79 in 2014.",
+    "label": {
+      "value": "4",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "RSG/2016/page_139.pdf-1",
+    "report_id": "RSG/2016",
+    "steps": "Multi-step",
+    "question": "what was the percent of the change in the weighted average cost per share from 2015 to 2016",
+    "program": "subtract(48.56, 41.39), divide(#0, 41.39)",
+    "evidence": {
+      "table_3": "the weighted average cost per share of 2016 is $ 48.56 ; the weighted average cost per share of 2015 is $ 41.39 ;"
+    },
+    "published_answer": "17.32%",
+    "executed_value": "0.1732302488523798018845131674",
+    "reference": "17.32",
+    "decimals": 2,
+    "group": "P2",
+    "table_header": [
+      "",
+      "2016",
+      "2015"
+    ],
+    "source_units": [
+      "stock repurchases and dividends stock repurchases stock repurchase activity during the years ended december 31 , 2016 and 2015 follows ( in millions except per share amounts ) : ."
+    ],
+    "literal_operands": [
+      "41.39",
+      "48.56"
+    ],
+    "candidate": "P2-06",
+    "audit_note": "The weighted-average cost per share row shows 48.56 in 2016 and 41.39 in 2015.",
+    "label": {
+      "value": "17.32",
+      "unit": "%",
+      "decimals": 2
+    }
+  },
+  {
+    "id": "GS/2012/page_142.pdf-1",
+    "report_id": "GS/2012",
+    "steps": "Multi-step",
+    "question": "what was the percentage change in net derivative liabilities under bilateral agreements between 2011 and 2012?",
+    "program": "subtract(27885, 35066), divide(#0, 35066)",
+    "evidence": {
+      "table_1": "in millions the net derivative liabilities under bilateral agreements of as of december 2012 is $ 27885 ; the net derivative liabilities under bilateral agreements of as of december 2011 is $ 35066 ;"
+    },
+    "published_answer": "-20%",
+    "executed_value": "-0.2047852620772258027719158159",
+    "reference": "-20",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "in millions",
+      "as of december 2012",
+      "as of december 2011"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "27885",
+      "35066"
+    ],
+    "candidate": "P2-08",
+    "audit_note": "Net derivative liabilities under bilateral agreements were 27885 in 2012 and 35066 in 2011.",
+    "label": {
+      "value": "-20",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "RCL/2012/page_75.pdf-2",
+    "report_id": "RCL/2012",
+    "steps": "Multi-step",
+    "question": "what was the percentage increase in the port call costs included from 2011 to 2012",
+    "program": "subtract(459.8, 442.9), divide(#0, 442.9)",
+    "evidence": {
+      "text_23": "the amounts of such port costs included in passenger ticket revenues on a gross basis were $ 459.8 million , $ 442.9 million and $ 398.0 million for the years 2012 , 2011 and 2010 , respectively ."
+    },
+    "published_answer": "3.8%",
+    "executed_value": "0.03815759765184014450214495371",
+    "reference": "3.8",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "",
+      "years"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "442.9",
+      "459.8"
+    ],
+    "candidate": "P2-09",
+    "audit_note": "2012 gross port costs were 459.8 million versus 442.9 million in 2011.",
+    "label": {
+      "value": "3.8",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "JPM/2014/page_122.pdf-2",
+    "report_id": "JPM/2014",
+    "steps": "Multi-step",
+    "question": "what was the percentage change in total wholesale credit-related assets from 2013 to 2014?",
+    "program": "subtract(438861, 414067), divide(#0, 414067)",
+    "evidence": {
+      "table_7": "december 31 , ( in millions ) the total wholesale credit-related assets of december 31 , 2014 is 438861 ; the total wholesale credit-related assets of december 31 , 2013 is 414067 ; the total wholesale credit-related assets of 2014 is 899 ; the total wholesale credit-related assets of 2013 is 1459 ;"
+    },
+    "published_answer": "6%",
+    "executed_value": "0.05987919829399589921437834940",
+    "reference": "6",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "december 31 , ( in millions )",
+      "december 31 , 2014",
+      "december 31 , 2013",
+      "2014",
+      "2013"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "414067",
+      "438861"
+    ],
+    "candidate": "P2-10",
+    "audit_note": "Total wholesale credit-related assets were 438861 in 2014 and 414067 in 2013.",
+    "label": {
+      "value": "6",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "MMM/2013/page_75.pdf-2",
+    "report_id": "MMM/2013",
+    "steps": "Multi-step",
+    "question": "what was the percentage change in the domestic manufacturer 2019s deduction activity from 2012 to 2013",
+    "program": "subtract(1.6, 1.2), divide(#0, 1.2)",
+    "evidence": {
+      "table_6": "the domestic manufacturer 2019s deduction of 2013 is -1.6 ( 1.6 ) ; the domestic manufacturer 2019s deduction of 2012 is -1.2 ( 1.2 ) ; the domestic manufacturer 2019s deduction of 2011 is -1.5 ( 1.5 ) ;"
+    },
+    "published_answer": "33.3%",
+    "executed_value": "0.3333333333333333333333333333",
+    "reference": "33.3",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "",
+      "2013",
+      "2012",
+      "2011"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "1.2",
+      "1.6"
+    ],
+    "candidate": "P2-11",
+    "audit_note": "Domestic manufacturer deduction magnitudes were 1.6 in 2013 versus 1.2 in 2012.",
+    "label": {
+      "value": "33.3",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "PPG/2008/page_52.pdf-4",
+    "report_id": "PPG/2008",
+    "steps": "Multi-step",
+    "question": "what was the percentage net change in the accrued liability for unrecognized tax benefits from 2007 to 2008?",
+    "program": "subtract(99, 110), divide(#0, 110)",
+    "evidence": {
+      "table_9": "( millions ) the balance at december 31 of 2008 is $ 99 ; the balance at december 31 of 2007 is $ 110 ;"
+    },
+    "published_answer": "-10%",
+    "executed_value": "-0.1",
+    "reference": "-10",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "( millions )",
+      "2008",
+      "2007"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "110",
+      "99"
+    ],
+    "candidate": "P2-14",
+    "audit_note": "The accrued liability ending balance fell from 110 in 2007 to 99 in 2008.",
+    "label": {
+      "value": "-10",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "ABMD/2012/page_79.pdf-3",
+    "report_id": "ABMD/2012",
+    "steps": "Multi-step",
+    "question": "what is the percentage increase in base rent for danvers , massachusetts facility from the period 2008-2010 to 2010 - 2014?",
+    "program": "subtract(64350, 40000), divide(#0, 40000)",
+    "evidence": {
+      "text_17": "monthly rent under the facility lease is as follows : 2022 the base rent for november 2008 through june 2010 was $ 40000 per month ; 2022 the base rent for july 2010 through february 2014 is $ 64350 per month ; and 2022 the base rent for march 2014 through february 2016 will be $ 66000 per month ."
+    },
+    "published_answer": "60.9%",
+    "executed_value": "0.60875",
+    "reference": "60.9",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "fiscal year ending march 31,",
+      "operating leases ( in $ 000s )"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "40000",
+      "64350"
+    ],
+    "candidate": "P2-17",
+    "audit_note": "Monthly base rent for Danvers increased from 40000 in the first period to 64350 in the second.",
+    "label": {
+      "value": "60.9",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "ADBE/2008/page_89.pdf-2",
+    "report_id": "ADBE/2008",
+    "steps": "Multi-step",
+    "question": "what is the percentage change in the the gross liability for unrecognized tax benefits during 2008 compare to 2007?",
+    "program": "subtract(139549, 201808), divide(#0, 201808)",
+    "evidence": {
+      "table_6": "beginning balance as of december 1 2007 the ending balance as of november 28 2008 of $ 201808 is $ 139549 ;"
+    },
+    "published_answer": "-30.9%",
+    "executed_value": "-0.3085061048124950447950527234",
+    "reference": "-30.9",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "beginning balance as of december 1 2007",
+      "$ 201808"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "139549",
+      "201808"
+    ],
+    "candidate": "P2-18",
+    "audit_note": "The gross liability went from 201808 at the beginning of the 2008 fiscal period to 139549 at its end.",
+    "label": {
+      "value": "-30.9",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "LMT/2014/page_50.pdf-1",
+    "report_id": "LMT/2014",
+    "steps": "Multi-step",
+    "question": "what was the percent of the increase in the backlog from 2012 to 2013",
+    "program": "subtract(20500, 18100), divide(#0, 18100)",
+    "evidence": {
+      "table_4": "the backlog at year-end of 2014 is $ 18900 ; the backlog at year-end of 2013 is $ 20500 ; the backlog at year-end of 2012 is $ 18100 ;"
+    },
+    "published_answer": "13.3%",
+    "executed_value": "0.1325966850828729281767955801",
+    "reference": "13.3",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "",
+      "2014",
+      "2013",
+      "2012"
+    ],
+    "source_units": [
+      "space systems 2019 operating results included the following ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "18100",
+      "20500"
+    ],
+    "candidate": "P2-19",
+    "audit_note": "The year-end backlog was 20500 in 2013 and 18100 in 2012.",
+    "label": {
+      "value": "13.3",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "BLK/2012/page_145.pdf-3",
+    "report_id": "BLK/2012",
+    "steps": "Multi-step",
+    "question": "what portion of the total long-term borrowings is due in the next 36 months?",
+    "program": "add(750, 1000), add(#0, 750), divide(#1, 5700)",
+    "evidence": {
+      "table_1": "( dollar amounts in millions ) the floating rate notes due 2013 of maturity amount is $ 750 ; the floating rate notes due 2013 of unamortized discount is $ 2014 ; the floating rate notes due 2013 of carrying value is $ 750 ; the floating rate notes due 2013 of fair value is $ 750 ;",
+      "table_2": "( dollar amounts in millions ) the 3.50% ( 3.50 % ) notes due 2014 of maturity amount is 1000 ; the 3.50% ( 3.50 % ) notes due 2014 of unamortized discount is 2014 ; the 3.50% ( 3.50 % ) notes due 2014 of carrying value is 1000 ; the 3.50% ( 3.50 % ) notes due 2014 of fair value is 1058 ;",
+      "table_3": "( dollar amounts in millions ) the 1.375% ( 1.375 % ) notes due 2015 of maturity amount is 750 ; the 1.375% ( 1.375 % ) notes due 2015 of unamortized discount is 2014 ; the 1.375% ( 1.375 % ) notes due 2015 of carrying value is 750 ; the 1.375% ( 1.375 % ) notes due 2015 of fair value is 762 ;",
+      "table_8": "( dollar amounts in millions ) the total long-term borrowings of maturity amount is $ 5700 ; the total long-term borrowings of unamortized discount is $ -13 ( 13 ) ; the total long-term borrowings of carrying value is $ 5687 ; the total long-term borrowings of fair value is $ 6275 ;"
+    },
+    "published_answer": "43.9%",
+    "executed_value": "0.4385964912280701754385964912",
+    "reference": "43.9",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "( dollar amounts in millions )",
+      "maturity amount",
+      "unamortized discount",
+      "carrying value",
+      "fair value"
+    ],
+    "source_units": [
+      "long-term borrowings the carrying value and fair value of long-term borrowings estimated using market prices at december 31 , 2012 included the following : ( dollar amounts in millions ) maturity amount unamortized discount carrying value fair value ."
+    ],
+    "literal_operands": [
+      "1000",
+      "5700",
+      "750"
+    ],
+    "candidate": "P2-21",
+    "audit_note": "Maturities in 2013 through 2015 are 750, 1000, and 750, against total maturity amount 5700.",
+    "label": {
+      "value": "43.9",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "BLL/2010/page_35.pdf-3",
+    "report_id": "BLL/2010",
+    "steps": "Multi-step",
+    "question": "what was the percentage change in net sales for the discontinued operations between 2008 and 2009?",
+    "program": "subtract(634.9, 735.4), divide(#0, 735.4)",
+    "evidence": {
+      "table_1": "( $ in millions ) the net sales of 2010 is $ 318.5 ; the net sales of 2009 is $ 634.9 ; the net sales of 2008 is $ 735.4 ;"
+    },
+    "published_answer": "-14%",
+    "executed_value": "-0.1366603209137884144683165624",
+    "reference": "-14",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "( $ in millions )",
+      "2010",
+      "2009",
+      "2008"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "634.9",
+      "735.4"
+    ],
+    "candidate": "P2-22",
+    "audit_note": "Discontinued operations net sales were 634.9 in 2009 and 735.4 in 2008.",
+    "label": {
+      "value": "-14",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "MRK/2013/page_3.pdf-2",
+    "report_id": "MRK/2013",
+    "steps": "Multi-step",
+    "question": "what is the growth rate in total sales in 2012?",
+    "program": "subtract(47267, 48047), divide(#0, 48047)",
+    "evidence": {
+      "table_1": "( $ in millions ) the total sales of 2013 is $ 44033 ; the total sales of 2012 is $ 47267 ; the total sales of 2011 is $ 48047 ;"
+    },
+    "published_answer": "-1.6%",
+    "executed_value": "-0.01623410410639582075884030220",
+    "reference": "-1.6",
+    "decimals": 1,
+    "group": "P2",
+    "table_header": [
+      "( $ in millions )",
+      "2013",
+      "2012",
+      "2011"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "47267",
+      "48047"
+    ],
+    "candidate": "P2-24",
+    "audit_note": "Total 2012 sales were 47267 versus 48047 in 2011.",
+    "label": {
+      "value": "-1.6",
+      "unit": "%",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "MSI/2012/page_87.pdf-4",
+    "report_id": "MSI/2012",
+    "steps": "Multi-step",
+    "question": "what was the percent change in number of shares purchased by employees between 2010 and 2011",
+    "program": "subtract(2.2, 2.7), divide(#0, 2.7)",
+    "evidence": {
+      "text_3": "after temporarily suspending all matching contributions , effective july 1 , 2010 , the company reinstated matching contributions and provides a dollar for dollar ( 100% ( 100 % ) ) match on the first 4% ( 4 % ) of employee contributions .",
+      "table_3": "the dividend yield of 2012 is 2.2% ( 2.2 % ) ; the dividend yield of 2011 is 0.0% ( 0.0 % ) ; the dividend yield of 2010 is 0.0% ( 0.0 % ) ;",
+      "text_17": "for the years ended december 31 , 2012 , 2011 and 2010 , employees purchased 1.4 million , 2.2 million and 2.7 million shares , respectively , at purchase prices of $ 34.52 and $ 42.96 , $ 30.56 and $ 35.61 , and $ 41.79 and $ 42.00 , respectively ."
+    },
+    "published_answer": "-19%",
+    "executed_value": "-0.1851851851851851851851851852",
+    "reference": "-19",
+    "decimals": 0,
+    "group": "P2",
+    "table_header": [
+      "",
+      "2012",
+      "2011",
+      "2010"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "2.2",
+      "2.7"
+    ],
+    "candidate": "P2-26",
+    "audit_note": "The employee purchase narrative states 2.2 million shares in 2011 and 2.7 million in 2010.",
+    "label": {
+      "value": "-19",
+      "unit": "%",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "MSI/2007/page_70.pdf-2",
+    "report_id": "MSI/2007",
+    "steps": "One step",
+    "question": "in 2006 , what was the net sales to the segment 2019s top five customers in millions",
+    "program": "multiply(5400, 45%)",
+    "evidence": {
+      "table_1": "( dollars in millions ) the segment net sales of years ended december 31 2007 is $ 7729 ; the segment net sales of years ended december 31 2006 is $ 5400 ; the segment net sales of years ended december 31 2005 is $ 5038 ; the segment net sales of years ended december 31 2007 20142006 is 43% ( 43 % ) ; the segment net sales of 2006 20142005 is 7% ( 7 % ) ;",
+      "text_8": "in 2006 , net sales to the segment 2019s top five customers , which included sprint nextel , comcast corporation , verizon , kddi and china mobile , represented 45% ( 45 % ) of the segment 2019s total net sales ."
+    },
+    "published_answer": "2430",
+    "executed_value": "2430.00",
+    "reference": "2430",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "( dollars in millions )",
+      "years ended december 31 2007",
+      "years ended december 31 2006",
+      "years ended december 31 2005",
+      "years ended december 31 2007 20142006",
+      "2006 20142005"
+    ],
+    "source_units": [
+      "( dollars in millions ) 2007 2006 2005 2007 20142006 2006 20142005 years ended december 31 percent change ."
+    ],
+    "literal_operands": [
+      "0.45",
+      "5400"
+    ],
+    "candidate": "D1-02",
+    "audit_note": "2006 net sales were 5400 million and 45 percent went to the top five customers.",
+    "label": {
+      "value": "2430",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "AAPL/2003/page_48.pdf-2",
+    "report_id": "AAPL/2003",
+    "steps": "One step",
+    "question": "what was the net change in millions of asset retirement liability in the year ended september 27 2003?",
+    "program": "subtract(7.2, 5.5)",
+    "evidence": {
+      "table_3": "asset retirement liability recorded at september 29 2002 the asset retirement liability as of september 27 2003 of $ 5.5 is $ 7.2 ;",
+      "table_0": "asset retirement liability recorded at september 29 2002 the asset retirement liability recorded at september 29 2002 of $ 5.5 is $ 5.5 ;"
+    },
+    "published_answer": "1.7",
+    "executed_value": "1.7",
+    "reference": "1.7",
+    "decimals": 1,
+    "group": "D1",
+    "table_header": [
+      "asset retirement liability recorded at september 29 2002",
+      "$ 5.5"
+    ],
+    "source_units": [
+      "the following table reconciles changes in the company 2019s asset retirement liability for fiscal 2003 ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "5.5",
+      "7.2"
+    ],
+    "candidate": "D1-03",
+    "audit_note": "The asset retirement liability reconciles from 5.5 million at September 2002 to 7.2 million at September 2003.",
+    "label": {
+      "value": "1.7",
+      "unit": "USD million",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "CDNS/2018/page_66.pdf-4",
+    "report_id": "CDNS/2018",
+    "steps": "One step",
+    "question": "what is the net effect of the cumulative effect adjustments , net of income tax effects , to beginning retained earnings for new accounting standards adopted by cadence on the retained earnings balance as adjusted for december 30 , 2017 , in thousands?",
+    "program": "subtract(426932, 341003)",
+    "evidence": {
+      "table_1": "the balance december 30 2017 as previously reported of retained earnings ( in thousands ) is $ 341003 ;",
+      "table_6": "the balance december 30 2017 as adjusted of retained earnings ( in thousands ) is 426932 ;"
+    },
+    "published_answer": "85929",
+    "executed_value": "85929",
+    "reference": "85929",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "",
+      "retained earnings ( in thousands )"
+    ],
+    "source_units": [
+      "cumulative effect adjustments to retained earnings the following table presents the cumulative effect adjustments , net of income tax effects , to beginning retained earnings for new accounting standards adopted by cadence on the first day of fiscal 2018 : retained earnings ( in thousands ) ."
+    ],
+    "literal_operands": [
+      "341003",
+      "426932"
+    ],
+    "candidate": "D1-04",
+    "audit_note": "The same December 30, 2017 retained-earnings balance is 341003 before adjustments and 426932 after, in thousands.",
+    "label": {
+      "value": "85929",
+      "unit": "USD thousand",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "FBHS/2017/page_22.pdf-2",
+    "report_id": "FBHS/2017",
+    "steps": "One step",
+    "question": "what was the amount of sales in that went to international markets in millions",
+    "program": "multiply(5283.3, 15%)",
+    "evidence": {
+      "table_5": "segment the total of 2017net sales ( in millions ) is $ 5283.3 ; the total of percentage of total 2017 net sales is 100% ( 100 % ) ; the total of key brands is ;",
+      "text_11": "( a ) thomasville is a registered trademark of hhg global designs llc .",
+      "text_14": "approximately 15% ( 15 % ) of 2017 net sales were to international markets , and sales to two of the company 2019s customers , the home depot , inc ."
+    },
+    "published_answer": "792.5",
+    "executed_value": "792.495",
+    "reference": "792.5",
+    "decimals": 1,
+    "group": "D1",
+    "table_header": [
+      "segment",
+      "2017net sales ( in millions )",
+      "percentage of total 2017 net sales",
+      "key brands"
+    ],
+    "source_units": [
+      "the following table shows net sales for each of these segments and key brands within each segment : segment net sales ( in millions ) percentage of total 2017 net sales key brands cabinets $ 2467.1 47% ( 47 % ) aristokraft , diamond , mid-continent , kitchen craft , schrock , homecrest , omega , thomasville ("
+    ],
+    "literal_operands": [
+      "0.15",
+      "5283.3"
+    ],
+    "candidate": "D1-06",
+    "audit_note": "The filing puts 2017 net sales at 5283.3 million and international markets at approximately 15 percent.",
+    "label": {
+      "value": "792.5",
+      "unit": "USD million",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "ETR/2004/page_212.pdf-3",
+    "report_id": "ETR/2004",
+    "steps": "One step",
+    "question": "what is the net change in net revenue during 2004 for entergy louisiana?",
+    "program": "subtract(931.3, 973.7)",
+    "evidence": {
+      "table_1": "the 2003 net revenue of ( in millions ) is $ 973.7 ;",
+      "table_8": "the 2004 net revenue of ( in millions ) is $ 931.3 ;"
+    },
+    "published_answer": "-42.4",
+    "executed_value": "-42.4",
+    "reference": "-42.4",
+    "decimals": 1,
+    "group": "D1",
+    "table_header": [
+      "",
+      "( in millions )"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "931.3",
+      "973.7"
+    ],
+    "candidate": "D1-08",
+    "audit_note": "Entergy Louisiana net revenue is 931.3 million in 2004 and 973.7 million in 2003.",
+    "label": {
+      "value": "-42.4",
+      "unit": "USD million",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "ZBH/2015/page_57.pdf-3",
+    "report_id": "ZBH/2015",
+    "steps": "One step",
+    "question": "what was the change in total expense net of tax for share based compensation from 2013 to 2014 in millions?",
+    "program": "subtract(33.9, 32.9)",
+    "evidence": {
+      "table_3": "for the years ended december 31 , the total expense net of tax of 2015 is $ 31.9 ; the total expense net of tax of 2014 is $ 33.9 ; the total expense net of tax of 2013 is $ 32.9 ;"
+    },
+    "published_answer": "1",
+    "executed_value": "1.0",
+    "reference": "1",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "for the years ended december 31,",
+      "2015",
+      "2014",
+      "2013"
+    ],
+    "source_units": [
+      "share-based compensation expense was as follows ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "32.9",
+      "33.9"
+    ],
+    "candidate": "D1-09",
+    "audit_note": "Total expense net of tax for share-based compensation is 33.9 million in 2014 and 32.9 million in 2013.",
+    "label": {
+      "value": "1",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "C/2008/page_22.pdf-2",
+    "report_id": "C/2008",
+    "steps": "One step",
+    "question": "what was the total after-tax gains in millions for the sale so mastercard shares from 2006 to 2007?",
+    "program": "add(367, 78)",
+    "evidence": {
+      "table_4": "in millions of dollars the total of 2007 pretax total is $ 581 ; the total of 2007 after-tax total is $ 367 ; the total of 2006 pretax total is $ 123 ; the total of 2006 after-tax total is $ 78 ;"
+    },
+    "published_answer": "445",
+    "executed_value": "445",
+    "reference": "445",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "in millions of dollars",
+      "2007 pretax total",
+      "2007 after-tax total",
+      "2006 pretax total",
+      "2006 after-tax total"
+    ],
+    "source_units": [
+      "the gain was recorded in the following businesses : in millions of dollars pretax after-tax pretax after-tax ."
+    ],
+    "literal_operands": [
+      "367",
+      "78"
+    ],
+    "candidate": "D1-13",
+    "audit_note": "The Mastercard gains table gives after-tax totals of 367 million for 2007 and 78 million for 2006.",
+    "label": {
+      "value": "445",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "UNP/2007/page_25.pdf-4",
+    "report_id": "UNP/2007",
+    "steps": "One step",
+    "question": "what was change in millions of free cash flow from 2005 to 2006?",
+    "program": "subtract(516, 234)",
+    "evidence": {
+      "table_4": "millions of dollars the free cash flow of 2007 is $ 487 ; the free cash flow of 2006 is $ 516 ; the free cash flow of 2005 is $ 234 ;"
+    },
+    "published_answer": "282",
+    "executed_value": "282",
+    "reference": "282",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "millions of dollars",
+      "2007",
+      "2006",
+      "2005"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "234",
+      "516"
+    ],
+    "candidate": "D1-17",
+    "audit_note": "Free cash flow is 516 million in 2006 and 234 million in 2005.",
+    "label": {
+      "value": "282",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "AMT/2016/page_125.pdf-1",
+    "report_id": "AMT/2016",
+    "steps": "One step",
+    "question": "what is the net change in the balance of unrecognized tax benefits during 2016?",
+    "program": "subtract(107551, 28114)",
+    "evidence": {
+      "table_1": "the balance at january 1 of 2016 is $ 28114 ; the balance at january 1 of 2015 is $ 31947 ; the balance at january 1 of 2014 is $ 32545 ;",
+      "table_6": "the balance at december 31 of 2016 is $ 107551 ; the balance at december 31 of 2015 is $ 28114 ; the balance at december 31 of 2014 is $ 31947 ;"
+    },
+    "published_answer": "79437",
+    "executed_value": "79437",
+    "reference": "79437",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "",
+      "2016",
+      "2015",
+      "2014"
+    ],
+    "source_units": [
+      "a reconciliation of the beginning and ending amount of unrecognized tax benefits are as follows for the years ended december 31 , ( in thousands ) : .",
+      "during the years ended december 31 , 2016 , 2015 and 2014 , the company recorded and capitalized the following stock-based compensation expenses ( in thousands ) : ."
+    ],
+    "literal_operands": [
+      "107551",
+      "28114"
+    ],
+    "candidate": "D1-21",
+    "audit_note": "The unrecognized-tax-benefit reconciliation starts 2016 at 28114 and ends at 107551, in thousands.",
+    "label": {
+      "value": "79437",
+      "unit": "USD thousand",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "LMT/2016/page_49.pdf-2",
+    "report_id": "LMT/2016",
+    "steps": "One step",
+    "question": "what are the total operating expenses for 2016?",
+    "program": "subtract(6608, 1018)",
+    "evidence": {
+      "table_1": "the net sales of 2016 is $ 6608 ; the net sales of 2015 is $ 6770 ; the net sales of 2014 is $ 7092 ;",
+      "table_2": "the operating profit of 2016 is 1018 ; the operating profit of 2015 is 1282 ; the operating profit of 2014 is 1344 ;"
+    },
+    "published_answer": "5590",
+    "executed_value": "5590",
+    "reference": "5590",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "",
+      "2016",
+      "2015",
+      "2014"
+    ],
+    "source_units": [
+      "mfc 2019s operating results included the following ( in millions ) : ."
+    ],
+    "literal_operands": [
+      "1018",
+      "6608"
+    ],
+    "candidate": "D1-25",
+    "audit_note": "The supplied segment table gives 6608 million in 2016 net sales and 1018 million in operating profit, yielding operating expenses of 5590 million.",
+    "label": {
+      "value": "5590",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "ALLE/2015/page_24.pdf-2",
+    "report_id": "ALLE/2015",
+    "steps": "One step",
+    "question": "considering the year 2014 , what are the variation between the expenses for environmental remediation at sites and the reserves environmental matters , in millions?",
+    "program": "subtract(8.8, 2.9)",
+    "evidence": {
+      "text_16": "we incurred $ 4.4 million , $ 2.9 million , and $ 2.1 million of expenses during the years ended december 31 , 2015 , 2014 , and 2013 , respectively , for environmental remediation at sites presently or formerly owned or leased by us .",
+      "text_17": "as of december 31 , 2015 and 2014 , we have recorded reserves for environmental matters of $ 15.2 million and $ 8.8 million ."
+    },
+    "published_answer": "5.9",
+    "executed_value": "5.9",
+    "reference": "5.9",
+    "decimals": 1,
+    "group": "D1",
+    "table_header": [
+      "",
+      "first quarter",
+      "second quarter",
+      "third quarter",
+      "fourth quarter"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "2.9",
+      "8.8"
+    ],
+    "candidate": "D1-27",
+    "audit_note": "The 2014 environmental reserves and remediation expense are 8.8 and 2.9 million, respectively.",
+    "label": {
+      "value": "5.9",
+      "unit": "USD million",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "JPM/2009/page_175.pdf-2",
+    "report_id": "JPM/2009",
+    "steps": "One step",
+    "question": "excluding derivatives , what are net 2008 trading assets , in millions?",
+    "program": "subtract(384102, 78841)",
+    "evidence": {
+      "table_1": "year ended december 31 ( in millions ) the trading assets 2013 debt and equity instruments of 2009 is $ 318063 ; the trading assets 2013 debt and equity instruments of 2008 is $ 384102 ; the trading assets 2013 debt and equity instruments of 2007 is $ 381415 ;",
+      "table_3": "year ended december 31 ( in millions ) the trading liabilities 2013 debt and equityinstruments ( a ) of 2009 is $ 60224 ; the trading liabilities 2013 debt and equityinstruments ( a ) of 2008 is $ 78841 ; the trading liabilities 2013 debt and equityinstruments ( a ) of 2007 is $ 94737 ;"
+    },
+    "published_answer": "305261",
+    "executed_value": "305261",
+    "reference": "305261",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "year ended december 31 ( in millions )",
+      "2009",
+      "2008",
+      "2007"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "384102",
+      "78841"
+    ],
+    "candidate": "D1-30",
+    "audit_note": "2008 debt-and-equity trading assets of 384102 million less matching trading liabilities of 78841 million excludes the derivative rows.",
+    "label": {
+      "value": "305261",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "ETR/2013/page_21.pdf-3",
+    "report_id": "ETR/2013",
+    "steps": "One step",
+    "question": "what is the net change in net revenue for entergy wholesale commodities during 2012?",
+    "program": "subtract(1854, 2045)",
+    "evidence": {
+      "table_1": "the 2011 net revenue of amount ( in millions ) is $ 2045 ;",
+      "table_5": "the 2012 net revenue of amount ( in millions ) is $ 1854 ;"
+    },
+    "published_answer": "-191",
+    "executed_value": "-191",
+    "reference": "-191",
+    "decimals": 0,
+    "group": "D1",
+    "table_header": [
+      "",
+      "amount ( in millions )"
+    ],
+    "source_units": [
+      "amount ( in millions ) ."
+    ],
+    "literal_operands": [
+      "1854",
+      "2045"
+    ],
+    "candidate": "D1-32",
+    "audit_note": "Entergy Wholesale Commodities net revenue was 1854 million in 2012 versus 2045 million in 2011.",
+    "label": {
+      "value": "-191",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "JPM/2010/page_273.pdf-2",
+    "report_id": "JPM/2010",
+    "steps": "Multi-step",
+    "question": "in 2010 and 2009 , what was the total fair value in billions of assets segregated for the benefit of securities and futures brokerage customers?",
+    "program": "add(25.0, 24.0), add(9.7, 10.2), add(#1, #0)",
+    "evidence": {
+      "text_20": "regulators , as of december 31 , 2010 and 2009 , cash in the amount of $ 25.0 billion and $ 24.0 billion , respectively , and securities with a fair value of $ 9.7 billion and $ 10.2 billion , respec- tively , were segregated in special bank accounts for the benefit of securities and futures brokerage customers ."
+    },
+    "published_answer": "68.9",
+    "executed_value": "68.9",
+    "reference": "68.9",
+    "decimals": 1,
+    "group": "D2",
+    "table_header": [
+      "year ended december 31 ( in millions )",
+      "2010",
+      "2009",
+      "2008"
+    ],
+    "source_units": [
+      "year ended december 31 , ( in millions ) 2010 2009 2008 ."
+    ],
+    "literal_operands": [
+      "10.2",
+      "24.0",
+      "25.0",
+      "9.7"
+    ],
+    "candidate": "D2-01",
+    "audit_note": "The segregated accounts contained cash of 25.0 and 24.0 and securities of 9.7 and 10.2 in 2010 and 2009, all in billions.",
+    "label": {
+      "value": "68.9",
+      "unit": "USD billion",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "ABMD/2008/page_86.pdf-4",
+    "report_id": "ABMD/2008",
+    "steps": "Multi-step",
+    "question": "what is the total expected contingent payments to impella 2019s former shareholders upon fda approval of impella devices , in millions?",
+    "program": "add(5583333, 5583333), divide(#0, const_1000000)",
+    "evidence": {
+      "text_20": "commitments and contingencies the company 2019s acquisition of impella provides that abiomed may be required to make additional contingent payments to impella 2019s former shareholders as follows : 2022 upon fda approval of the impella 2.5 device , a payment of $ 5583333 , and 2022 upon fda approval of the impella 5.0 device , a payment of $ 5583333 if the average market price per share of abiomed 2019s common stock , as determined in accordance with the purchase agreement , as of the date of one of these milestones is achieved is $ 22 or more , no additional contingent consideration will be required with respect to that milestone ."
+    },
+    "published_answer": "11.2",
+    "executed_value": "11.166666",
+    "reference": "11.2",
+    "decimals": 1,
+    "group": "D2",
+    "table_header": [
+      "balance at april 1 2007",
+      "$ 224"
+    ],
+    "source_units": [
+      "a reconciliation of the beginning and ending balance of unrecognized tax benefits , excluding accrued interest recorded at march 31 , 2008 ( in thousands ) is as follows: ."
+    ],
+    "literal_operands": [
+      "5583333"
+    ],
+    "candidate": "D2-02",
+    "audit_note": "The two qualifying device approvals trigger payments of 5583333 USD each. The question requests their sum in millions.",
+    "label": {
+      "value": "11.2",
+      "unit": "USD million",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "GPN/2010/page_89.pdf-3",
+    "report_id": "GPN/2010",
+    "steps": "Multi-step",
+    "question": "what was the total compensation expense for restricted stock recognized from 2008 to 2010",
+    "program": "add(12.1, 9.0), add(#0, 5.7)",
+    "evidence": {
+      "text_12": "we recognized compensation expense for restricted stock of $ 12.1 million , $ 9.0 million , and $ 5.7 million in the years ended may 31 , 2010 , 2009 and 2008 ."
+    },
+    "published_answer": "26.8",
+    "executed_value": "26.8",
+    "reference": "26.8",
+    "decimals": 1,
+    "group": "D2",
+    "table_header": [
+      "",
+      "shares",
+      "weighted average grant-date fair value"
+    ],
+    "source_units": [
+      "the following table summarizes the changes in non-vested restricted stock awards for the years ended may 31 , 2010 and 2009 ( share awards in thousands ) : shares weighted average grant-date fair value ."
+    ],
+    "literal_operands": [
+      "12.1",
+      "5.7",
+      "9.0"
+    ],
+    "candidate": "D2-03",
+    "audit_note": "Restricted-stock compensation expense for 2010, 2009 and 2008 was 12.1, 9.0 and 5.7 million, respectively.",
+    "label": {
+      "value": "26.8",
+      "unit": "USD million",
+      "decimals": 1
+    }
+  },
+  {
+    "id": "ETR/2017/page_143.pdf-1",
+    "report_id": "ETR/2017",
+    "steps": "Multi-step",
+    "question": "what was the sum of the annual long-term debt maturities outstanding as of december 31 , 2017 , for the next five years",
+    "program": "add(760000, 857679), add(#0, 898500), add(#1, 960764), add(#2, 1304431)",
+    "evidence": {
+      "table_1": "the 2018 of amount ( in thousands ) is $ 760000 ;",
+      "table_2": "the 2019 of amount ( in thousands ) is $ 857679 ;",
+      "table_3": "the 2020 of amount ( in thousands ) is $ 898500 ;",
+      "table_4": "the 2021 of amount ( in thousands ) is $ 960764 ;",
+      "table_5": "the 2022 of amount ( in thousands ) is $ 1304431 ;"
+    },
+    "published_answer": "4781374",
+    "executed_value": "4781374",
+    "reference": "4781374",
+    "decimals": 0,
+    "group": "D2",
+    "table_header": [
+      "",
+      "amount ( in thousands )"
+    ],
+    "source_units": [
+      "the annual long-term debt maturities ( excluding lease obligations and long-term doe obligations ) for debt outstanding as of december a031 , 2017 , for the next five years are as follows : amount ( in thousands ) ."
+    ],
+    "literal_operands": [
+      "1304431",
+      "760000",
+      "857679",
+      "898500",
+      "960764"
+    ],
+    "candidate": "D2-04",
+    "audit_note": "The debt maturity table identifies 760000, 857679, 898500, 960764 and 1304431 for 2018 to 2022 in thousands.",
+    "label": {
+      "value": "4781374",
+      "unit": "USD thousand",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "BLK/2015/page_124.pdf-2",
+    "report_id": "BLK/2015",
+    "steps": "Multi-step",
+    "question": "what is the value of rent expense and certain office equipment expense under lease agreements , between 2013 and 2015 ? in million $ .",
+    "program": "add(136, 132), add(#0, 137)",
+    "evidence": {
+      "text_26": "rent expense and certain office equipment expense under lease agreements amounted to $ 136 million , $ 132 million and $ 137 million in 2015 , 2014 and 2013 , respectively ."
+    },
+    "published_answer": "405",
+    "executed_value": "405",
+    "reference": "405",
+    "decimals": 0,
+    "group": "D2",
+    "table_header": [
+      "year",
+      "amount"
+    ],
+    "source_units": [
+      "future minimum commitments under these operating leases are as follows : ( in millions ) ."
+    ],
+    "literal_operands": [
+      "132",
+      "136",
+      "137"
+    ],
+    "candidate": "D2-05",
+    "audit_note": "Office equipment and rent expense for 2015, 2014, 2013 was 136, 132 and 137 million respectively.",
+    "label": {
+      "value": "405",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "V/2014/page_126.pdf-1",
+    "report_id": "V/2014",
+    "steps": "Multi-step",
+    "question": "what is the total share-based compensation cost in the last three years?",
+    "program": "add(172, 179), add(#0, 147)",
+    "evidence": {
+      "table_2": "the risk-free rate of return ( 2 ) of 2014 is 1.3% ( 1.3 % ) ; the risk-free rate of return ( 2 ) of 2013 is 0.8% ( 0.8 % ) ; the risk-free rate of return ( 2 ) of 2012 is 1.2% ( 1.2 % ) ;",
+      "text_2": "for fiscal 2014 , 2013 , and 2012 , the company recorded share-based compensation cost of $ 172 million , $ 179 million and $ 147 million , respectively , in personnel on its consolidated statements of operations ."
+    },
+    "published_answer": "498",
+    "executed_value": "498",
+    "reference": "498",
+    "decimals": 0,
+    "group": "D2",
+    "table_header": [
+      "",
+      "2014",
+      "2013",
+      "2012"
+    ],
+    "source_units": [],
+    "literal_operands": [
+      "147",
+      "172",
+      "179"
+    ],
+    "candidate": "D2-11",
+    "audit_note": "Recognized 2014, 2013 and 2012 share-based costs were 172, 179 and 147 million respectively.",
+    "label": {
+      "value": "498",
+      "unit": "USD million",
+      "decimals": 0
+    }
+  },
+  {
+    "id": "SLG/2001/page_48.pdf-3",
+    "report_id": "SLG/2001",
+    "steps": "Multi-step",
+    "question": "what was the average total revenue in 1999 , 2000 and 2001?",
+    "program": "add(257685, 230323), add(#0, 206017), divide(#1, const_3)",
+    "evidence": {
+      "text_30": "at december 31 , 2001 and 2000 , of the total assets of $ 1371577 and $ 1161154 , $ 1182939 and $ 1109861 repre- sented real estate assets and $ 188638 and $ 51293 represented structured finance investments , respectively .",
+      "text_31": "for the years ended december 31 , 2001 , 2000 and 1999 , of the total revenues of $ 257685 , $ 230323 and $ 206017 , $ 240316 , $ 217052 and $ 200751 represented total revenues from real estate assets and $ 17369 , $ 13271 and $ 5266 represented total revenues from structured finance investments ."
+    },
+    "published_answer": "231341.7",
+    "executed_value": "231341.6666666666666666666667",
+    "reference": "231341.7",
+    "decimals": 1,
+    "group": "D2",
+    "table_header": [
+      "",
+      "notional value",
+      "strike rate",
+      "maturity",
+      "fair value"
+    ],
+    "source_units": [
+      "notes to consolidated financial statements ( continued ) december 31 , 2001 ( dollars in thousands , except per share data ) ."
+    ],
+    "literal_operands": [
+      "206017",
+      "230323",
+      "257685"
+    ],
+    "candidate": "D2-12",
+    "audit_note": "The filing gives the three total revenues as 257685, 230323 and 206017 and labels financial amounts in dollars in thousands.",
+    "label": {
+      "value": "231341.7",
+      "unit": "USD thousand",
+      "decimals": 1
+    }
+  }
+]

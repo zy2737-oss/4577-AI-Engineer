@@ -4,7 +4,8 @@ import json
 import streamlit as st
 
 from .credentials import get_key
-from .live import MODELS, RUNS, BUDGET, budget_used, bundled, client_for, metered_call, public_questions, run_comparison, run_settings
+from .live import RUNS, BUDGET, budget_used, bundled, client_for, metered_call, public_questions, run_comparison, run_settings
+from .models import MODELS, PREVIOUS_OPENAI, REFERENCE
 
 
 def credential_input():
@@ -37,8 +38,9 @@ def setup():
         purpose = "holdout" if count == 300 else "pilot"
         rows = bundled("holdout" if purpose == "holdout" else "development")[:count]
     st.subheader("Compare three models on the same questions")
-    st.write(f"{len(rows)} questions · GPT-5.6 Luna, Terra and Sol · up to {3 * len(rows)} paid calls")
-    st.caption(f"Sol is the reference. Completed calls are reused. Local spending limit: ${BUDGET:.0f}; used or reserved: ${budget_used():.4f}.")
+    lineup = ", ".join(model.id for model in MODELS.values())
+    st.write(f"{len(rows)} questions · {lineup} · up to {len(MODELS) * len(rows)} paid calls")
+    st.caption(f"{REFERENCE} is the reference. Completed calls are reused. Local spending limit: ${BUDGET:.0f}; used or reserved: ${budget_used():.4f}.")
     with st.expander("Preview a question"):
         st.write(rows[0]['question'])
         st.text(rows[0]['excerpt'])
@@ -69,12 +71,17 @@ def fresh_question():
     st.subheader("Ask one financial-report question")
     path = RUNS / "workflow.json"
     default = json.loads(path.read_bytes()) if path.exists() else {}
-    if default:
-        st.caption(f"Saved workflow model: {default['model']}.")
-    else:
-        st.caption("You can try any tier here. A completed held-out study can set the default.")
-    tiers = list(MODELS)
-    tier = st.selectbox("Model for this question", tiers, index=tiers.index(default.get("model", tiers[-1])))
+    models = {model.id: (tier, model) for tier, model in MODELS.items()}
+    previous = PREVIOUS_OPENAI.get(default.get("model"))
+    saved_id = default.get("model_id", previous.id if previous else None)
+    if previous and saved_id == previous.id:
+        models[saved_id] = (default["model"], previous)
+    if saved_id in models:
+        st.caption(f"Saved workflow model: {saved_id}.")
+    choices = list(models)
+    selected = saved_id if saved_id in models else MODELS[REFERENCE].id
+    model_id = st.selectbox("Model for this question", choices, index=choices.index(selected))
+    tier, model = models[model_id]
     excerpt = st.text_area("Report excerpt")
     question = st.text_input("Question")
     typed = credential_input()
@@ -82,7 +89,7 @@ def fresh_question():
         row = dict(id="fresh", report_id="local", steps="Unclassified", excerpt=excerpt, question=question)
         public_questions([row])
         with client_for(key_or_stop(typed)) as client:
-            result, reused = metered_call(client, tier, row)
+            result, reused = metered_call(client, tier, row, model)
         st.code(result['response'] or "No numeric answer")
         cost = result["cost_usd"]
         st.caption(f"{'Saved response' if reused else 'New response'} · {result['elapsed_ms']:.0f} ms · "

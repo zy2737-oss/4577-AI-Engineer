@@ -1,0 +1,252 @@
+{
+  "GIS/2018/page_110.pdf-3": {
+    "value": "20.7",
+    "unit": "%",
+    "decimals": 1
+  },
+  "AMT/2003/page_102.pdf-1": {
+    "value": "2.2",
+    "unit": "%",
+    "decimals": 1
+  },
+  "HOLX/2006/page_100.pdf-1": {
+    "value": "22",
+    "unit": "%",
+    "decimals": 0
+  },
+  "HOLX/2009/page_127.pdf-3": {
+    "value": "34",
+    "unit": "%",
+    "decimals": 0
+  },
+  "MS/2007/page_179.pdf-1": {
+    "value": "15",
+    "unit": "%",
+    "decimals": 0
+  },
+  "UPS/2010/page_52.pdf-1": {
+    "value": "6",
+    "unit": "%",
+    "decimals": 0
+  },
+  "AAL/2013/page_172.pdf-4": {
+    "value": "23.0",
+    "unit": "%",
+    "decimals": 1
+  },
+  "IP/2006/page_75.pdf-4": {
+    "value": "94.2",
+    "unit": "%",
+    "decimals": 1
+  },
+  "ALXN/2016/page_153.pdf-4": {
+    "value": "5.7",
+    "unit": "%",
+    "decimals": 1
+  },
+  "STT/2011/page_69.pdf-4": {
+    "value": "65.7",
+    "unit": "%",
+    "decimals": 1
+  },
+  "CMCSA/2015/page_67.pdf-1": {
+    "value": "34",
+    "unit": "%",
+    "decimals": 0
+  },
+  "IPG/2008/page_72.pdf-4": {
+    "value": "88.6",
+    "unit": "%",
+    "decimals": 1
+  },
+  "DISCA/2014/page_64.pdf-1": {
+    "value": "124.65",
+    "unit": "%",
+    "decimals": 2
+  },
+  "AMT/2007/page_127.pdf-4": {
+    "value": "35.8",
+    "unit": "%",
+    "decimals": 1
+  },
+  "CB/2010/page_83.pdf-2": {
+    "value": "-55.3",
+    "unit": "%",
+    "decimals": 1
+  },
+  "UAA/2016/page_42.pdf-3": {
+    "value": "17",
+    "unit": "%",
+    "decimals": 0
+  },
+  "LMT/2015/page_89.pdf-3": {
+    "value": "4",
+    "unit": "%",
+    "decimals": 0
+  },
+  "RSG/2016/page_139.pdf-1": {
+    "value": "17.32",
+    "unit": "%",
+    "decimals": 2
+  },
+  "GS/2012/page_142.pdf-1": {
+    "value": "-20",
+    "unit": "%",
+    "decimals": 0
+  },
+  "RCL/2012/page_75.pdf-2": {
+    "value": "3.8",
+    "unit": "%",
+    "decimals": 1
+  },
+  "JPM/2014/page_122.pdf-2": {
+    "value": "6",
+    "unit": "%",
+    "decimals": 0
+  },
+  "MMM/2013/page_75.pdf-2": {
+    "value": "33.3",
+    "unit": "%",
+    "decimals": 1
+  },
+  "PPG/2008/page_52.pdf-4": {
+    "value": "-10",
+    "unit": "%",
+    "decimals": 0
+  },
+  "ABMD/2012/page_79.pdf-3": {
+    "value": "60.9",
+    "unit": "%",
+    "decimals": 1
+  },
+  "ADBE/2008/page_89.pdf-2": {
+    "value": "-30.9",
+    "unit": "%",
+    "decimals": 1
+  },
+  "LMT/2014/page_50.pdf-1": {
+    "value": "13.3",
+    "unit": "%",
+    "decimals": 1
+  },
+  "BLK/2012/page_145.pdf-3": {
+    "value": "43.9",
+    "unit": "%",
+    "decimals": 1
+  },
+  "BLL/2010/page_35.pdf-3": {
+    "value": "-14",
+    "unit": "%",
+    "decimals": 0
+  },
+  "MRK/2013/page_3.pdf-2": {
+    "value": "-1.6",
+    "unit": "%",
+    "decimals": 1
+  },
+  "MSI/2012/page_87.pdf-4": {
+    "value": "-19",
+    "unit": "%",
+    "decimals": 0
+  },
+  "MSI/2007/page_70.pdf-2": {
+    "value": "2430",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "AAPL/2003/page_48.pdf-2": {
+    "value": "1.7",
+    "unit": "USD million",
+    "decimals": 1
+  },
+  "CDNS/2018/page_66.pdf-4": {
+    "value": "85929",
+    "unit": "USD thousand",
+    "decimals": 0
+  },
+  "FBHS/2017/page_22.pdf-2": {
+    "value": "792.5",
+    "unit": "USD million",
+    "decimals": 1
+  },
+  "ETR/2004/page_212.pdf-3": {
+    "value": "-42.4",
+    "unit": "USD million",
+    "decimals": 1
+  },
+  "ZBH/2015/page_57.pdf-3": {
+    "value": "1",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "C/2008/page_22.pdf-2": {
+    "value": "445",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "UNP/2007/page_25.pdf-4": {
+    "value": "282",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "AMT/2016/page_125.pdf-1": {
+    "value": "79437",
+    "unit": "USD thousand",
+    "decimals": 0
+  },
+  "LMT/2016/page_49.pdf-2": {
+    "value": "5590",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "ALLE/2015/page_24.pdf-2": {
+    "value": "5.9",
+    "unit": "USD million",
+    "decimals": 1
+  },
+  "JPM/2009/page_175.pdf-2": {
+    "value": "305261",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "ETR/2013/page_21.pdf-3": {
+    "value": "-191",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "JPM/2010/page_273.pdf-2": {
+    "value": "68.9",
+    "unit": "USD billion",
+    "decimals": 1
+  },
+  "ABMD/2008/page_86.pdf-4": {
+    "value": "11.2",
+    "unit": "USD million",
+    "decimals": 1
+  },
+  "GPN/2010/page_89.pdf-3": {
+    "value": "26.8",
+    "unit": "USD million",
+    "decimals": 1
+  },
+  "ETR/2017/page_143.pdf-1": {
+    "value": "4781374",
+    "unit": "USD thousand",
+    "decimals": 0
+  },
+  "BLK/2015/page_124.pdf-2": {
+    "value": "405",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "V/2014/page_126.pdf-1": {
+    "value": "498",
+    "unit": "USD million",
+    "decimals": 0
+  },
+  "SLG/2001/page_48.pdf-3": {
+    "value": "231341.7",
+    "unit": "USD thousand",
+    "decimals": 1
+  }
+}

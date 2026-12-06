@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .benchmark import Attempt, UNITS, read_json
-from .models import MODELS
+from .models import MODELS, REFERENCE
 from .review import FIELDS, save
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,8 +54,9 @@ def public_questions(rows):
     return rows
 
 
-def request_body(tier, question):
-    return dict(model=MODELS[tier].id, instructions=PROMPT, store=False, service_tier="default",
+def request_body(tier, question, model=None):
+    model = model or MODELS[tier]
+    return dict(model=model.id, instructions=PROMPT, store=False, service_tier="default",
                 input=json.dumps({k: question[k] for k in ("excerpt", "question")}, ensure_ascii=False),
                 text={"format": FORMAT}, reasoning={"effort": "low"}, max_output_tokens=LIMIT)
 
@@ -80,9 +81,9 @@ def estimate_cost(model, inputs, cached, writes, outputs, long_writes=0):
             + outputs * model.output_rate) / 1_000_000
 
 
-def metered_call(client, tier, question):
-    model = MODELS[tier]
-    body = request_body(tier, question)
+def metered_call(client, tier, question, model=None):
+    model = model or MODELS[tier]
+    body = request_body(tier, question, model)
     signature = hashlib.sha256(json.dumps([body, asdict(model)], sort_keys=True).encode()).hexdigest()
     size = len(json.dumps(body, ensure_ascii=False).encode()) + 256
     reserve = estimate_cost(model, size, 0, size, LIMIT, size)
@@ -134,7 +135,7 @@ def metered_call(client, tier, question):
 
 
 def run_settings(purpose, policy=None):
-    return {"purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": "Sol", "effort": "low",
+    return {"purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": REFERENCE, "effort": "low",
         "prompt": PROMPT, "max_output_tokens": LIMIT, "response_format": FORMAT, "rates_per_million":
         {t: asdict(m) for t, m in MODELS.items()}}
 

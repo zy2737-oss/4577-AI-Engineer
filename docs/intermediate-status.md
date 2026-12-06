@@ -1,8 +1,8 @@
 # Study status
 
-The software includes an offline fixture, a five-question live pilot, room for larger development runs, and a 300-question report-disjoint held-out set. A local spending ledger and snapshots support interruption and resumption. An engineer can review disagreements, audit agreements, lock the result, inspect the public reference, and apply a qualifying model to a new question. A fresh checkout starts with no recorded live results.
+Relay opens a recorded OpenAI benchmark on 50 source-verified FinQA test questions. Its 150 requests yielded 47/50 for GPT-6 Luna, 50/50 for GPT-6.2 Sol and 50/50 for GPT-6.2 Astra. Sol matched Astra while costing 75.6% less at standard rates on these questions. [Recorded results and sources](../data/finqa/benchmark50/README.md)
 
-Before drawing conclusions, the team should verify model access on its project, run the pilot, independently check the scoring policy, and complete the blinded held-out study. Review disagreements about percentage-point units, scaling and precision. The public comparison key uses a reproducible approximation for normalized units. Record corrections separately with source evidence. The pilot is too small to estimate the commercial savings of a deployment.
+The app supports a five-question live pilot, larger runs, a local spending ledger, resumption, blind review, report locking and a fresh-question workflow. Next, reconcile independent teammate reviews and prepare a final holdout that excludes the 37 source reports shared by the prepared holdout and the recorded benchmark. The 50-question result measures performance on the screened questions.
 
 | Risk | Handling |
 | --- | --- |
@@ -10,4 +10,4 @@ Before drawing conclusions, the team should verify model access on its project, 
 | Public benchmark exposure | Use new, hand-verified examples as a separate stress test. |
 | Uncertain human label | Record the evidence, flag the case, and obtain a second reviewer before locking. |
 | Wide intervals or uncertain spend | Withhold a switch when cost or quality evidence is insufficient. |
-| Class internet or provider access | Use the bundled simulated comparison or reopen a saved live run locally. |
+| Class internet or provider access | Open the recorded benchmark locally without making provider calls. |

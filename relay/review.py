@@ -23,7 +23,7 @@ def fingerprint(run):
 
 
 def validate(run):
-    if run.get('schema_version') != 2 or run.get('mode') not in ('fixture', 'live'):
+    if run.get('schema_version') != 2 or run.get('mode') != 'live':
         raise ValueError('Expected a version 2 label-free run')
     questions = run['questions']
     if not questions or len({q['id'] for q in questions}) != len(questions):
@@ -35,7 +35,7 @@ def validate(run):
     known = {q['id'] for q in questions}
     latest = {}
     for row in run['attempts']:
-        a = Attempt(**row)
+        a = Attempt.from_record(row)
         if a.question_id not in known:
             raise ValueError('Unknown question ID')
         latest[a.question_id, a.tier] = a

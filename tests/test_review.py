@@ -1,13 +1,14 @@
 import copy
 import json
 import unittest
-from pathlib import Path
+from relay.published_benchmark import benchmark_run
+from relay.models import MODELS
 from relay.review import create_session, record, estimate, normalize, validate, check_session
 from relay.benchmark import Attempt
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
-        self.run = json.loads(Path('relay/blind_demo.json').read_text())
+        self.run = benchmark_run()
 
     def test_normalization(self):
         a = Attempt('q', 'Haiku', 'model', '{"value":1,"unit":"USD million"}', 0, 0, 0, 0)
@@ -34,15 +35,15 @@ class ReviewTests(unittest.TestCase):
         ids = [q['id'] for q in self.run['questions']]
         self.run['attempts'] = []
         for i, qid in enumerate(ids):
-            for tier in ('Haiku', 'Sonnet', 'Opus'):
-                value = 2 if i >= 4 and tier == 'Haiku' else 1
+            for tier in MODELS:
+                value = 2 if i >= 4 and tier == 'Luna' else 1
                 self.run['attempts'].append(dict(question_id=qid, tier=tier, model_id='m', response=json.dumps(dict(value=value, unit='count')), elapsed_ms=1, input_tokens=1, output_tokens=1, cost_usd=.01))
         s = create_session(self.run, 1)
         self.assertEqual(estimate(self.run, s)['rows'], [])
         for qid in s['aliases']:
-            grades = {t: 'Correct' for t in ('Haiku', 'Sonnet', 'Opus')}
+            grades = {t: 'Correct' for t in MODELS}
             if qid in s['required']:
-                grades['Haiku'] = 'Wrong'
+                grades['Luna'] = 'Wrong'
             record(s, qid, grades, 'reviewer', '1 count', 'source calculation')
         result = estimate(self.run, s)
         self.assertAlmostEqual(result['rows'][0]['accuracy'], 4/6)

@@ -7,7 +7,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from relay import live
+from relay.benchmark import compare
 from relay.models import MODELS, tiers_for
+from relay.published_benchmark import DIRECTORY, scored_benchmark
 from relay.review import (check_session, create_session, estimate, grade_numeric,
                           persist_review, record, validate)
 
@@ -49,7 +51,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_resume_and_uncertain_cost(self):
         self.client.responses.fail_at = 2
-        with self.assertRaisesRegex(RuntimeError, "Terra|terra"):
+        with self.assertRaisesRegex(RuntimeError, "gpt-6.2-sol"):
             live.run_comparison(self.client, self.rows, "pilot", self.output)
         self.assertEqual(len(json.loads(self.output.read_bytes())["attempts"]), 1)
         run = live.run_comparison(self.client, self.rows, "pilot", self.output)
@@ -96,8 +98,21 @@ class WorkflowTests(unittest.TestCase):
         check_session(run, session)
 
     def test_provider_cost(self):
-        self.assertAlmostEqual(live.estimate_cost(MODELS["Sol"], 100, 30, 10, 40, 2),
-                               (60*5 + 30*.5 + 8*6.25 + 2*12.5 + 40*30)/1_000_000)
+        self.assertAlmostEqual(live.estimate_cost(MODELS["Astra"], 100, 30, 10, 40, 2),
+                               (60*8 + 30*.4 + 8*10 + 2*20 + 40*40)/1_000_000)
+
+    def test_bundled_benchmark_reproduces_report(self):
+        run = scored_benchmark()
+        expected = json.loads((DIRECTORY / "results.json").read_bytes())
+        actual, _ = compare(run, run.questions)
+        self.assertEqual(len(run.questions), 50)
+        self.assertEqual(len(run.attempts), expected["requests"])
+        for tier, summary in actual.items():
+            self.assertEqual(summary.correct, expected["models"][tier]["correct"])
+            self.assertAlmostEqual(summary.estimated_cost, expected["models"][tier]["estimated_cost"])
+
+    def test_older_saved_lineup_keeps_its_reference(self):
+        self.assertEqual(tiers_for([{"tier": "Luna", "model_id": "gpt-5.6-luna"}]), ("Luna", "Terra", "Sol"))
 
     def test_classroom_pilot_in_app(self):
         import contextlib
@@ -134,7 +149,7 @@ class WorkflowTests(unittest.TestCase):
         def serve(request):
             self.assertEqual(request.url.path, "/v1/responses")
             body = json.loads(request.content)
-            self.assertEqual(body["model"], MODELS["Terra"].id)
+            self.assertEqual(body["model"], MODELS["Sol"].id)
             self.assertEqual(body["text"]["format"]["type"], "json_schema")
             return httpx2.Response(200, json={
                 "id":"test_response", "object":"response", "status":"completed", "created_at":0,
@@ -146,7 +161,7 @@ class WorkflowTests(unittest.TestCase):
                 "output_tokens_details":{"reasoning_tokens":12}}})
         http = httpx2.Client(transport=httpx2.MockTransport(serve))
         with OpenAI(api_key="unit-test", base_url="https://example.invalid/v1", http_client=http) as client:
-            response, reused = live.metered_call(client, "Terra", self.rows[0])
+            response, reused = live.metered_call(client, "Sol", self.rows[0])
         self.assertFalse(reused)
         self.assertEqual(response["response"], '{"value":1,"unit":"x"}')
-        self.assertAlmostEqual(response["cost_usd"], live.estimate_cost(MODELS["Terra"],100,30,10,40,2))
+        self.assertAlmostEqual(response["cost_usd"], live.estimate_cost(MODELS["Sol"],100,30,10,40,2))

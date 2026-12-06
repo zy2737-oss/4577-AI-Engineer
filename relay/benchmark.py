@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 from statistics import median
 
-from .models import ARCHIVE, DEMO, MODELS, tiers_for
+from .models import ARCHIVE, MODELS, PREVIOUS_OPENAI, tiers_for
 
 UNITS = {
     "USD": ("currency", Decimal(1)),
@@ -85,7 +85,7 @@ class Attempt:
     cache_write_tokens: int | None = None
 
     def __post_init__(self):
-        if self.tier not in (*MODELS, *DEMO, *ARCHIVE) or not isinstance(self.response, str):
+        if self.tier not in (*MODELS, *PREVIOUS_OPENAI, *ARCHIVE) or not isinstance(self.response, str):
             raise ValueError("Invalid model tier or response")
         if not isinstance(self.model_id, str) or not self.model_id:
             raise ValueError("Missing model ID")
@@ -97,6 +97,15 @@ class Attempt:
         for value in (self.input_tokens, self.output_tokens):
             if value is not None and (type(value) is not int or value < 0):
                 raise ValueError("Token counts must be nonnegative integers")
+
+    @classmethod
+    def from_record(cls, record: dict):
+        data = dict(record)
+        for old, current in (("cached_input_tokens", "cached_tokens"),
+                             ("cache_write_input_tokens", "cache_write_tokens")):
+            if old in data:
+                data.setdefault(current, data.pop(old))
+        return cls(**data)
 
 
 @dataclass(frozen=True)
@@ -118,11 +127,11 @@ def load_questions(rows: list) -> list[Question]:
 
 def load_run(value: str | bytes) -> Run:
     data = read_json(value)
-    if not isinstance(data, dict) or data.get("schema_version") != 1 or data.get("mode") not in ("fixture", "live"):
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or data.get("mode") != "live":
         raise ValueError("Expected a version 1 Relay run")
     questions = load_questions(data["questions"])
     known_questions = {item.id for item in questions}
-    attempts = [Attempt(**row) for row in data["attempts"]]
+    attempts = [Attempt.from_record(row) for row in data["attempts"]]
     if any(attempt.question_id not in known_questions for attempt in attempts):
         raise ValueError("An attempt refers to an unknown question ID")
     return Run(data["mode"], questions, attempts, data["settings"])
