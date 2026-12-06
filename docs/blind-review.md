@@ -16,10 +16,10 @@ After locking, explicitly cross-check against the bundled published answers. Dif
 For a legacy or custom normalized key, use the command-line freeze/unseal workflow:
 
 ```sh
-python -m relay.review_cli prepare relay/demo.json --output runs/blind.json --key runs/private/key.json
-# Open runs/blind.json in Saved comparison, finish review and export its review history.
-python -m relay.review_cli report runs/blind.json runs/review.json --output runs/frozen-report.json
-python -m relay.review_cli unseal runs/blind.json runs/review.json runs/frozen-report.json runs/private/key.json --output runs/validation.json
+# Open a completed runs/comparison.json through Continue a previous evaluation.
+# Finish the review and export its review history to runs/review.json.
+python -m relay.review_cli report runs/comparison.json runs/review.json --output runs/frozen-report.json
+python -m relay.review_cli unseal runs/comparison.json runs/review.json runs/frozen-report.json runs/private/key.json --output runs/validation.json
 ```
 
 The CLI verifies the run, review and frozen decision before reading the key. Each key row uses value, unit and decimals, keyed by question ID.
