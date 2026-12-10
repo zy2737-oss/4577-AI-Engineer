@@ -7,7 +7,7 @@ from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
 
-from .benchmark import Attempt, UNITS, read_json
+from .benchmark import Attempt, UNITS, precision_tolerance, read_json
 from .models import MODELS, PREVIOUS_OPENAI
 from .review import FIELDS, save
 
@@ -44,9 +44,18 @@ def public_questions(rows):
         raise ValueError("Choose between 1 and 350 questions.")
     for row in rows:
         if not isinstance(row, dict) or set(row) != set(FIELDS):
-            raise ValueError("Expected only id, report_id, steps, excerpt and question.")
-        if any(not isinstance(row[k], str) or not row[k].strip() for k in FIELDS):
-            raise ValueError("Every public field must contain text.")
+            raise ValueError("Expected id, report_id, steps, excerpt, question, unit and decimals.")
+        text = ("id", "report_id", "steps", "excerpt", "question", "unit")
+        if any(not isinstance(row[k], str) or not row[k].strip() for k in text):
+            raise ValueError("Every public text field must contain text.")
+        if row["unit"] not in UNITS:
+            raise ValueError(f"Unknown answer unit for {row['id']}.")
+        try:
+            precision_tolerance(row["decimals"])
+        except ValueError as exc:
+            raise ValueError(f"Invalid decimal precision for {row['id']}.") from exc
+        if row["unit"] == "count" and row["decimals"] is not None:
+            raise ValueError(f"Counts require exact precision for {row['id']}.")
         if len(row["excerpt"]) + len(row["question"]) > 40000:
             raise ValueError("Use at most 40,000 characters of source and question per example.")
     if len(set(row["id"] for row in rows)) != len(rows):

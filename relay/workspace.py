@@ -98,7 +98,8 @@ def setup(typed):
     choice = st.selectbox("Question set", [*QUESTION_SETS, "Upload my own questions"])
     if choice == "Upload my own questions":
         upload = st.file_uploader("Upload questions and report excerpts", type="json")
-        st.caption("Use the fields in data/finqa/development.json. Relay sends each question and its excerpt to OpenAI.")
+        st.caption("Use the fields in data/finqa/development.json, including the scoring unit and decimal precision. "
+                   "Relay sends only the question and excerpt to OpenAI.")
         if not upload:
             return None
         data = json.loads(upload.getvalue())
@@ -168,8 +169,11 @@ def fresh_question(typed, recommendation):
         question = st.text_input("Question")
         if not st.form_submit_button("Ask this model", type="primary"):
             return
+    if not excerpt.strip() or not question.strip():
+        raise ValueError("Enter a report excerpt and question.")
+    if len(excerpt) + len(question) > 40000:
+        raise ValueError("Use at most 40,000 characters of source and question.")
     row = dict(id="fresh", report_id="local", steps="Unclassified", excerpt=excerpt, question=question)
-    public_questions([row])
     tier, model = models[model_id]
     with client_for(key_or_stop(typed)) as client:
         result, reused = metered_call(client, tier, row, model)

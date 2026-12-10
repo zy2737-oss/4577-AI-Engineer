@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 import math
 import streamlit as st
-from .benchmark import UNITS, Question, score
+from .benchmark import UNITS, Question, precision_tolerance, score
 from .live import ROOT, RUNS
 from .models import MODELS, PREVIOUS_OPENAI, tiers_for
 from .published_benchmark import benchmark_key, benchmark_run
@@ -19,6 +19,10 @@ def review_form(q, latest, session):
     previous = session["reviews"].get(qid, {})
     label = previous.get("label", {})
     aliases = session["aliases"][qid]
+    decimals = q["decimals"]
+    tolerance = format(precision_tolerance(decimals), "f")
+    precision = "exact" if decimals is None else f"{decimals} decimal place{'s' if decimals != 1 else ''}"
+    st.caption(f"Required answer precision: {precision} · allowed difference ±{tolerance} {q['unit']}")
     with st.expander("Inspect the three anonymous answers"):
         for alias, tier in aliases.items():
             a = latest[qid, tier]
@@ -28,23 +32,40 @@ def review_form(q, latest, session):
         reviewer = st.text_input("Reviewer", value=previous.get("reviewer", st.session_state.get("reviewer_name", "")))
         a, b, c = st.columns(3)
         value = a.text_input("Your calculated value", value=label.get("value", ""))
-        unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label["unit"]) if label else None,
+        unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label.get("unit", q["unit"])),
                            placeholder="Select unit")
-        tolerance = c.text_input("Allowed difference (±)", value=label.get("tolerance", "0"),
-                                 help="Use the same unit as your answer. For counts enter 0.")
+        c.text_input("Allowed difference (±)", value=tolerance, disabled=True,
+                     help="Derived from the frozen precision for this question.")
         evidence = st.text_area("Source figures or calculation", value=previous.get("evidence", ""))
         unresolved = st.checkbox("Needs a second look", value=bool(previous and "Unresolved" in previous["grades"].values()))
-        if not st.form_submit_button("Save review", type="primary"):
+        signature = (value, unit, unresolved)
+        preview_key = "review-preview-" + session["run_hash"][:12] + qid
+        preview = st.session_state.get(preview_key)
+        if preview and tuple(preview["signature"]) == signature:
+            st.write("Verdict preview")
+            st.dataframe([{"Answer":alias, "Verdict":preview["grades"][tier]}
+                          for alias, tier in aliases.items()], hide_index=True, width="stretch")
+        preview_clicked = st.form_submit_button("Preview verdicts")
+        save_clicked = st.form_submit_button("Save review", type="primary")
+        if not preview_clicked and not save_clicked:
             return False
         if not reviewer.strip() or not evidence.strip():
             raise ValueError("Enter a reviewer name and the source figures, calculation or reason for uncertainty.")
         if unresolved:
             grades = {t: "Unresolved" for t in aliases.values()}
+        else:
+            grades = grade_numeric(latest, qid, aliases.values(), value, unit, decimals)
+        if preview_clicked:
+            st.session_state[preview_key] = {"signature": signature, "grades": grades}
+            st.rerun()
+        if not preview or tuple(preview["signature"]) != signature or preview["grades"] != grades:
+            raise ValueError("Preview the verdicts for the current answer before saving.")
+        if unresolved:
             record(session, qid, grades, reviewer, "Unresolved", evidence)
         else:
-            grades = grade_numeric(latest, qid, aliases.values(), value, unit, tolerance)
             record(session, qid, grades, reviewer, f"{value} {unit}", evidence,
-                   dict(value=value, unit=unit, tolerance=tolerance))
+                   dict(value=value, unit=unit, decimals=decimals, tolerance=tolerance))
+        st.session_state.pop(preview_key, None)
         st.session_state["reviewer_name"] = reviewer.strip()
         return True
 
@@ -95,7 +116,8 @@ def show_report(run, session, latest):
             key = benchmark_key() if is_verified else json.loads((ROOT / "data/finqa/published-key.json").read_bytes())
             rows = []
             for t in tiers_for(run["attempts"]):
-                correct = {q["id"]: score(Question(**q, **key[q["id"]]), latest[q["id"],t]) == "Correct" for q in run["questions"]}
+                correct = {q["id"]: score(Question(**(q | key[q["id"]])), latest[q["id"],t]) == "Correct"
+                           for q in run["questions"]}
                 conflicts = [qid for qid,r in session["reviews"].items() if (r["grades"][t]=="Correct") != correct[qid]]
                 rows.append({"Model":t,"Published-key correct":sum(correct.values()),"Total":len(correct),
                              "Review differences":", ".join(conflicts) or "None"})

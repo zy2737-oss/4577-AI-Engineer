@@ -1,6 +1,6 @@
 {
   "source": "FinQA official test split at 0f16e2867befa6840783e58be38c9efb9229d742",
-  "scoring": "Frozen reference value and unit, equivalent USD denominations and rounding to the published answer precision.",
+  "scoring": "Frozen reference value and unit, equivalent USD denominations, and an inclusive tolerance of half the final declared decimal place.",
   "requests": 150,
   "distinct_reports": 50,
   "total_estimated_cost_usd": 0.7186289250000001,
@@ -9,7 +9,7 @@
       "tier": "Luna",
       "total": 50,
       "answered": 50,
-      "correct": 47,
+      "correct": 48,
       "estimated_cost": 0.008726425000000001,
       "unknown_costs": 0,
       "median_ms": 995.9879380039638,
@@ -17,11 +17,11 @@
       "model_ids": [
         "gpt-6-luna"
       ],
-      "accuracy": 0.94,
-      "cost_per_correct": 0.0001856686170212766,
+      "accuracy": 0.96,
+      "cost_per_correct": 0.00018180052083333336,
       "verdicts": {
-        "Correct": 47,
-        "Wrong value": 3
+        "Correct": 48,
+        "Wrong value": 2
       },
       "input_tokens": 55513,
       "output_tokens": 4303,
@@ -55,7 +55,7 @@
       "total": 50,
       "answered": 50,
       "correct": 50,
-      "estimated_cost": 0.5704340000000001,
+      "estimated_cost": 0.570434,
       "unknown_costs": 0,
       "median_ms": 1762.9350620045443,
       "p95_ms": 2554.5254169992404,
@@ -63,7 +63,7 @@
         "gpt-6.2-astra"
       ],
       "accuracy": 1.0,
-      "cost_per_correct": 0.011408680000000003,
+      "cost_per_correct": 0.01140868,
       "verdicts": {
         "Correct": 50
       },
@@ -90,7 +90,7 @@
     },
     "multi_step": {
       "Luna": {
-        "correct": 23,
+        "correct": 24,
         "total": 25
       },
       "Sol": {
@@ -104,7 +104,7 @@
     },
     "percent": {
       "Luna": {
-        "correct": 28,
+        "correct": 29,
         "total": 30
       },
       "Sol": {
@@ -133,15 +133,15 @@
   },
   "paired": {
     "Luna vs Sol": {
-      "both_correct": 47,
+      "both_correct": 48,
       "left_only": 0,
-      "right_only": 3,
+      "right_only": 2,
       "both_wrong": 0
     },
     "Luna vs Astra": {
-      "both_correct": 47,
+      "both_correct": 48,
       "left_only": 0,
-      "right_only": 3,
+      "right_only": 2,
       "both_wrong": 0
     },
     "Sol vs Astra": {

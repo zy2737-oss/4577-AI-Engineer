@@ -8,7 +8,7 @@ This directory contains a classroom subset of Chen et al., *FinQA: A Dataset of 
 | holdout.json | 300 questions from the labeled public test file, covering 182 reports with zero overlap with development or the recorded benchmark. |
 | published-key.json | A separately normalized copy of the selected public labels for post-lock validation. Unit and rounding mappings are provisional. |
 
-Each public row includes the original question ID, company/year report ID, one- or multi-step category, question, and the supplied report text/table. Only the question and excerpt enter the model request. The review interface does not load the published key until the user requests a cross-check after locking the review. A local user can independently open any public file.
+Each public row includes the original question ID, company/year report ID, one- or multi-step category, question, supplied report text/table, answer unit and required decimal precision. The unit and precision contain no answer value and let collection, blind review and scoring use the same frozen rule. Only the question and excerpt enter the model request. The review interface does not load the published answer value until the user requests a cross-check after locking the review. A local user can independently open any public file.
 
 Run `python data/finqa/rebuild.py` from the repository root to regenerate both sets and the published reference key using the pinned upstream revision. Use `--cache /path/to/upstream/dataset` with upstream `train.json` and `test.json` to rebuild locally, or `--output /path/to/new/folder` to compare a fresh rebuild.
 

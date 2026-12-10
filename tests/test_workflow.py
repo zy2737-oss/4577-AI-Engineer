@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from relay import live, workspace
-from relay.benchmark import compare
+from relay.benchmark import compare, suggest
 from relay.models import MODELS, PREVIOUS_OPENAI, tiers_for
 from relay.published_benchmark import DIRECTORY, benchmark_run, scored_benchmark
 from relay.review import (check_session, create_session, estimate, grade_numeric,
@@ -76,16 +76,16 @@ class WorkflowTests(unittest.TestCase):
         run["attempts"][0]["response"] = '{"value":5,"unit":"pp"}'
         latest = validate(run)
         session = create_session(run, 1)
-        self.assertEqual(len(session["required"]), 1)
+        self.assertEqual(len(session["required"]), 2)
         self.assertEqual(len(session["sampled"]), 1)
         for q in session["aliases"]:
-            grades = grade_numeric(latest, q, MODELS, "5", "%", "0")
+            grades = grade_numeric(latest, q, MODELS, "5", "%", 1)
             record(session, q, grades, "Fixture reviewer", "5 %", "Synthetic test label")
         r = estimate(run, session)
         self.assertIsNone(r["selected"])
         self.assertAlmostEqual(r["rows"][0]["accuracy"], .8)
         self.assertAlmostEqual(r["rows"][0]["paired_difference"], -.2)
-        self.assertEqual(r["audit_population"], 4)
+        self.assertEqual(r["audit_population"], 3)
         self.assertGreater(r["rows"][0]["cost_per_correct"], 0)
         path = self.path / "review.json"
         persist_review(path, session, None)
@@ -111,6 +111,7 @@ class WorkflowTests(unittest.TestCase):
         for tier, summary in actual.items():
             self.assertEqual(summary.correct, expected["models"][tier]["correct"])
             self.assertAlmostEqual(summary.estimated_cost, expected["models"][tier]["estimated_cost"])
+        self.assertEqual(suggest(actual, .90, .05)[0], "Try Luna in the next pilot")
 
     def test_older_saved_lineup_keeps_its_reference(self):
         self.assertEqual(tiers_for([{"tier": "Luna", "model_id": "gpt-5.6-luna"}]), ("Luna", "Terra", "Sol"))
@@ -151,7 +152,7 @@ class WorkflowTests(unittest.TestCase):
         self.enterContext(patch.object(workspace, "get_key", return_value="test-credential"))
         self.enterContext(patch.object(workspace, "client_for", return_value=contextlib.nullcontext(self.client)))
         app = AppTest.from_file(str(live.ROOT / "app.py"), default_timeout=30).run()
-        self.assertEqual(list(app.dataframe[0].value["Correct"]), ["47/50", "50/50", "50/50"])
+        self.assertEqual(list(app.dataframe[0].value["Correct"]), ["48/50", "50/50", "50/50"])
         app.sidebar.radio[0].set_value("Evaluation").run()
         self.assertTrue(any("30 questions" in option
                             for w in app.selectbox if w.label == "Question set" for option in w.options))
@@ -165,7 +166,15 @@ class WorkflowTests(unittest.TestCase):
         fields["Your calculated value"].set_value("5")
         next(w for w in app.selectbox if w.label == "Unit").set_value("%")
         app.text_area[0].set_value("Synthetic UI test calculation")
+        button("Preview verdicts").click().run()
+        self.assertTrue(any("Verdict" in frame.value.columns for frame in app.dataframe))
         button("Save review").click().run()
+        if not any(w.label == "Lock reviews and see the report" for w in app.button):
+            fields = {w.label:w for w in app.text_input}
+            fields["Your calculated value"].set_value("5")
+            app.text_area[0].set_value("Synthetic UI test calculation")
+            button("Preview verdicts").click().run()
+            button("Save review").click().run()
         button("Lock reviews and see the report").click().run()
         self.assertFalse(list(app.exception))
         self.assertGreaterEqual(len(app.dataframe), 2)

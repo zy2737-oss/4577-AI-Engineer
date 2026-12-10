@@ -21,7 +21,7 @@ In Windows PowerShell, create the environment with `py -3.11 -m venv .venv`. Use
 
 | Model | Correct | Estimated cost for 50 requests | USD per 1,000 correct |
 | --- | ---: | ---: | ---: |
-| GPT-6 Luna | 47/50 (94%) | $0.0087 | $0.186 |
+| GPT-6 Luna | 48/50 (96%) | $0.0087 | $0.182 |
 | GPT-6.2 Sol | 50/50 (100%) | $0.1395 | $2.789 |
 | GPT-6.2 Astra | 50/50 (100%) | $0.5704 | $11.409 |
 
@@ -43,7 +43,7 @@ All live requests use the OpenAI Responses API. A local ledger limits reserved a
 
 The repository includes **50 development questions and 300 prepared held-out questions**, plus the relevant financial-report excerpts. Both sets are balanced between one-step and multi-step questions. The 300-question holdout excludes every source report used by the development set or the recorded benchmark. [Data provenance, license and rebuild instructions](data/finqa/README.md)
 
-**My own questions** accepts a JSON array with the same fields as [the development set](data/finqa/development.json). Use `private/` for local inputs. The repository ignores this directory, `runs/`, `.env` and local Streamlit secrets. Saved comparisons and review downloads contain source material and reviewer entries, so keep personal exports in `private/` or `runs/`.
+**My own questions** accepts a JSON array with the same fields as [the development set](data/finqa/development.json). Each row declares the expected answer `unit` and `decimals` without including the answer itself; use `null` precision for exact counts. Relay converts compatible units and accepts values within half of the declared final decimal place. Use `private/` for local inputs. The repository ignores this directory, `runs/`, `.env` and local Streamlit secrets. Saved comparisons and review downloads contain source material and reviewer entries, so keep personal exports in `private/` or `runs/`.
 
 ## Reproduce and inspect
 

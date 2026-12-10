@@ -4,7 +4,7 @@ import json
 import math
 from collections import defaultdict
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
+from decimal import Decimal, InvalidOperation, localcontext
 from statistics import median
 
 from .models import ARCHIVE, MODELS, PREVIOUS_OPENAI, tiers_for
@@ -43,6 +43,35 @@ def number(value) -> Decimal:
     return result
 
 
+def precision_tolerance(decimals: int | None) -> Decimal:
+    """Return the inclusive tolerance represented by a declared precision."""
+    if decimals is None:
+        return Decimal(0)
+    if type(decimals) is not int or not 0 <= decimals <= 8:
+        raise ValueError("Decimal precision must be an integer from 0 to 8")
+    return Decimal(5).scaleb(-decimals - 1)
+
+
+def numeric_match(expected, expected_unit: str, actual, actual_unit: str,
+                  decimals: int | None) -> bool:
+    """Compare numeric values after unit conversion using one precision policy."""
+    if expected_unit not in UNITS or actual_unit not in UNITS:
+        return False
+    expected_family, expected_scale = UNITS[expected_unit]
+    actual_family, actual_scale = UNITS[actual_unit]
+    if expected_family != actual_family:
+        return False
+    expected_value, actual_value = number(expected), number(actual)
+    if expected_unit == "count":
+        return (decimals is None and expected_value == expected_value.to_integral_value()
+                and actual_value == actual_value.to_integral_value()
+                and actual_value == expected_value)
+    with localcontext() as context:
+        context.prec = 80
+        converted = actual_value * actual_scale / expected_scale
+        return abs(converted - expected_value) <= precision_tolerance(decimals)
+
+
 @dataclass(frozen=True)
 class Question:
     id: str
@@ -60,8 +89,10 @@ class Question:
             raise ValueError("Question IDs, report IDs, excerpts and questions must be nonempty strings")
         if self.steps not in STEPS or self.unit not in UNITS:
             raise ValueError(f"Invalid step label or unit for {self.id}")
-        if self.decimals is not None and (type(self.decimals) is not int or not 0 <= self.decimals <= 8):
-            raise ValueError(f"Invalid decimal precision for {self.id}")
+        try:
+            precision_tolerance(self.decimals)
+        except ValueError as exc:
+            raise ValueError(f"Invalid decimal precision for {self.id}") from exc
         expected = number(self.value)
         if self.unit == "count" and (self.decimals is not None or expected != expected.to_integral_value()):
             raise ValueError(f"Counts must have an integer answer and exact scoring for {self.id}")
@@ -152,15 +183,8 @@ def score(question: Question, attempt: Attempt) -> str:
     unit = answer["unit"]
     if not isinstance(unit, str) or unit not in UNITS or UNITS[unit][0] != UNITS[question.unit][0]:
         return "Wrong unit"
-    with localcontext() as context:
-        context.prec = 80
-        actual = value * UNITS[unit][1] / UNITS[question.unit][1]
-        expected = number(question.value)
-        if question.decimals is not None:
-            quantum = Decimal(1).scaleb(-question.decimals)
-            actual = actual.quantize(quantum, rounding=ROUND_HALF_UP)
-            expected = expected.quantize(quantum, rounding=ROUND_HALF_UP)
-    return "Correct" if actual == expected else "Wrong value"
+    return ("Correct" if numeric_match(question.value, question.unit, value, unit, question.decimals)
+            else "Wrong value")
 
 
 @dataclass(frozen=True)

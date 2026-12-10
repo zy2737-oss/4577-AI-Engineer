@@ -45,7 +45,7 @@ def main():
             if args.output.resolve() == args.key.resolve() or args.output.exists() or args.key.exists():
                 raise ValueError('Use two distinct new files for public data and private key')
             public = dict(schema_version=2, mode=source.mode,
-                          settings={'provenance': 'Separated from a labeled run; metadata intentionally excluded'},
+                          settings={'provenance': 'Answers separated; scoring unit and precision retained'},
                           questions=[{k: getattr(q, k) for k in FIELDS} for q in source.questions],
                           attempts=[asdict(a) for a in source.attempts])
             key = {q.id: dict(value=q.value, unit=q.unit, decimals=q.decimals) for q in source.questions}
@@ -72,7 +72,7 @@ def main():
                     latest = validate(run)
                     truth = {}
                     for q in run['questions']:
-                        labeled = Question(**q, **key[q['id']])
+                        labeled = Question(**(q | key[q['id']]))
                         truth[q['id']] = {t: score(labeled, latest[q['id'], t]) == 'Correct' for t in tiers_for(run['attempts'])}
                     metrics = []
                     for row in result['rows']:

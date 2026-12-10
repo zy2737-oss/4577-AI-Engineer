@@ -11,12 +11,13 @@ import numpy as np
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .benchmark import Attempt, UNITS, number, read_json
+from .benchmark import Attempt, UNITS, number, numeric_match, precision_tolerance, read_json
 
 from .models import tiers_for
 from .published_benchmark import DIRECTORY, benchmark_run
 
-FIELDS = ('id', 'report_id', 'steps', 'excerpt', 'question')
+TEXT_FIELDS = ('id', 'report_id', 'steps', 'excerpt', 'question', 'unit')
+FIELDS = (*TEXT_FIELDS, 'decimals')
 
 
 @lru_cache(maxsize=1)
@@ -46,8 +47,16 @@ def validate(run):
     if not questions or len({q['id'] for q in questions}) != len(questions):
         raise ValueError('Questions must be nonempty with unique IDs')
     for q in questions:
-        if set(q) != set(FIELDS) or any(not isinstance(q[k], str) or not q[k].strip() for k in FIELDS):
-            raise ValueError('Only public question fields are allowed; remove labels and calculation annotations')
+        if set(q) != set(FIELDS) or any(not isinstance(q[k], str) or not q[k].strip() for k in TEXT_FIELDS):
+            raise ValueError('Expected public question fields with unit and decimal precision; remove answer labels')
+        if q['unit'] not in UNITS:
+            raise ValueError(f"Invalid answer unit for {q['id']}")
+        try:
+            precision_tolerance(q['decimals'])
+        except ValueError as exc:
+            raise ValueError(f"Invalid decimal precision for {q['id']}") from exc
+        if q['unit'] == 'count' and q['decimals'] is not None:
+            raise ValueError(f"Counts require exact scoring for {q['id']}")
     tiers = tiers_for(run['attempts'])
     known = {q['id'] for q in questions}
     latest = {}
@@ -84,7 +93,15 @@ def create_session(run, audit_size=5, seed=4577):
     required, agreements = [], []
     for q in run['questions']:
         answers = [normalize(latest[q['id'], t]) for t in tiers]
-        (agreements if None not in answers and len(set(answers)) == 1 else required).append(q['id'])
+        agree = False
+        if None not in answers and len({answer[0] for answer in answers}) == 1:
+            family, factor = UNITS[q['unit']]
+            if answers[0][0] == family:
+                with localcontext() as ctx:
+                    ctx.prec = 80
+                    values = [answer[1] / factor for answer in answers]
+                    agree = max(values) - min(values) <= precision_tolerance(q['decimals'])
+        (agreements if agree else required).append(q['id'])
     rng = random.Random(seed)
     sampled = rng.sample(sorted(agreements), min(audit_size, len(agreements)))
     aliases = {}
@@ -169,6 +186,9 @@ def estimate(run, session, floor=.90, max_loss=.05):
     latest = validate(run)
     tiers = tiers_for(run['attempts'])
     reference = tiers[-1]
+    for qid in session['sampled']:
+        if len(set(reviews[qid]['grades'].values())) != 1:
+            return {'decision': 'Resolve inconsistent verdicts on precision-equivalent answers', 'rows': []}
     for qid in ids:
         for t in tiers:
             for u in tiers:
@@ -255,22 +275,26 @@ def estimate(run, session, floor=.90, max_loss=.05):
                 report_clusters=len(groups), floor=floor, max_loss=max_loss)
 
 
-def grade_numeric(attempts, qid, tiers, value, unit, tolerance):
+def grade_numeric(attempts, qid, tiers, value, unit, decimals):
     if not value.strip():
         raise ValueError('Enter the value you calculated from the report.')
-    expected, tolerance = number(value), number(tolerance)
-    if unit not in UNITS or tolerance < 0:
-        raise ValueError('Choose a unit and a nonnegative tolerance.')
-    if unit == 'count' and (tolerance != 0 or expected != expected.to_integral_value()):
-        raise ValueError('Use a whole number and zero tolerance for counts.')
-    family, factor = UNITS[unit]
+    expected = number(value)
+    if unit not in UNITS:
+        raise ValueError('Choose a unit.')
+    precision_tolerance(decimals)
+    if unit == 'count' and (decimals is not None or expected != expected.to_integral_value()):
+        raise ValueError('Use a whole number and exact precision for counts.')
     grades = {}
-    with localcontext() as ctx:
-        ctx.prec = 80
-        for tier in tiers:
-            actual = normalize(attempts[qid, tier])
-            matches = actual and actual[0] == family and abs(actual[1] / factor - expected) <= tolerance
-            grades[tier] = 'Correct' if matches else 'Wrong'
+    for tier in tiers:
+        attempt = attempts[qid, tier]
+        try:
+            answer = read_json(attempt.response)
+            matches = (not attempt.error and attempt.stop_reason not in ('max_tokens', 'refusal')
+                       and isinstance(answer, dict) and set(answer) == {'value', 'unit'}
+                       and numeric_match(expected, unit, answer['value'], answer['unit'], decimals))
+        except (KeyError, ValueError, TypeError):
+            matches = False
+        grades[tier] = 'Correct' if matches else 'Wrong'
     return grades
 
 
