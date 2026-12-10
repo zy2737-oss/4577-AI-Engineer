@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 import math
 import streamlit as st
-from .benchmark import UNITS, Question, score
+from .benchmark import UNITS, Question, score, SCORING_POLICY, precision_tolerance, typed_precision, number
 from .live import ROOT, RUNS
 from .models import MODELS, PREVIOUS_OPENAI, tiers_for
 from .published_benchmark import benchmark_key, benchmark_run
@@ -24,33 +24,57 @@ def review_form(q, latest, session):
             a = latest[qid, tier]
             st.write("Answer " + alias)
             st.code(a.response or "No usable response", language=None)
-    with st.form("review-" + session["run_hash"][:12] + qid):
-        reviewer = st.text_input("Reviewer", value=previous.get("reviewer", st.session_state.get("reviewer_name", "")))
-        a, b, c = st.columns(3)
-        value = a.text_input("Your calculated value", value=label.get("value", ""))
-        unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label["unit"]) if label else None,
-                           placeholder="Select unit")
-        tolerance = c.text_input("Allowed difference (±)", value=label.get("tolerance", "0"),
-                                 help="Use the same unit as your answer. For counts enter 0.")
-        evidence = st.text_area("Source figures or calculation", value=previous.get("evidence", ""))
-        unresolved = st.checkbox("Needs a second look", value=bool(previous and "Unresolved" in previous["grades"].values()))
-        if not st.form_submit_button("Save review", type="primary"):
-            return False
-        if not reviewer.strip() or not evidence.strip():
-            raise ValueError("Enter a reviewer name and the source figures, calculation or reason for uncertainty.")
-        if unresolved:
-            grades = {t: "Unresolved" for t in aliases.values()}
-            record(session, qid, grades, reviewer, "Unresolved", evidence)
+    # Widgets outside a form refresh the verdict preview before any save occurs.
+    prefix = "review-" + session["run_hash"][:12] + qid
+    reviewer = st.text_input("Reviewer", value=previous.get("reviewer", st.session_state.get("reviewer_name", "")), key=prefix+"reviewer")
+    a, b, c = st.columns(3)
+    value = a.text_input("Your calculated value", value=label.get("value", ""), key=prefix+"value")
+    unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label["unit"]) if label else None,
+                       placeholder="Select unit", key=prefix+"unit")
+    custom = c.checkbox("Override suggested tolerance", value=bool(label), key=prefix+"custom")
+    error = None
+    tolerance = ""
+    decimals = None
+    try:
+        if custom:
+            tolerance = c.text_input("Allowed difference (±)", value=label.get("tolerance", "0"), key=prefix+"tolerance")
         else:
-            grades = grade_numeric(latest, qid, aliases.values(), value, unit, tolerance)
-            record(session, qid, grades, reviewer, f"{value} {unit}", evidence,
-                   dict(value=value, unit=unit, tolerance=tolerance))
-        st.session_state["reviewer_name"] = reviewer.strip()
-        return True
+            decimals = typed_precision(value) if value.strip() else None
+            tolerance = str(precision_tolerance(decimals, unit))
+            c.caption(f"Suggested allowed difference: ±{tolerance}")
+        grades = grade_numeric(latest, qid, aliases.values(), value, unit, tolerance) if value.strip() and unit else None
+    except ValueError as exc:
+        error = str(exc)
+        grades = None
+    if value.strip() and unit and not error:
+        st.caption(f"Policy: {SCORING_POLICY}. Accept absolute difference ≤ {tolerance} {unit}. "
+                   + (f"Declared decimal places: {decimals}. " if decimals is not None else "Explicit tolerance. ")
+                   + "Counts are exact. Set precision from the question/source before inspecting model answers.")
+    if grades is not None:
+        st.dataframe([{"Answer":alias, "Verdict":grades[tier], "Allowed difference":f"±{tolerance} {unit}"}
+                      for alias,tier in aliases.items()], hide_index=True)
+    if error:
+        st.warning(error)
+    evidence = st.text_area("Source figures or calculation", value=previous.get("evidence", ""), key=prefix+"evidence")
+    unresolved = st.checkbox("Needs a second look", value=bool(previous and "Unresolved" in previous["grades"].values()), key=prefix+"unresolved")
+    if not st.button("Save review", type="primary", key=prefix+"save",
+                     disabled=not unresolved and grades is None):
+        return False
+    if not reviewer.strip() or not evidence.strip():
+        raise ValueError("Enter a reviewer name and the source figures, calculation or reason for uncertainty.")
+    if unresolved:
+        record(session, qid, {t: "Unresolved" for t in aliases.values()}, reviewer, "Unresolved", evidence)
+    else:
+        record(session, qid, grades, reviewer, f"{value} {unit}", evidence,
+               dict(value=value, unit=unit, tolerance=tolerance, decimals=decimals, scoring_policy=SCORING_POLICY))
+    st.session_state["reviewer_name"] = reviewer.strip()
+    return True
 
 
 def show_report(run, session, latest):
     result = session["locked"]
+    if any(r.get("label", {}).get("scoring_policy") != SCORING_POLICY for r in session["reviews"].values()):
+        st.warning("Historical review: verdicts retain their original scoring policy. They have not been rescored under the current policy.")
     st.subheader(result["decision"])
     st.caption(f"{result['total']} questions across {result['report_clusters']} reports · "
                f"{result['reviewed']} reviewed · {result['audit_sample']}/{result['audit_population']} matching answers audited")

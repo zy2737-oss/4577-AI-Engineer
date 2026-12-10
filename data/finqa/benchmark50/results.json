@@ -1,6 +1,6 @@
 {
   "source": "FinQA official test split at 0f16e2867befa6840783e58be38c9efb9229d742",
-  "scoring": "Frozen reference value and unit, equivalent USD denominations and rounding to the published answer precision.",
+  "scoring": "inclusive-absolute-tolerance-v2: inclusive half-unit tolerance at declared precision; exact counts and unspecified precision.",
   "requests": 150,
   "distinct_reports": 50,
   "total_estimated_cost_usd": 0.7186289250000001,
@@ -9,7 +9,7 @@
       "tier": "Luna",
       "total": 50,
       "answered": 50,
-      "correct": 47,
+      "correct": 48,
       "estimated_cost": 0.008726425000000001,
       "unknown_costs": 0,
       "median_ms": 995.9879380039638,
@@ -17,11 +17,11 @@
       "model_ids": [
         "gpt-6-luna"
       ],
-      "accuracy": 0.94,
-      "cost_per_correct": 0.0001856686170212766,
+      "accuracy": 0.96,
+      "cost_per_correct": 0.00018180052083333336,
       "verdicts": {
-        "Correct": 47,
-        "Wrong value": 3
+        "Correct": 48,
+        "Wrong value": 2
       },
       "input_tokens": 55513,
       "output_tokens": 4303,
@@ -76,72 +76,72 @@
   "subgroups": {
     "one_step": {
       "Luna": {
-        "correct": 24,
-        "total": 25
+        "total": 25,
+        "correct": 24
       },
       "Sol": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       },
       "Astra": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       }
     },
     "multi_step": {
       "Luna": {
-        "correct": 23,
-        "total": 25
+        "total": 25,
+        "correct": 24
       },
       "Sol": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       },
       "Astra": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       }
     },
     "percent": {
       "Luna": {
-        "correct": 28,
-        "total": 30
+        "total": 30,
+        "correct": 29
       },
       "Sol": {
-        "correct": 30,
-        "total": 30
+        "total": 30,
+        "correct": 30
       },
       "Astra": {
-        "correct": 30,
-        "total": 30
+        "total": 30,
+        "correct": 30
       }
     },
     "usd": {
       "Luna": {
-        "correct": 19,
-        "total": 20
+        "total": 20,
+        "correct": 19
       },
       "Sol": {
-        "correct": 20,
-        "total": 20
+        "total": 20,
+        "correct": 20
       },
       "Astra": {
-        "correct": 20,
-        "total": 20
+        "total": 20,
+        "correct": 20
       }
     }
   },
   "paired": {
     "Luna vs Sol": {
-      "both_correct": 47,
+      "both_correct": 48,
       "left_only": 0,
-      "right_only": 3,
+      "right_only": 2,
       "both_wrong": 0
     },
     "Luna vs Astra": {
-      "both_correct": 47,
+      "both_correct": 48,
       "left_only": 0,
-      "right_only": 3,
+      "right_only": 2,
       "both_wrong": 0
     },
     "Sol vs Astra": {
@@ -150,5 +150,6 @@
       "right_only": 0,
       "both_wrong": 0
     }
-  }
+  },
+  "analysis_status": "Post-hoc rescore of existing replies; not a new held-out experiment."
 }

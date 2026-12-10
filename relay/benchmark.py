@@ -4,7 +4,7 @@ import json
 import math
 from collections import defaultdict
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
+from decimal import Decimal, InvalidOperation, localcontext
 from statistics import median
 
 from .models import ARCHIVE, MODELS, PREVIOUS_OPENAI, tiers_for
@@ -152,15 +152,44 @@ def score(question: Question, attempt: Attempt) -> str:
     unit = answer["unit"]
     if not isinstance(unit, str) or unit not in UNITS or UNITS[unit][0] != UNITS[question.unit][0]:
         return "Wrong unit"
+    return numeric_verdict(value, unit, question.value, question.unit,
+                           precision_tolerance(question.decimals, question.unit))
+
+
+SCORING_POLICY = "inclusive-absolute-tolerance-v2"
+
+
+def precision_tolerance(decimals, unit):
+    """Half of the last declared place, with inclusive endpoints; counts are exact."""
+    if decimals is None or unit == "count":
+        return Decimal(0)
+    if type(decimals) is not int or not 0 <= decimals <= 8:
+        raise ValueError("Decimal precision must be between 0 and 8")
+    return Decimal(5).scaleb(-decimals - 1)
+
+
+def typed_precision(value):
+    """Preserve trailing zeros: 33.30 declares two decimal places."""
+    decimals = max(0, -number(value).as_tuple().exponent)
+    if decimals > 8:
+        raise ValueError("Use at most eight decimal places or specify an explicit tolerance")
+    return decimals
+
+
+def numeric_verdict(value, unit, expected, expected_unit, tolerance):
+    """Shared unit-aware scoring rule for published keys and human labels."""
+    expected, tolerance = number(expected), number(tolerance)
+    if expected_unit not in UNITS or tolerance < 0:
+        raise ValueError("Choose a valid unit and a nonnegative tolerance")
+    if expected_unit == "count" and (tolerance != 0 or expected != expected.to_integral_value()):
+        raise ValueError("Counts require integer references and zero tolerance")
+    if unit not in UNITS or UNITS[unit][0] != UNITS[expected_unit][0]:
+        return "Wrong unit"
     with localcontext() as context:
         context.prec = 80
-        actual = value * UNITS[unit][1] / UNITS[question.unit][1]
-        expected = number(question.value)
-        if question.decimals is not None:
-            quantum = Decimal(1).scaleb(-question.decimals)
-            actual = actual.quantize(quantum, rounding=ROUND_HALF_UP)
-            expected = expected.quantize(quantum, rounding=ROUND_HALF_UP)
-    return "Correct" if actual == expected else "Wrong value"
+        actual = number(value) * UNITS[unit][1] / UNITS[expected_unit][1]
+        return "Correct" if abs(actual - expected) <= tolerance else "Wrong value"
+
 
 
 @dataclass(frozen=True)

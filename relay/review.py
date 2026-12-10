@@ -11,7 +11,7 @@ import numpy as np
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .benchmark import Attempt, UNITS, number, read_json
+from .benchmark import Attempt, UNITS, number, read_json, numeric_verdict
 
 from .models import tiers_for
 from .published_benchmark import DIRECTORY, benchmark_run
@@ -263,15 +263,18 @@ def grade_numeric(attempts, qid, tiers, value, unit, tolerance):
         raise ValueError('Choose a unit and a nonnegative tolerance.')
     if unit == 'count' and (tolerance != 0 or expected != expected.to_integral_value()):
         raise ValueError('Use a whole number and zero tolerance for counts.')
-    family, factor = UNITS[unit]
     grades = {}
-    with localcontext() as ctx:
-        ctx.prec = 80
-        for tier in tiers:
-            actual = normalize(attempts[qid, tier])
-            matches = actual and actual[0] == family and abs(actual[1] / factor - expected) <= tolerance
-            grades[tier] = 'Correct' if matches else 'Wrong'
+    for tier in tiers:
+        attempt = attempts[qid, tier]
+        actual = normalize(attempt)
+        if actual is None:
+            grades[tier] = 'Wrong'
+            continue
+        answer = read_json(attempt.response)
+        verdict = numeric_verdict(answer['value'], answer['unit'], expected, unit, tolerance)
+        grades[tier] = 'Correct' if verdict == 'Correct' else 'Wrong'
     return grades
+
 
 
 def persist_review(path, session, previous):

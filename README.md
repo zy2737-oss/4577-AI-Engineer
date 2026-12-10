@@ -21,9 +21,11 @@ In Windows PowerShell, create the environment with `py -3.11 -m venv .venv`. Use
 
 | Model | Correct | Estimated cost for 50 requests | USD per 1,000 correct |
 | --- | ---: | ---: | ---: |
-| GPT-6 Luna | 47/50 (94%) | $0.0087 | $0.186 |
+| GPT-6 Luna | 48/50 (96%) | $0.0087 | $0.182 |
 | GPT-6.2 Sol | 50/50 (100%) | $0.1395 | $2.789 |
 | GPT-6.2 Astra | 50/50 (100%) | $0.5704 | $11.409 |
+
+**December 10 scoring correction:** these figures rescore the same recorded responses using inclusive precision tolerances. One Luna verdict changed; the observed-rate pilot suggestion changes from Sol to Luna. This is a post-hoc sensitivity analysis, not new held-out evidence. [Before/after report and scoring policy](docs/scoring-policy.md)
 
 Open a disagreement to see the report excerpt, verified answer and each model response. **Review anonymous answers** lets you score the same recorded responses from the excerpts. Start the queue, enter a calculated answer and evidence, then lock the review to inspect its report. [Benchmark artifacts and method](data/finqa/benchmark50/README.md)
 

@@ -151,7 +151,7 @@ class WorkflowTests(unittest.TestCase):
         self.enterContext(patch.object(workspace, "get_key", return_value="test-credential"))
         self.enterContext(patch.object(workspace, "client_for", return_value=contextlib.nullcontext(self.client)))
         app = AppTest.from_file(str(live.ROOT / "app.py"), default_timeout=30).run()
-        self.assertEqual(list(app.dataframe[0].value["Correct"]), ["47/50", "50/50", "50/50"])
+        self.assertEqual(list(app.dataframe[0].value["Correct"]), ["48/50", "50/50", "50/50"])
         app.sidebar.radio[0].set_value("Evaluation").run()
         self.assertTrue(any("30 questions" in option
                             for w in app.selectbox if w.label == "Question set" for option in w.options))
@@ -165,6 +165,8 @@ class WorkflowTests(unittest.TestCase):
         fields["Your calculated value"].set_value("5")
         next(w for w in app.selectbox if w.label == "Unit").set_value("%")
         app.text_area[0].set_value("Synthetic UI test calculation")
+        app.run()
+        self.assertTrue(any("Verdict" in frame.value.columns for frame in app.dataframe))
         button("Save review").click().run()
         button("Lock reviews and see the report").click().run()
         self.assertFalse(list(app.exception))
