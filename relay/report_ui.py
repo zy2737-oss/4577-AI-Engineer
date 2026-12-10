@@ -49,6 +49,11 @@ def show_scored_report(run: Run, *, published=False):
         },
     )
 
+    from .economics import render as render_economics
+    render_economics({tier: None if row.unknown_costs else row.estimated_cost for tier,row in summaries.items()},
+                     len(run.questions), len(run.questions),
+                     None if any(row.unknown_costs for row in summaries.values()) else sum(row.estimated_cost for row in summaries.values()))
+
     st.subheader("Accuracy by question type")
     step_rows = []
     for step in STEPS:

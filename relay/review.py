@@ -30,6 +30,15 @@ def holdout_overlap(run):
 
 
 def can_save_choice(run):
+    study = run.get("settings", {}).get("study")
+    if study is not None:
+        from .study import declaration
+        from .live import RUNS
+        try:
+            if declaration(run['questions'], RUNS, study.get('confirmed_unseen')) != study:
+                return False
+        except (ValueError, TypeError, AttributeError):
+            return False
     return (run["mode"] == "live"
             and run.get("settings", {}).get("purpose") == "holdout"
             and not holdout_overlap(run))
@@ -222,7 +231,7 @@ def estimate(run, session, floor=.90, max_loss=.05):
     if run.get('settings', {}).get('purpose') != 'holdout' or run['mode'] != 'live':
         decision = 'Practice run complete. Use the held-out study to choose a workflow default.'
     elif not can_save_choice(run):
-        decision = 'This holdout reuses earlier source reports. Use a report-disjoint holdout to choose a workflow default.'
+        decision = 'This holdout reuses earlier source reports or has an invalid study declaration. Use a verified report-disjoint holdout to choose a workflow default.'
     elif baseline['accuracy_lower'] < floor:
         decision = f'{reference} has not established the accuracy floor on this benchmark.'
     elif any(row['total_cost'] is None for row in rows):

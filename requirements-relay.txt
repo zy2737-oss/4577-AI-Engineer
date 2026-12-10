@@ -4,3 +4,5 @@ python-dotenv==1.2.4
 numpy==2.4.6
 filelock==3.32.7
 keyring==25.7.0; sys_platform == "darwin"
+
+openpyxl==3.1.5

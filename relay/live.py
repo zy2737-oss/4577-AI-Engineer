@@ -134,25 +134,29 @@ def metered_call(client, tier, question, model=None):
     return attempt, False
 
 
-def run_settings(purpose, policy=None, models=None):
+def run_settings(purpose, policy=None, models=None, study=None):
     models = MODELS if models is None else models
-    return {"purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": tuple(models)[-1], "effort": "low",
+    return {**({"study": study} if study is not None else {}), "purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": tuple(models)[-1], "effort": "low",
         "prompt": PROMPT, "max_output_tokens": LIMIT, "response_format": FORMAT, "rates_per_million":
         {t: asdict(m) for t, m in models.items()}}
 
 
-def run_comparison(client, questions, purpose, output, progress=None, policy=None):
+def run_comparison(client, questions, purpose, output, progress=None, policy=None, study=None):
     questions = public_questions(questions)
+    if study is not None:
+        from .study import declaration
+        if purpose != "holdout" or declaration(questions, RUNS, study.get("confirmed_unseen")) != study:
+            raise ValueError("Formal evaluation declaration does not match this dataset.")
     models = MODELS
     run = dict(schema_version=2, mode="live", questions=questions, attempts=[],
-               settings=run_settings(purpose, policy))
+               settings=run_settings(purpose, policy, study=study))
     output = Path(output)
     from filelock import FileLock
     output.parent.mkdir(parents=True, exist_ok=True)
     with FileLock(str(output) + ".lock", timeout=0):
         if output.exists():
             prior = read_json(output.read_bytes())
-            previous_settings = run_settings(purpose, policy, PREVIOUS_OPENAI)
+            previous_settings = run_settings(purpose, policy, PREVIOUS_OPENAI, study=study)
             if prior.get("settings") == previous_settings:
                 models = PREVIOUS_OPENAI
                 run["settings"] = previous_settings

@@ -93,6 +93,9 @@ def show_report(run, session, latest):
                  hide_index=True, width="stretch", column_config={
                      col:st.column_config.NumberColumn(format="$%.6f") for col in ("USD / correct","API cost (USD)")})
     st.caption("Accuracy uses all disagreements and a weighted sample of agreements. The audit interval applies to this question set. Cost excludes review time.")
+    from .economics import render as render_economics
+    render_economics({r["model"]:r["total_cost"] for r in result["rows"]}, result["total"], result["reviewed"],
+                     result.get("new_call_cost"))
     with st.expander("Accuracy by question type"):
         st.dataframe(result["by_step"], hide_index=True, column_config={
             t: st.column_config.NumberColumn(format="percent") for t in tiers_for(run["attempts"])})

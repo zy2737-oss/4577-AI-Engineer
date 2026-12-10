@@ -78,7 +78,7 @@ def open_previous():
     return None
 
 
-def collect(typed, rows, purpose, output, policy, saved=0):
+def collect(typed, rows, purpose, output, policy, saved=0, study=None):
     key = key_or_stop(typed)
     total = len(rows) * len(MODELS)
     progress = st.progress(saved / total, text=f"{saved}/{total} responses collected")
@@ -89,21 +89,35 @@ def collect(typed, rows, purpose, output, policy, saved=0):
 
     try:
         with client_for(key) as client:
-            return run_comparison(client, rows, purpose, output, update, policy=policy)
+            return run_comparison(client, rows, purpose, output, update, policy=policy, study=study)
     except Timeout:
         raise RuntimeError("This evaluation is already running in another tab.") from None
 
 
 def setup(typed):
+    study = None
+    formal = False
+    confirmed = False
     choice = st.selectbox("Question set", [*QUESTION_SETS, "Upload my own questions"])
     if choice == "Upload my own questions":
-        upload = st.file_uploader("Upload questions and report excerpts", type="json")
-        st.caption("Use the fields in data/finqa/development.json. Relay sends each question and its excerpt to OpenAI.")
+        from .imports import parse_questions, TEMPLATE
+        st.download_button("Download question template (CSV)", TEMPLATE, "relay-questions.csv", mime="text/csv")
+        upload = st.file_uploader("Upload questions and report excerpts", type=["csv","xlsx","json"])
+        st.caption("Required columns: report_id, question, excerpt. IDs and step types are optional. Excel uses the first sheet. Keep one stable report_id per source document; omit answer keys and formulas. Uploaded excerpts are sent to OpenAI only when you run evaluation.")
         if not upload:
             return None
-        data = json.loads(upload.getvalue())
-        rows = public_questions(data["questions"] if isinstance(data, dict) else data)
-        purpose = "pilot"
+        rows = parse_questions(upload.getvalue(), upload.name)
+        st.dataframe(rows, hide_index=True)
+        formal = st.radio("Evaluation purpose", ["Development pilot", "Formal evaluation"]) == "Formal evaluation"
+        purpose = "holdout" if formal else "pilot"
+        if formal:
+            from .study import exposure
+            conflicts = exposure(rows, RUNS)
+            if conflicts:
+                st.error("These questions overlap known development reports or source excerpts: " + ", ".join(conflicts[:5]))
+                return None
+            confirmed = st.checkbox("These reports were not used to tune prompts or scoring. I will freeze the thresholds and scoring policy before collection.")
+            st.caption("Relay checks bundled development/benchmark material and local pilot runs. It cannot detect work on other computers, renamed and edited sources, or prior model training exposure. Small formal sets can still be inconclusive.")
     else:
         split, count = QUESTION_SETS[choice]
         purpose = "holdout" if split == "holdout" else "pilot"
@@ -120,7 +134,13 @@ def setup(typed):
         floor = st.slider("Minimum accuracy (%)", 0, 100, 90)
         margin = st.slider(f"Acceptable accuracy loss vs. {REFERENCE} (percentage points)", 0, 30, 5)
     policy = {"floor": floor / 100, "max_loss": margin / 100}
-    digest = hashlib.sha256(json.dumps([rows, run_settings(purpose, policy)], sort_keys=True).encode()).hexdigest()[:20]
+    if formal:
+        if not confirmed:
+            st.info("Confirm the formal evaluation declaration before collecting responses.")
+            return None
+        from .study import declaration
+        study = declaration(rows, RUNS, confirmed)
+    digest = hashlib.sha256(json.dumps([rows, run_settings(purpose, policy, study=study)], sort_keys=True).encode()).hexdigest()[:20]
     output = RUNS / ("comparison-" + digest + ".json")
     existing = json.loads(output.read_bytes()) if output.exists() else None
     if existing and is_complete(existing):
@@ -132,7 +152,7 @@ def setup(typed):
         if saved:
             st.caption(f"{saved} responses already saved. Relay will continue from there.")
         if st.button("Resume collection" if saved else "Run evaluation", type="primary"):
-            return collect(typed, rows, purpose, output, policy, saved), output
+            return collect(typed, rows, purpose, output, policy, saved, study=study), output
     return None
 
 
@@ -145,7 +165,7 @@ def resume(run, path, typed):
     saved = len(run["attempts"])
     st.write(f"{saved} of {len(run['questions']) * len(MODELS)} responses are saved.")
     if st.button("Resume collection", type="primary"):
-        result = collect(typed, run["questions"], settings["purpose"], path, settings["policy"], saved)
+        result = collect(typed, run["questions"], settings["purpose"], path, settings["policy"], saved, study=settings.get("study"))
         st.session_state["evaluation"] = (result, path)
         st.rerun()
 
