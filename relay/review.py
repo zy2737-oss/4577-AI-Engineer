@@ -11,13 +11,12 @@ import numpy as np
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .benchmark import Attempt, UNITS, number, numeric_match, precision_tolerance, read_json
+from .benchmark import Attempt, UNITS, number, read_json, numeric_verdict
 
 from .models import tiers_for
 from .published_benchmark import DIRECTORY, benchmark_run
 
-TEXT_FIELDS = ('id', 'report_id', 'steps', 'excerpt', 'question', 'unit')
-FIELDS = (*TEXT_FIELDS, 'decimals')
+FIELDS = ('id', 'report_id', 'steps', 'excerpt', 'question')
 
 
 @lru_cache(maxsize=1)
@@ -31,6 +30,15 @@ def holdout_overlap(run):
 
 
 def can_save_choice(run):
+    study = run.get("settings", {}).get("study")
+    if study is not None:
+        from .study import declaration
+        from .live import RUNS
+        try:
+            if declaration(run['questions'], RUNS, study.get('confirmed_unseen')) != study:
+                return False
+        except (ValueError, TypeError, AttributeError):
+            return False
     return (run["mode"] == "live"
             and run.get("settings", {}).get("purpose") == "holdout"
             and not holdout_overlap(run))
@@ -47,16 +55,8 @@ def validate(run):
     if not questions or len({q['id'] for q in questions}) != len(questions):
         raise ValueError('Questions must be nonempty with unique IDs')
     for q in questions:
-        if set(q) != set(FIELDS) or any(not isinstance(q[k], str) or not q[k].strip() for k in TEXT_FIELDS):
-            raise ValueError('Expected public question fields with unit and decimal precision; remove answer labels')
-        if q['unit'] not in UNITS:
-            raise ValueError(f"Invalid answer unit for {q['id']}")
-        try:
-            precision_tolerance(q['decimals'])
-        except ValueError as exc:
-            raise ValueError(f"Invalid decimal precision for {q['id']}") from exc
-        if q['unit'] == 'count' and q['decimals'] is not None:
-            raise ValueError(f"Counts require exact scoring for {q['id']}")
+        if set(q) != set(FIELDS) or any(not isinstance(q[k], str) or not q[k].strip() for k in FIELDS):
+            raise ValueError('Only public question fields are allowed; remove labels and calculation annotations')
     tiers = tiers_for(run['attempts'])
     known = {q['id'] for q in questions}
     latest = {}
@@ -93,15 +93,7 @@ def create_session(run, audit_size=5, seed=4577):
     required, agreements = [], []
     for q in run['questions']:
         answers = [normalize(latest[q['id'], t]) for t in tiers]
-        agree = False
-        if None not in answers and len({answer[0] for answer in answers}) == 1:
-            family, factor = UNITS[q['unit']]
-            if answers[0][0] == family:
-                with localcontext() as ctx:
-                    ctx.prec = 80
-                    values = [answer[1] / factor for answer in answers]
-                    agree = max(values) - min(values) <= precision_tolerance(q['decimals'])
-        (agreements if agree else required).append(q['id'])
+        (agreements if None not in answers and len(set(answers)) == 1 else required).append(q['id'])
     rng = random.Random(seed)
     sampled = rng.sample(sorted(agreements), min(audit_size, len(agreements)))
     aliases = {}
@@ -186,9 +178,6 @@ def estimate(run, session, floor=.90, max_loss=.05):
     latest = validate(run)
     tiers = tiers_for(run['attempts'])
     reference = tiers[-1]
-    for qid in session['sampled']:
-        if len(set(reviews[qid]['grades'].values())) != 1:
-            return {'decision': 'Resolve inconsistent verdicts on precision-equivalent answers', 'rows': []}
     for qid in ids:
         for t in tiers:
             for u in tiers:
@@ -242,7 +231,7 @@ def estimate(run, session, floor=.90, max_loss=.05):
     if run.get('settings', {}).get('purpose') != 'holdout' or run['mode'] != 'live':
         decision = 'Practice run complete. Use the held-out study to choose a workflow default.'
     elif not can_save_choice(run):
-        decision = 'This holdout reuses earlier source reports. Use a report-disjoint holdout to choose a workflow default.'
+        decision = 'This holdout reuses earlier source reports or has an invalid study declaration. Use a verified report-disjoint holdout to choose a workflow default.'
     elif baseline['accuracy_lower'] < floor:
         decision = f'{reference} has not established the accuracy floor on this benchmark.'
     elif any(row['total_cost'] is None for row in rows):
@@ -275,27 +264,26 @@ def estimate(run, session, floor=.90, max_loss=.05):
                 report_clusters=len(groups), floor=floor, max_loss=max_loss)
 
 
-def grade_numeric(attempts, qid, tiers, value, unit, decimals):
+def grade_numeric(attempts, qid, tiers, value, unit, tolerance):
     if not value.strip():
         raise ValueError('Enter the value you calculated from the report.')
-    expected = number(value)
-    if unit not in UNITS:
-        raise ValueError('Choose a unit.')
-    precision_tolerance(decimals)
-    if unit == 'count' and (decimals is not None or expected != expected.to_integral_value()):
-        raise ValueError('Use a whole number and exact precision for counts.')
+    expected, tolerance = number(value), number(tolerance)
+    if unit not in UNITS or tolerance < 0:
+        raise ValueError('Choose a unit and a nonnegative tolerance.')
+    if unit == 'count' and (tolerance != 0 or expected != expected.to_integral_value()):
+        raise ValueError('Use a whole number and zero tolerance for counts.')
     grades = {}
     for tier in tiers:
         attempt = attempts[qid, tier]
-        try:
-            answer = read_json(attempt.response)
-            matches = (not attempt.error and attempt.stop_reason not in ('max_tokens', 'refusal')
-                       and isinstance(answer, dict) and set(answer) == {'value', 'unit'}
-                       and numeric_match(expected, unit, answer['value'], answer['unit'], decimals))
-        except (KeyError, ValueError, TypeError):
-            matches = False
-        grades[tier] = 'Correct' if matches else 'Wrong'
+        actual = normalize(attempt)
+        if actual is None:
+            grades[tier] = 'Wrong'
+            continue
+        answer = read_json(attempt.response)
+        verdict = numeric_verdict(answer['value'], answer['unit'], expected, unit, tolerance)
+        grades[tier] = 'Correct' if verdict == 'Correct' else 'Wrong'
     return grades
+
 
 
 def persist_review(path, session, previous):

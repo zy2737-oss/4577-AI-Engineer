@@ -7,7 +7,7 @@ from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
 
-from .benchmark import Attempt, UNITS, precision_tolerance, read_json
+from .benchmark import Attempt, UNITS, read_json
 from .models import MODELS, PREVIOUS_OPENAI
 from .review import FIELDS, save
 
@@ -44,18 +44,9 @@ def public_questions(rows):
         raise ValueError("Choose between 1 and 350 questions.")
     for row in rows:
         if not isinstance(row, dict) or set(row) != set(FIELDS):
-            raise ValueError("Expected id, report_id, steps, excerpt, question, unit and decimals.")
-        text = ("id", "report_id", "steps", "excerpt", "question", "unit")
-        if any(not isinstance(row[k], str) or not row[k].strip() for k in text):
-            raise ValueError("Every public text field must contain text.")
-        if row["unit"] not in UNITS:
-            raise ValueError(f"Unknown answer unit for {row['id']}.")
-        try:
-            precision_tolerance(row["decimals"])
-        except ValueError as exc:
-            raise ValueError(f"Invalid decimal precision for {row['id']}.") from exc
-        if row["unit"] == "count" and row["decimals"] is not None:
-            raise ValueError(f"Counts require exact precision for {row['id']}.")
+            raise ValueError("Expected only id, report_id, steps, excerpt and question.")
+        if any(not isinstance(row[k], str) or not row[k].strip() for k in FIELDS):
+            raise ValueError("Every public field must contain text.")
         if len(row["excerpt"]) + len(row["question"]) > 40000:
             raise ValueError("Use at most 40,000 characters of source and question per example.")
     if len(set(row["id"] for row in rows)) != len(rows):
@@ -143,25 +134,29 @@ def metered_call(client, tier, question, model=None):
     return attempt, False
 
 
-def run_settings(purpose, policy=None, models=None):
+def run_settings(purpose, policy=None, models=None, study=None):
     models = MODELS if models is None else models
-    return {"purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": tuple(models)[-1], "effort": "low",
+    return {**({"study": study} if study is not None else {}), "purpose": purpose, "policy": policy or {"floor": .90, "max_loss": .05}, "provider": "OpenAI", "reference": tuple(models)[-1], "effort": "low",
         "prompt": PROMPT, "max_output_tokens": LIMIT, "response_format": FORMAT, "rates_per_million":
         {t: asdict(m) for t, m in models.items()}}
 
 
-def run_comparison(client, questions, purpose, output, progress=None, policy=None):
+def run_comparison(client, questions, purpose, output, progress=None, policy=None, study=None):
     questions = public_questions(questions)
+    if study is not None:
+        from .study import declaration
+        if purpose != "holdout" or declaration(questions, RUNS, study.get("confirmed_unseen")) != study:
+            raise ValueError("Formal evaluation declaration does not match this dataset.")
     models = MODELS
     run = dict(schema_version=2, mode="live", questions=questions, attempts=[],
-               settings=run_settings(purpose, policy))
+               settings=run_settings(purpose, policy, study=study))
     output = Path(output)
     from filelock import FileLock
     output.parent.mkdir(parents=True, exist_ok=True)
     with FileLock(str(output) + ".lock", timeout=0):
         if output.exists():
             prior = read_json(output.read_bytes())
-            previous_settings = run_settings(purpose, policy, PREVIOUS_OPENAI)
+            previous_settings = run_settings(purpose, policy, PREVIOUS_OPENAI, study=study)
             if prior.get("settings") == previous_settings:
                 models = PREVIOUS_OPENAI
                 run["settings"] = previous_settings

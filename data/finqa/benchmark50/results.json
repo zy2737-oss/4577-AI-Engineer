@@ -1,6 +1,6 @@
 {
   "source": "FinQA official test split at 0f16e2867befa6840783e58be38c9efb9229d742",
-  "scoring": "Frozen reference value and unit, equivalent USD denominations, and an inclusive tolerance of half the final declared decimal place.",
+  "scoring": "inclusive-absolute-tolerance-v2: inclusive half-unit tolerance at declared precision; exact counts and unspecified precision.",
   "requests": 150,
   "distinct_reports": 50,
   "total_estimated_cost_usd": 0.7186289250000001,
@@ -55,7 +55,7 @@
       "total": 50,
       "answered": 50,
       "correct": 50,
-      "estimated_cost": 0.570434,
+      "estimated_cost": 0.5704340000000001,
       "unknown_costs": 0,
       "median_ms": 1762.9350620045443,
       "p95_ms": 2554.5254169992404,
@@ -63,7 +63,7 @@
         "gpt-6.2-astra"
       ],
       "accuracy": 1.0,
-      "cost_per_correct": 0.01140868,
+      "cost_per_correct": 0.011408680000000003,
       "verdicts": {
         "Correct": 50
       },
@@ -76,58 +76,58 @@
   "subgroups": {
     "one_step": {
       "Luna": {
-        "correct": 24,
-        "total": 25
+        "total": 25,
+        "correct": 24
       },
       "Sol": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       },
       "Astra": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       }
     },
     "multi_step": {
       "Luna": {
-        "correct": 24,
-        "total": 25
+        "total": 25,
+        "correct": 24
       },
       "Sol": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       },
       "Astra": {
-        "correct": 25,
-        "total": 25
+        "total": 25,
+        "correct": 25
       }
     },
     "percent": {
       "Luna": {
-        "correct": 29,
-        "total": 30
+        "total": 30,
+        "correct": 29
       },
       "Sol": {
-        "correct": 30,
-        "total": 30
+        "total": 30,
+        "correct": 30
       },
       "Astra": {
-        "correct": 30,
-        "total": 30
+        "total": 30,
+        "correct": 30
       }
     },
     "usd": {
       "Luna": {
-        "correct": 19,
-        "total": 20
+        "total": 20,
+        "correct": 19
       },
       "Sol": {
-        "correct": 20,
-        "total": 20
+        "total": 20,
+        "correct": 20
       },
       "Astra": {
-        "correct": 20,
-        "total": 20
+        "total": 20,
+        "correct": 20
       }
     }
   },
@@ -150,5 +150,6 @@
       "right_only": 0,
       "both_wrong": 0
     }
-  }
+  },
+  "analysis_status": "Post-hoc rescore of existing replies; not a new held-out experiment."
 }

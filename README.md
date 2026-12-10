@@ -25,6 +25,8 @@ In Windows PowerShell, create the environment with `py -3.11 -m venv .venv`. Use
 | GPT-6.2 Sol | 50/50 (100%) | $0.1395 | $2.789 |
 | GPT-6.2 Astra | 50/50 (100%) | $0.5704 | $11.409 |
 
+**December 10 scoring correction:** these figures rescore the same recorded responses using inclusive precision tolerances. One Luna verdict changed; the observed-rate pilot suggestion changes from Sol to Luna. This is a post-hoc sensitivity analysis, not new held-out evidence. [Before/after report and scoring policy](docs/scoring-policy.md)
+
 Open a disagreement to see the report excerpt, verified answer and each model response. **Review anonymous answers** lets you score the same recorded responses from the excerpts. Start the queue, enter a calculated answer and evidence, then lock the review to inspect its report. [Benchmark artifacts and method](data/finqa/benchmark50/README.md)
 
 ## Collect new responses
@@ -32,6 +34,10 @@ Open a disagreement to see the report excerpt, verified answer and each model re
 Open **Evaluation** and choose a 5-, 10- or 30-question FinQA pilot, the 50-question development set, the 300-question holdout, or your own questions. **Run evaluation** sends the same questions to GPT-6 Luna, GPT-6.2 Sol and GPT-6.2 Astra, with Astra as the reference. The five-question pilot makes up to 15 billable requests. **Continue a previous evaluation** resumes a paused collection or reopens a saved report.
 
 The workspace guides you from setup to blind review, the decision report, and **Try the model**. Review every disagreement or missing answer plus the frozen sample of matching answers. After locking, the report shows model identities, estimated accuracy, cost per correct answer and latency. A qualifying report-disjoint holdout can set the workflow default. **Try the model** sends a single fresh report excerpt to the model you select.
+
+## Estimate savings and review payback
+
+Open **Savings and review payback** in either the benchmark report or a locked review report. Enter monthly question volume, review minutes per question, reviewer hourly cost, review count, and reassessment frequency. Relay shows projected API savings, initial review investment, payback time, and monthly savings after reserving for future evaluations. The future-evaluation API cost defaults to a fresh comparison even when the current run used cached replies. Export the assumptions and results as JSON. These are workload scenarios, not evidence that a cheaper model meets the quality bar.
 
 ## Use your own key
 
@@ -43,7 +49,7 @@ All live requests use the OpenAI Responses API. A local ledger limits reserved a
 
 The repository includes **50 development questions and 300 prepared held-out questions**, plus the relevant financial-report excerpts. Both sets are balanced between one-step and multi-step questions. The 300-question holdout excludes every source report used by the development set or the recorded benchmark. [Data provenance, license and rebuild instructions](data/finqa/README.md)
 
-**My own questions** accepts a JSON array with the same fields as [the development set](data/finqa/development.json). Each row declares the expected answer `unit` and `decimals` without including the answer itself; use `null` precision for exact counts. Relay converts compatible units and accepts values within half of the declared final decimal place. Use `private/` for local inputs. The repository ignores this directory, `runs/`, `.env` and local Streamlit secrets. Saved comparisons and review downloads contain source material and reviewer entries, so keep personal exports in `private/` or `runs/`.
+**Upload my own questions** accepts CSV, Excel (`.xlsx`, first sheet), or JSON. Download the CSV template from the setup page and fill in `report_id`, `question`, and `excerpt`. Question IDs and step labels are optional. Preview the imported rows, then choose a development pilot or formal evaluation. Formal uploads require an unseen-data declaration and pass local source-overlap checks before collection; they can produce a workflow recommendation after review if the quality bounds pass. [Import rules and formal evaluation limits](docs/custom-evaluation.md). Use `private/` for local inputs. The repository ignores this directory, `runs/`, `.env` and local Streamlit secrets. Saved comparisons and review downloads contain source material and reviewer entries, so keep personal exports in `private/` or `runs/`.
 
 ## Reproduce and inspect
 

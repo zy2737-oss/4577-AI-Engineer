@@ -1,7 +1,7 @@
 """Read-only report for scored live comparisons."""
 import streamlit as st
 
-from .benchmark import STEPS, Run, compare, suggest
+from .benchmark import STEPS, Run, compare, suggest, precision_tolerance, SCORING_POLICY
 from .models import tiers_for
 
 
@@ -20,6 +20,7 @@ def show_scored_report(run: Run, *, published=False):
     st.subheader(decision)
     st.caption(f"{reason} This comparison uses the observed accuracy and cost on these questions.")
 
+    st.caption(f"Scoring policy: {SCORING_POLICY}. Half of the declared last decimal place, inclusive; exact when precision is unspecified. Historical replies were not recollected.")
     st.subheader("Model comparison")
     st.caption(f"{len(run.questions)} paired questions · Reference tier {reference} · All costs in USD")
     rows = []
@@ -47,6 +48,11 @@ def show_scored_report(run: Run, *, published=False):
             "p95 (ms)": st.column_config.NumberColumn(format="%.0f"),
         },
     )
+
+    from .economics import render as render_economics
+    render_economics({tier: None if row.unknown_costs else row.estimated_cost for tier,row in summaries.items()},
+                     len(run.questions), len(run.questions),
+                     None if any(row.unknown_costs for row in summaries.values()) else sum(row.estimated_cost for row in summaries.values()))
 
     st.subheader("Accuracy by question type")
     step_rows = []
@@ -77,6 +83,7 @@ def show_scored_report(run: Run, *, published=False):
     )
     question = question_by_id[selected]
     st.write(f"**Expected answer** {question.value} {question.unit}")
+    st.caption(f"Decimal places: {question.decimals if question.decimals is not None else 'exact'} · Allowed difference: ±{precision_tolerance(question.decimals, question.unit)} {question.unit} (inclusive)")
     with st.expander(f"Report excerpt · {question.report_id} · {question.steps}"):
         st.text(question.excerpt)
 

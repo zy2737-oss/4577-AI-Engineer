@@ -51,11 +51,10 @@ def write_splits(splits, output):
         for row in rows:
             key = Decimal(row["expected"])
             unit = {"millions": "USD million", "ratio": "x", "percent": "%"}[row["unit"]]
-            decimals = None if row["exact"] else max(0, -key.as_tuple().exponent)
-            keys[row["id"]] = dict(value=str(key), unit=unit, decimals=decimals)
+            keys[row["id"]] = dict(value=str(key), unit=unit,
+                                   decimals=None if row["exact"] else max(0, -key.as_tuple().exponent))
             public.append(dict(id=row["id"], report_id=row["report"], question=row["question"],
-                               excerpt=row["context"], steps="One step" if row["steps"] == "one-step" else "Multi-step",
-                               unit=unit, decimals=decimals))
+                               excerpt=row["context"], steps="One step" if row["steps"] == "one-step" else "Multi-step"))
         (output / (split + ".json")).write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "published-key.json").write_text(json.dumps(keys, indent=2) + "\n", encoding="utf-8")
 
