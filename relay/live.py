@@ -13,6 +13,7 @@ from .review import FIELDS, save
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
+PUBLISHED_RESULTS = ROOT / "data" / "experiments"
 BUDGET = 20.0
 LIMIT = 1024
 PROMPT = (
@@ -34,6 +35,8 @@ def client_for(key):
 
 
 def bundled(split):
+    if split == "stress":
+        return read_json((ROOT / "data" / "finance-stress" / "questions.json").read_bytes())
     if split not in ("development", "holdout"):
         raise ValueError("Unknown FinQA split")
     return read_json((ROOT / "data" / "finqa" / (split + ".json")).read_bytes())
@@ -54,11 +57,12 @@ def public_questions(rows):
     return rows
 
 
-def request_body(tier, question, model=None):
+def request_body(tier, question, model=None, *, effort="low"):
     model = model or MODELS[tier]
     return dict(model=model.id, instructions=PROMPT, store=False, service_tier="default",
                 input=json.dumps({k: question[k] for k in ("excerpt", "question")}, ensure_ascii=False),
-                text={"format": FORMAT}, reasoning={"effort": "low"}, max_output_tokens=LIMIT)
+                text={"format": FORMAT}, max_output_tokens=LIMIT,
+                **({"reasoning": {"effort": effort}} if effort else {}))
 
 
 def ledger():
@@ -81,19 +85,26 @@ def estimate_cost(model, inputs, cached, writes, outputs, long_writes=0):
             + outputs * model.output_rate) / 1_000_000
 
 
-def metered_call(client, tier, question, model=None):
+def metered_call(client, tier, question, model=None, *, effort="low"):
     model = model or MODELS[tier]
-    body = request_body(tier, question, model)
+    body = request_body(tier, question, model, effort=effort)
+    return metered_request(client, tier, question["id"], model, body)
+
+
+def metered_request(client, tier, question_id, model, body):
+    """Meter a Responses request, including source-only adjudication calls."""
+    if body.get("model") != model.id:
+        raise ValueError("Request model and billing profile must agree.")
     signature = hashlib.sha256(json.dumps([body, asdict(model)], sort_keys=True).encode()).hexdigest()
     size = len(json.dumps(body, ensure_ascii=False).encode()) + 256
-    reserve = estimate_cost(model, size, 0, size, LIMIT, size)
+    reserve = estimate_cost(model, size, 0, size, body["max_output_tokens"], size)
     with closing(ledger()) as db, db:
         db.execute("BEGIN IMMEDIATE")
         rows = db.execute("SELECT state, started, dollars, result FROM calls WHERE signature=? ORDER BY id DESC",
                           (signature,)).fetchall()
         for state, started, _, result in rows:
             if state == "done":
-                return dict(json.loads(result), question_id=question["id"]), True
+                return dict(json.loads(result), question_id=question_id, tier=tier), True
             if state == "pending" and time.time() - started < 180:
                 raise RuntimeError("This request is already running. Retry in a few minutes.")
         used = db.execute("SELECT COALESCE(sum(dollars),0) FROM calls").fetchone()[0]
@@ -112,7 +123,7 @@ def metered_call(client, tier, question, model=None):
         long_writes = getattr(ttl, "ttl_12h_tokens", 0) or 0
         cost = estimate_cost(model, usage.input_tokens, cached, writes, usage.output_tokens, long_writes)
         uncertain = any(amount > 0 for _, _, amount, _ in rows)
-        attempt = asdict(Attempt(question["id"], tier, res.model, res.output_text or "",
+        attempt = asdict(Attempt(question_id, tier, res.model, res.output_text or "",
                                  (time.perf_counter() - start) * 1000, usage.input_tokens,
                                  usage.output_tokens, None if uncertain else cost,
                                  request_id=getattr(res, "_request_id", None),

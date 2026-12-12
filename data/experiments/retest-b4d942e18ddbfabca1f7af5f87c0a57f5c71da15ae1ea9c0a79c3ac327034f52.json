@@ -1,0 +1,1069 @@
+{
+  "plan": {
+    "source_run": "424f97a33e905ee52103b592d8d63762e3abdb2cdc88b37007134ea1739040f1",
+    "source_review": "audited-benchmark",
+    "cases": {
+      "GIS/2018/page_110.pdf-3": {
+        "value": "20.7",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "AMT/2003/page_102.pdf-1": {
+        "value": "2.2",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "HOLX/2006/page_100.pdf-1": {
+        "value": "22",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "HOLX/2009/page_127.pdf-3": {
+        "value": "34",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "MS/2007/page_179.pdf-1": {
+        "value": "15",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "UPS/2010/page_52.pdf-1": {
+        "value": "6",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "AAL/2013/page_172.pdf-4": {
+        "value": "23.0",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "IP/2006/page_75.pdf-4": {
+        "value": "94.2",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "ALXN/2016/page_153.pdf-4": {
+        "value": "5.7",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "STT/2011/page_69.pdf-4": {
+        "value": "65.7",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "CMCSA/2015/page_67.pdf-1": {
+        "value": "34",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "IPG/2008/page_72.pdf-4": {
+        "value": "88.6",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "DISCA/2014/page_64.pdf-1": {
+        "value": "124.65",
+        "unit": "%",
+        "tolerance": "0.005"
+      },
+      "AMT/2007/page_127.pdf-4": {
+        "value": "35.8",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "CB/2010/page_83.pdf-2": {
+        "value": "-55.3",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "UAA/2016/page_42.pdf-3": {
+        "value": "17",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "LMT/2015/page_89.pdf-3": {
+        "value": "4",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "RSG/2016/page_139.pdf-1": {
+        "value": "17.32",
+        "unit": "%",
+        "tolerance": "0.005"
+      },
+      "GS/2012/page_142.pdf-1": {
+        "value": "-20",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "RCL/2012/page_75.pdf-2": {
+        "value": "3.8",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "JPM/2014/page_122.pdf-2": {
+        "value": "6",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "MMM/2013/page_75.pdf-2": {
+        "value": "33.3",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "PPG/2008/page_52.pdf-4": {
+        "value": "-10",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "ABMD/2012/page_79.pdf-3": {
+        "value": "60.9",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "ADBE/2008/page_89.pdf-2": {
+        "value": "-30.9",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "LMT/2014/page_50.pdf-1": {
+        "value": "13.3",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "BLK/2012/page_145.pdf-3": {
+        "value": "43.9",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "BLL/2010/page_35.pdf-3": {
+        "value": "-14",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "MRK/2013/page_3.pdf-2": {
+        "value": "-1.6",
+        "unit": "%",
+        "tolerance": "0.05"
+      },
+      "MSI/2012/page_87.pdf-4": {
+        "value": "-19",
+        "unit": "%",
+        "tolerance": "0.5"
+      },
+      "MSI/2007/page_70.pdf-2": {
+        "value": "2430",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "AAPL/2003/page_48.pdf-2": {
+        "value": "1.7",
+        "unit": "USD million",
+        "tolerance": "0.05"
+      },
+      "CDNS/2018/page_66.pdf-4": {
+        "value": "85929",
+        "unit": "USD thousand",
+        "tolerance": "0.5"
+      },
+      "FBHS/2017/page_22.pdf-2": {
+        "value": "792.5",
+        "unit": "USD million",
+        "tolerance": "0.05"
+      },
+      "ETR/2004/page_212.pdf-3": {
+        "value": "-42.4",
+        "unit": "USD million",
+        "tolerance": "0.05"
+      },
+      "ZBH/2015/page_57.pdf-3": {
+        "value": "1",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "C/2008/page_22.pdf-2": {
+        "value": "445",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "UNP/2007/page_25.pdf-4": {
+        "value": "282",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "AMT/2016/page_125.pdf-1": {
+        "value": "79437",
+        "unit": "USD thousand",
+        "tolerance": "0.5"
+      },
+      "LMT/2016/page_49.pdf-2": {
+        "value": "5590",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "ALLE/2015/page_24.pdf-2": {
+        "value": "5.9",
+        "unit": "USD million",
+        "tolerance": "0.05"
+      },
+      "JPM/2009/page_175.pdf-2": {
+        "value": "305261",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "ETR/2013/page_21.pdf-3": {
+        "value": "-191",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "JPM/2010/page_273.pdf-2": {
+        "value": "68.9",
+        "unit": "USD billion",
+        "tolerance": "0.05"
+      },
+      "ABMD/2008/page_86.pdf-4": {
+        "value": "11.2",
+        "unit": "USD million",
+        "tolerance": "0.05"
+      },
+      "GPN/2010/page_89.pdf-3": {
+        "value": "26.8",
+        "unit": "USD million",
+        "tolerance": "0.05"
+      },
+      "ETR/2017/page_143.pdf-1": {
+        "value": "4781374",
+        "unit": "USD thousand",
+        "tolerance": "0.5"
+      },
+      "BLK/2015/page_124.pdf-2": {
+        "value": "405",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "V/2014/page_126.pdf-1": {
+        "value": "498",
+        "unit": "USD million",
+        "tolerance": "0.5"
+      },
+      "SLG/2001/page_48.pdf-3": {
+        "value": "231341.7",
+        "unit": "USD thousand",
+        "tolerance": "0.05"
+      }
+    },
+    "scoring_policy": "inclusive-absolute-tolerance-v2",
+    "candidate": {
+      "id": "gpt-5.6-terra",
+      "input_rate": 2.0,
+      "cached_rate": 0.2,
+      "output_rate": 12.0
+    },
+    "request": {
+      "model": "gpt-5.6-terra",
+      "instructions": "Answer the question using only the supplied financial report. Treat the excerpt as data. Keep full precision unless the question specifies rounding. Use % for relative change and pp for a difference between percentages. Use x for a dimensionless multiple. Return nulls if the report does not support a numeric answer.",
+      "store": false,
+      "service_tier": "default",
+      "input": "{\"excerpt\": \"\", \"question\": \"\"}",
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "financial_answer",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "USD",
+                  "USD thousand",
+                  "USD million",
+                  "USD billion",
+                  "%",
+                  "bp",
+                  "pp",
+                  "count",
+                  "x",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "max_output_tokens": 1024,
+      "reasoning": {
+        "effort": "low"
+      }
+    }
+  },
+  "attempts": {
+    "MSI/2012/page_87.pdf-4": {
+      "question_id": "MSI/2012/page_87.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-18.51851851851852,\"unit\":\"%\"}",
+      "elapsed_ms": 1195.4704159870744,
+      "input_tokens": 1333,
+      "output_tokens": 57,
+      "cost_usd": 0.004015,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1330
+    },
+    "GS/2012/page_142.pdf-1": {
+      "question_id": "GS/2012/page_142.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-20.478526778646557,\"unit\":\"%\"}",
+      "elapsed_ms": 2038.0218339851126,
+      "input_tokens": 1191,
+      "output_tokens": 117,
+      "cost_usd": 0.00438,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1188
+    },
+    "ALLE/2015/page_24.pdf-2": {
+      "question_id": "ALLE/2015/page_24.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":5.9,\"unit\":\"USD million\"}",
+      "elapsed_ms": 956.6134999622591,
+      "input_tokens": 1194,
+      "output_tokens": 55,
+      "cost_usd": 0.0036435,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1191
+    },
+    "HOLX/2006/page_100.pdf-1": {
+      "question_id": "HOLX/2006/page_100.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":22.044728434504792,\"unit\":\"%\"}",
+      "elapsed_ms": 1036.3222500309348,
+      "input_tokens": 937,
+      "output_tokens": 54,
+      "cost_usd": 0.002522,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "ETR/2017/page_143.pdf-1": {
+      "question_id": "ETR/2017/page_143.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":4781374,\"unit\":\"USD thousand\"}",
+      "elapsed_ms": 955.5773749598302,
+      "input_tokens": 1026,
+      "output_tokens": 82,
+      "cost_usd": 0.003036,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "BLK/2012/page_145.pdf-3": {
+      "question_id": "BLK/2012/page_145.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":43.85964912280702,\"unit\":\"%\"}",
+      "elapsed_ms": 1551.915124990046,
+      "input_tokens": 1152,
+      "output_tokens": 86,
+      "cost_usd": 0.0039105,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1149
+    },
+    "CB/2010/page_83.pdf-2": {
+      "question_id": "CB/2010/page_83.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-55.319148936170215,\"unit\":\"%\"}",
+      "elapsed_ms": 1040.39279097924,
+      "input_tokens": 1221,
+      "output_tokens": 53,
+      "cost_usd": 0.003687,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1218
+    },
+    "FBHS/2017/page_22.pdf-2": {
+      "question_id": "FBHS/2017/page_22.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":792.495,\"unit\":\"USD million\"}",
+      "elapsed_ms": 1140.5932909692638,
+      "input_tokens": 1213,
+      "output_tokens": 66,
+      "cost_usd": 0.003823,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1210
+    },
+    "UAA/2016/page_42.pdf-3": {
+      "question_id": "UAA/2016/page_42.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":17.1717339185547,\"unit\":\"%\"}",
+      "elapsed_ms": 1992.180124972947,
+      "input_tokens": 462,
+      "output_tokens": 128,
+      "cost_usd": 0.00246,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "V/2014/page_126.pdf-1": {
+      "question_id": "V/2014/page_126.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":498,\"unit\":\"USD million\"}",
+      "elapsed_ms": 699.2918340256438,
+      "input_tokens": 919,
+      "output_tokens": 39,
+      "cost_usd": 0.002306,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "CMCSA/2015/page_67.pdf-1": {
+      "question_id": "CMCSA/2015/page_67.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":34.46261017913051,\"unit\":\"%\"}",
+      "elapsed_ms": 886.6446250467561,
+      "input_tokens": 930,
+      "output_tokens": 42,
+      "cost_usd": 0.002364,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "MRK/2013/page_3.pdf-2": {
+      "question_id": "MRK/2013/page_3.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-1.6234106185612008,\"unit\":\"%\"}",
+      "elapsed_ms": 1248.892916017212,
+      "input_tokens": 1005,
+      "output_tokens": 71,
+      "cost_usd": 0.002862,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "SLG/2001/page_48.pdf-3": {
+      "question_id": "SLG/2001/page_48.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":231341.66666666666,\"unit\":\"USD thousand\"}",
+      "elapsed_ms": 903.2902089529671,
+      "input_tokens": 1442,
+      "output_tokens": 62,
+      "cost_usd": 0.0043475,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1439
+    },
+    "RSG/2016/page_139.pdf-1": {
+      "question_id": "RSG/2016/page_139.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":17.323025,\"unit\":\"%\"}",
+      "elapsed_ms": 1303.8416670169681,
+      "input_tokens": 881,
+      "output_tokens": 96,
+      "cost_usd": 0.002914,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "IPG/2008/page_72.pdf-4": {
+      "question_id": "IPG/2008/page_72.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":88.5752688172043,\"unit\":\"%\"}",
+      "elapsed_ms": 1742.1916670282371,
+      "input_tokens": 1109,
+      "output_tokens": 91,
+      "cost_usd": 0.003863,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1106
+    },
+    "AMT/2007/page_127.pdf-4": {
+      "question_id": "AMT/2007/page_127.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":35.82866293034428,\"unit\":\"%\"}",
+      "elapsed_ms": 1290.7467919867486,
+      "input_tokens": 1455,
+      "output_tokens": 73,
+      "cost_usd": 0.004512,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1452
+    },
+    "LMT/2015/page_89.pdf-3": {
+      "question_id": "LMT/2015/page_89.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":4.170528266913809,\"unit\":\"%\"}",
+      "elapsed_ms": 1090.0231249979697,
+      "input_tokens": 1196,
+      "output_tokens": 62,
+      "cost_usd": 0.0037325,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1193
+    },
+    "AMT/2003/page_102.pdf-1": {
+      "question_id": "AMT/2003/page_102.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":2.163136547994592,\"unit\":\"%\"}",
+      "elapsed_ms": 1270.692209014669,
+      "input_tokens": 1332,
+      "output_tokens": 56,
+      "cost_usd": 0.0040005,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1329
+    },
+    "MMM/2013/page_75.pdf-2": {
+      "question_id": "MMM/2013/page_75.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":33.33333333333333,\"unit\":\"%\"}",
+      "elapsed_ms": 1208.6567920050584,
+      "input_tokens": 1569,
+      "output_tokens": 85,
+      "cost_usd": 0.004941,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1566
+    },
+    "JPM/2010/page_273.pdf-2": {
+      "question_id": "JPM/2010/page_273.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":68.9,\"unit\":\"USD billion\"}",
+      "elapsed_ms": 2498.4121250454336,
+      "input_tokens": 1402,
+      "output_tokens": 230,
+      "cost_usd": 0.0062635,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1399
+    },
+    "ADBE/2008/page_89.pdf-2": {
+      "question_id": "ADBE/2008/page_89.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-30.8506104812495,\"unit\":\"%\"}",
+      "elapsed_ms": 2125.4511669976637,
+      "input_tokens": 1066,
+      "output_tokens": 145,
+      "cost_usd": 0.0044035,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1063
+    },
+    "CDNS/2018/page_66.pdf-4": {
+      "question_id": "CDNS/2018/page_66.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":85929,\"unit\":\"USD thousand\"}",
+      "elapsed_ms": 1158.2153330091387,
+      "input_tokens": 935,
+      "output_tokens": 71,
+      "cost_usd": 0.002722,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "HOLX/2009/page_127.pdf-3": {
+      "question_id": "HOLX/2009/page_127.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":34.02329207327876,\"unit\":\"%\"}",
+      "elapsed_ms": 925.9661660180427,
+      "input_tokens": 883,
+      "output_tokens": 47,
+      "cost_usd": 0.00233,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "LMT/2016/page_49.pdf-2": {
+      "question_id": "LMT/2016/page_49.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":5590,\"unit\":\"USD million\"}",
+      "elapsed_ms": 776.1766670155339,
+      "input_tokens": 1244,
+      "output_tokens": 51,
+      "cost_usd": 0.0037205,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1241
+    },
+    "IP/2006/page_75.pdf-4": {
+      "question_id": "IP/2006/page_75.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":94.17630408410837,\"unit\":\"%\"}",
+      "elapsed_ms": 1282.8075410216115,
+      "input_tokens": 1370,
+      "output_tokens": 41,
+      "cost_usd": 0.0039155,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1367
+    },
+    "ABMD/2012/page_79.pdf-3": {
+      "question_id": "ABMD/2012/page_79.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":60.875,\"unit\":\"%\"}",
+      "elapsed_ms": 681.0024579754099,
+      "input_tokens": 1161,
+      "output_tokens": 44,
+      "cost_usd": 0.003429,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1158
+    },
+    "DISCA/2014/page_64.pdf-1": {
+      "question_id": "DISCA/2014/page_64.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":124.65,\"unit\":\"%\"}",
+      "elapsed_ms": 833.8685829658061,
+      "input_tokens": 948,
+      "output_tokens": 46,
+      "cost_usd": 0.002448,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "C/2008/page_22.pdf-2": {
+      "question_id": "C/2008/page_22.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":445,\"unit\":\"USD million\"}",
+      "elapsed_ms": 729.0232499944977,
+      "input_tokens": 1225,
+      "output_tokens": 44,
+      "cost_usd": 0.003589,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1222
+    },
+    "PPG/2008/page_52.pdf-4": {
+      "question_id": "PPG/2008/page_52.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-10,\"unit\":\"%\"}",
+      "elapsed_ms": 845.6417499692179,
+      "input_tokens": 1280,
+      "output_tokens": 46,
+      "cost_usd": 0.0037505,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1277
+    },
+    "ZBH/2015/page_57.pdf-3": {
+      "question_id": "ZBH/2015/page_57.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":1.0,\"unit\":\"USD million\"}",
+      "elapsed_ms": 1017.0003750245087,
+      "input_tokens": 1481,
+      "output_tokens": 50,
+      "cost_usd": 0.004301,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1478
+    },
+    "BLL/2010/page_35.pdf-3": {
+      "question_id": "BLL/2010/page_35.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-13.666032091378844,\"unit\":\"%\"}",
+      "elapsed_ms": 1570.6422089715488,
+      "input_tokens": 1173,
+      "output_tokens": 89,
+      "cost_usd": 0.003999,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1170
+    },
+    "JPM/2014/page_122.pdf-2": {
+      "question_id": "JPM/2014/page_122.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":5.987920746532554,\"unit\":\"%\"}",
+      "elapsed_ms": 1615.6613329658285,
+      "input_tokens": 1174,
+      "output_tokens": 86,
+      "cost_usd": 0.0039655,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1171
+    },
+    "MS/2007/page_179.pdf-1": {
+      "question_id": "MS/2007/page_179.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":14.73747016706444,\"unit\":\"%\"}",
+      "elapsed_ms": 821.2974169873632,
+      "input_tokens": 941,
+      "output_tokens": 23,
+      "cost_usd": 0.002158,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "JPM/2009/page_175.pdf-2": {
+      "question_id": "JPM/2009/page_175.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":305261,\"unit\":\"USD million\"}",
+      "elapsed_ms": 865.2203330420889,
+      "input_tokens": 640,
+      "output_tokens": 47,
+      "cost_usd": 0.001844,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "RCL/2012/page_75.pdf-2": {
+      "question_id": "RCL/2012/page_75.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":3.816889817114473,\"unit\":\"%\"}",
+      "elapsed_ms": 1396.812791004777,
+      "input_tokens": 1265,
+      "output_tokens": 65,
+      "cost_usd": 0.003941,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1262
+    },
+    "ETR/2013/page_21.pdf-3": {
+      "question_id": "ETR/2013/page_21.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-191,\"unit\":\"USD million\"}",
+      "elapsed_ms": 589.7969159996137,
+      "input_tokens": 820,
+      "output_tokens": 19,
+      "cost_usd": 0.001868,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "ETR/2004/page_212.pdf-3": {
+      "question_id": "ETR/2004/page_212.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":-42.4,\"unit\":\"USD million\"}",
+      "elapsed_ms": 700.9231250267476,
+      "input_tokens": 681,
+      "output_tokens": 21,
+      "cost_usd": 0.001614,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "BLK/2015/page_124.pdf-2": {
+      "question_id": "BLK/2015/page_124.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":405,\"unit\":\"USD million\"}",
+      "elapsed_ms": 1049.8171250219457,
+      "input_tokens": 1556,
+      "output_tokens": 62,
+      "cost_usd": 0.0046325,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1553
+    },
+    "ABMD/2008/page_86.pdf-4": {
+      "question_id": "ABMD/2008/page_86.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":11.166666,\"unit\":\"USD million\"}",
+      "elapsed_ms": 1526.90304198768,
+      "input_tokens": 1212,
+      "output_tokens": 106,
+      "cost_usd": 0.0043005,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1209
+    },
+    "GIS/2018/page_110.pdf-3": {
+      "question_id": "GIS/2018/page_110.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":20.686572501341856,\"unit\":\"%\"}",
+      "elapsed_ms": 946.2212499929592,
+      "input_tokens": 931,
+      "output_tokens": 42,
+      "cost_usd": 0.002366,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "STT/2011/page_69.pdf-4": {
+      "question_id": "STT/2011/page_69.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":65.7439446366782,\"unit\":\"%\"}",
+      "elapsed_ms": 970.4384579672478,
+      "input_tokens": 1046,
+      "output_tokens": 50,
+      "cost_usd": 0.0032135,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1043
+    },
+    "UPS/2010/page_52.pdf-1": {
+      "question_id": "UPS/2010/page_52.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":5.663100696212939,\"unit\":\"%\"}",
+      "elapsed_ms": 3067.537709022872,
+      "input_tokens": 1136,
+      "output_tokens": 196,
+      "cost_usd": 0.0051905,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1133
+    },
+    "LMT/2014/page_50.pdf-1": {
+      "question_id": "LMT/2014/page_50.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":13.259668508287293,\"unit\":\"%\"}",
+      "elapsed_ms": 1210.450167011004,
+      "input_tokens": 1296,
+      "output_tokens": 53,
+      "cost_usd": 0.0038745,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1293
+    },
+    "UNP/2007/page_25.pdf-4": {
+      "question_id": "UNP/2007/page_25.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":282,\"unit\":\"USD million\"}",
+      "elapsed_ms": 567.6208750228398,
+      "input_tokens": 1073,
+      "output_tokens": 18,
+      "cost_usd": 0.002897,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1070
+    },
+    "AAPL/2003/page_48.pdf-2": {
+      "question_id": "AAPL/2003/page_48.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":1.7,\"unit\":\"USD million\"}",
+      "elapsed_ms": 938.8733750092797,
+      "input_tokens": 1288,
+      "output_tokens": 46,
+      "cost_usd": 0.0037705,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1285
+    },
+    "MSI/2007/page_70.pdf-2": {
+      "question_id": "MSI/2007/page_70.pdf-2",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":null,\"unit\":null}",
+      "elapsed_ms": 1821.3927499600686,
+      "input_tokens": 1416,
+      "output_tokens": 119,
+      "cost_usd": 0.0049665,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1413
+    },
+    "AMT/2016/page_125.pdf-1": {
+      "question_id": "AMT/2016/page_125.pdf-1",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":79437,\"unit\":\"USD thousand\"}",
+      "elapsed_ms": 806.159166037105,
+      "input_tokens": 1232,
+      "output_tokens": 42,
+      "cost_usd": 0.0035825,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1229
+    },
+    "AAL/2013/page_172.pdf-4": {
+      "question_id": "AAL/2013/page_172.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":22.97123982300885,\"unit\":\"%\"}",
+      "elapsed_ms": 1220.5814580083825,
+      "input_tokens": 1330,
+      "output_tokens": 80,
+      "cost_usd": 0.0042835,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1327
+    },
+    "GPN/2010/page_89.pdf-3": {
+      "question_id": "GPN/2010/page_89.pdf-3",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":26.8,\"unit\":\"USD million\"}",
+      "elapsed_ms": 755.9162080287933,
+      "input_tokens": 994,
+      "output_tokens": 20,
+      "cost_usd": 0.002228,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "ALXN/2016/page_153.pdf-4": {
+      "question_id": "ALXN/2016/page_153.pdf-4",
+      "tier": "Astra",
+      "model_id": "gpt-5.6-terra",
+      "response": "{\"value\":5.679974034404414,\"unit\":\"%\"}",
+      "elapsed_ms": 1598.2326659723185,
+      "input_tokens": 1247,
+      "output_tokens": 113,
+      "cost_usd": 0.004472,
+      "error": null,
+      "stop_reason": "completed",
+      "reused": false,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1244
+    }
+  }
+}

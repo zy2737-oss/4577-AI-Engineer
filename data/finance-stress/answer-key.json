@@ -1,0 +1,102 @@
+{
+  "stress-01": {
+    "value": "3.99",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-02": {
+    "value": "33.94",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-03": {
+    "value": "4.00",
+    "unit": "USD million",
+    "decimals": 2
+  },
+  "stress-04": {
+    "value": "12.35",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-05": {
+    "value": "3.85",
+    "unit": "USD",
+    "decimals": 2
+  },
+  "stress-06": {
+    "value": "2.222",
+    "unit": "x",
+    "decimals": 3
+  },
+  "stress-07": {
+    "value": "511.00",
+    "unit": "USD million",
+    "decimals": 2
+  },
+  "stress-08": {
+    "value": "1.34",
+    "unit": "pp",
+    "decimals": 2
+  },
+  "stress-09": {
+    "value": "79",
+    "unit": "count",
+    "decimals": null
+  },
+  "stress-10": {
+    "value": "184.00",
+    "unit": "USD million",
+    "decimals": 2
+  },
+  "stress-11": {
+    "value": "21.08",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-12": {
+    "value": "10.67",
+    "unit": "USD million",
+    "decimals": 2
+  },
+  "stress-13": {
+    "value": "970.00",
+    "unit": "USD thousand",
+    "decimals": 2
+  },
+  "stress-14": {
+    "value": "101.70",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-15": {
+    "value": "32.00",
+    "unit": "USD million",
+    "decimals": 2
+  },
+  "stress-16": {
+    "value": "16.10",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-17": {
+    "value": "35.23",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-18": {
+    "value": "10.05",
+    "unit": "%",
+    "decimals": 2
+  },
+  "stress-19": {
+    "value": "0.620",
+    "unit": "x",
+    "decimals": 3
+  },
+  "stress-20": {
+    "value": "22.32",
+    "unit": "USD million",
+    "decimals": 2
+  }
+}

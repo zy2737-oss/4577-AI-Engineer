@@ -1,0 +1,142 @@
+[
+  {
+    "id": "stress-01",
+    "report_id": "synthetic/Alder",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. Consolidated revenue: 2025 842; 2024 763. FX tailwind included in 2025: 17. Revenue from acquired businesses included in 2025: 43. 2024 includes 11 from a disposed unit, with no revenue in 2025.",
+    "question": "What was comparable organic revenue growth after removing FX and acquisitions from 2025 and the disposed unit from 2024? Give a percentage to two decimals."
+  },
+  {
+    "id": "stress-02",
+    "report_id": "synthetic/Boreal",
+    "steps": "Multi-step",
+    "excerpt": "USD thousands. Operating leases 2026 6,800; 2027 6,200; 2028 5,500; later 19,700. Embedded maintenance included in those figures: 750, 690, 600, 2,100 respectively. Finance leases total 12,400.",
+    "question": "What percentage of net operating lease payments excluding maintenance is due within the first two years? Two decimals."
+  },
+  {
+    "id": "stress-03",
+    "report_id": "synthetic/Cypress",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. Beginning cash 91. Ending cash 106. Net operating cash flow 84. Cash purchases of property 37, proceeds from sale 4, acquisition payments 19, debt principal repaid 12, dividends 6. Exchange-rate impact on cash was -3.",
+    "question": "What residual cash inflow (USD millions to two decimals) is needed to reconcile the reported beginning and ending cash?"
+  },
+  {
+    "id": "stress-04",
+    "report_id": "synthetic/Dune",
+    "steps": "Multi-step",
+    "excerpt": "USD millions unless noted. Segment A: revenue 415, operating profit 71. Segment B: revenue 339, operating profit 38. Corporate costs 16. A includes a one-time gain of 9. B includes an impairment charge of 6. Intersegment sales of 25 are included in A's revenue; eliminate them for consolidated revenue.",
+    "question": "What is adjusted consolidated operating margin after removing the gain, adding back impairment, and eliminating intersegment sales? Percentage to two decimals."
+  },
+  {
+    "id": "stress-05",
+    "report_id": "synthetic/Elm",
+    "steps": "Multi-step",
+    "excerpt": "USD thousands except shares. Net income 47,220; preferred dividends 1,130. Basic weighted-average shares 11,240,000. Incremental dilutive options 540,000. Convertible shares 830,000 and after-tax interest addback 2,480 (assume both instruments dilutive).",
+    "question": "Compute diluted earnings per share if both instruments are included. USD per share, two decimals."
+  },
+  {
+    "id": "stress-06",
+    "report_id": "synthetic/Fir",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. 2025 EBITDA 132. Restructuring cost 8 recorded above EBITDA. Nonrecurring gain 5 recorded above EBITDA. Cash 27. Restricted cash 4 (included in cash). Debt 344. Lease liabilities 21 are included in debt.",
+    "question": "What is net debt to adjusted EBITDA if lease liabilities are excluded and only unrestricted cash offsets debt? Ratio to three decimals."
+  },
+  {
+    "id": "stress-07",
+    "report_id": "synthetic/Grove",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. January backlog 560. New orders 287. Cancellations 39, including 14 of orders placed this year. Recognized revenue from opening backlog 198 and from current-year orders 91. FX reduced backlog by 8.",
+    "question": "What is closing backlog? USD millions to two decimals."
+  },
+  {
+    "id": "stress-08",
+    "report_id": "synthetic/Harbor",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. 2024 sales 640; 2025 sales 713. 2024 total cost 394 and 2025 total cost 425. A one-off cost of 12 in 2024 and 9 in 2025 is included in total cost.",
+    "question": "How many percentage points did adjusted gross margin increase from 2024 to 2025 after excluding each year's one-off cost? Two decimals."
+  },
+  {
+    "id": "stress-09",
+    "report_id": "synthetic/Indigo",
+    "steps": "Multi-step",
+    "excerpt": "USD thousands. Product A beginning inventory 3,100 and ending 4,120. Product B beginning 2,060 and ending 1,810. Annual cost of sales A 17,820 and B 7,890. 2025 has 365 days.",
+    "question": "Compute days inventory outstanding based on average combined inventory and combined annual cost of sales. Give a numeric count of days rounded to the nearest integer."
+  },
+  {
+    "id": "stress-10",
+    "report_id": "synthetic/Juniper",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. Revolver commitment 240; outstanding draws 72; letters of credit 19. Total cash is 48, including 13 restricted. Unused factoring line capacity 22 is uncommitted and excluded from committed liquidity.",
+    "question": "What is committed available liquidity? Include unrestricted cash and unused committed revolver. USD millions to two decimals."
+  },
+  {
+    "id": "stress-11",
+    "report_id": "synthetic/Kestrel",
+    "steps": "Multi-step",
+    "excerpt": "All amounts USD millions. Pretax income 102. Statutory tax rate 25%. Permanent nondeductible expenses 14. Tax credits 4.5. Prior-year uncertain tax resolution decreased current tax expense by 3. Taxable base consists of pretax income plus nondeductible expense.",
+    "question": "What is effective tax rate after these adjustments? Percentage to two decimals."
+  },
+  {
+    "id": "stress-12",
+    "report_id": "synthetic/Larch",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. Asset purchase 120 paid Jan 1 2024, residual value 12, straight-line life 8 years. At Jan 1 2026, after two full years of depreciation, carrying amount is impaired by 17. Residual value remains 12 and remaining life is 6 years.",
+    "question": "Calculate 2026 annual depreciation expense after the impairment. USD millions to two decimals."
+  },
+  {
+    "id": "stress-13",
+    "report_id": "synthetic/Maple",
+    "steps": "Multi-step",
+    "excerpt": "USD thousands. January 2025 gross receivables 28,000; allowance 1,430. December gross 32,500; allowance 1,885. Write-offs 610, recoveries 95. No currency or acquisition effects.",
+    "question": "Compute bad-debt provision for 2025 from the allowance roll-forward. USD thousands to two decimals."
+  },
+  {
+    "id": "stress-14",
+    "report_id": "synthetic/North",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. 2025 sales 380 and annualized churn 27. Starting ARR 294, ARR from new customers 65, expansion ARR 44, contraction ARR 12. The churn figure is lost ARR, not a percent.",
+    "question": "Compute net revenue retention for the starting customer cohort. Exclude new customer ARR. Percentage to two decimals."
+  },
+  {
+    "id": "stress-15",
+    "report_id": "synthetic/Oak",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. Ending gross PP&E 1,180; beginning gross PP&E 1,040. Capital purchases 155. Gross assets retired 62. Favorable FX translation 15. Remaining gross movements are acquired PP&E.",
+    "question": "What gross PP&E was acquired in business combinations? USD millions to two decimals."
+  },
+  {
+    "id": "stress-16",
+    "report_id": "synthetic/Pine",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. 2023 revenue 485; 2024 revenue 530; 2025 revenue 612. A discontinued business contributed 31, 22 and 0 respectively. Continuing operations are comparable after removing these amounts.",
+    "question": "Find the two-year CAGR of continuing revenue from 2023 to 2025. Percentage to two decimals."
+  },
+  {
+    "id": "stress-17",
+    "report_id": "synthetic/Quartz",
+    "steps": "Multi-step",
+    "excerpt": "USD thousands. Sales are 90,400; returns 2,600 already deducted in reported net sales of 87,800. Gross profit reported 31,300. Expedited freight of 780 was in COGS and a supplier rebate of 1,150 reduced COGS. Both are non-recurring.",
+    "question": "Compute normalized gross margin after excluding both non-recurring COGS items. Percentage to two decimals."
+  },
+  {
+    "id": "stress-18",
+    "report_id": "synthetic/Ridge",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. EU revenue 201 translated at 1.12 USD/EUR in 2024. In 2025 reported USD revenue is 237 translated at 1.20 USD/EUR. Assume all revenue is EUR-denominated and use 2024 rate for constant currency.",
+    "question": "Calculate 2025 constant-currency EU revenue growth from 2024. Percentage to two decimals."
+  },
+  {
+    "id": "stress-19",
+    "report_id": "synthetic/Spruce",
+    "steps": "Multi-step",
+    "excerpt": "USD thousands. Current assets 142,500: unrestricted cash 19,400; restricted cash 5,200; receivables 38,900 net; inventory 68,000; other 11,000. Current liabilities 94,000 include 16,800 of deferred revenue. Assume only cash and net receivables qualify as quick assets, excluding restricted cash; include all current liabilities.",
+    "question": "What is the quick ratio? Ratio to three decimals."
+  },
+  {
+    "id": "stress-20",
+    "report_id": "synthetic/Timber",
+    "steps": "Multi-step",
+    "excerpt": "USD millions. 2025 gross debt 410. Of this 175 is fixed at 4.6% and 235 variable at 5.3%. Swap contracts hedge 90 of variable debt at effective 4.9%. Assume full-year balances and ignore fees.",
+    "question": "Estimate annual interest expense after the hedge after a 150 basis point increase on unhedged variable debt. USD millions to two decimals."
+  }
+]

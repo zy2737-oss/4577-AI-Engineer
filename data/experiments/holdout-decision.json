@@ -1,0 +1,81 @@
+{
+  "decision": "Astra has not established the accuracy floor on this benchmark.",
+  "selected": null,
+  "rows": [
+    {
+      "model": "Luna",
+      "accuracy": 0.9,
+      "estimated_correct": 270.0,
+      "accuracy_lower": 0.85,
+      "accuracy_upper": 0.9,
+      "paired_difference": -0.02666666666666667,
+      "difference_lower": -0.056666666666666664,
+      "difference_method": "paired report bootstrap",
+      "cost_per_correct": 0.00019712527777777778,
+      "cost_per_correct_lower": 0.00019712527777777778,
+      "cost_per_correct_upper": 0.0002087208823529412,
+      "total_cost": 0.053223825,
+      "median_ms": 1203.5619585367385,
+      "p95_ms": 2988.7841583491536
+    },
+    {
+      "model": "Sol",
+      "accuracy": 0.9266666666666666,
+      "estimated_correct": 278.0,
+      "accuracy_lower": 0.8766666666666667,
+      "accuracy_upper": 0.9266666666666666,
+      "paired_difference": 0.0,
+      "difference_lower": -0.016556291390728478,
+      "difference_method": "paired report bootstrap",
+      "cost_per_correct": 0.002845627697841727,
+      "cost_per_correct_lower": 0.002845627697841727,
+      "cost_per_correct_upper": 0.0030079258555133085,
+      "total_cost": 0.7910845000000001,
+      "median_ms": 1270.5764579877723,
+      "p95_ms": 1919.332193781156
+    },
+    {
+      "model": "Astra",
+      "accuracy": 0.9266666666666666,
+      "estimated_correct": 278.0,
+      "accuracy_lower": 0.8766666666666667,
+      "accuracy_upper": 0.9266666666666666,
+      "paired_difference": 0.0,
+      "difference_lower": 0.0,
+      "difference_method": "paired report bootstrap",
+      "cost_per_correct": null,
+      "cost_per_correct_lower": null,
+      "cost_per_correct_upper": null,
+      "total_cost": null,
+      "median_ms": 2676.214125502156,
+      "p95_ms": 6737.465710102697
+    }
+  ],
+  "by_step": [
+    {
+      "Question type": "Multi-step",
+      "Questions": 150,
+      "Matching answers audited": 19,
+      "Luna": 0.9,
+      "Sol": 0.9266666666666666,
+      "Astra": 0.9333333333333333
+    },
+    {
+      "Question type": "One step",
+      "Questions": 150,
+      "Matching answers audited": 13,
+      "Luna": 0.9,
+      "Sol": 0.9266666666666666,
+      "Astra": 0.92
+    }
+  ],
+  "new_calls": 897,
+  "new_call_cost": null,
+  "audit_population": 157,
+  "audit_sample": 32,
+  "reviewed": 175,
+  "total": 300,
+  "report_clusters": 182,
+  "floor": 0.9,
+  "max_loss": 0.05
+}

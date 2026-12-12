@@ -1,0 +1,1316 @@
+{
+  "source_run": "90325bff88fd9bcf8c8a57a4f4c079a1da534b08533982079aad8efda5fe643d",
+  "frozen_review_sha256": "7e742a9864e4a355b52ae40c8cf830358702f36c85ee159314c133c27504547b",
+  "method": "Post-lock comparison to provisional public labels; preserved original source-only report.",
+  "models": {
+    "Luna": {
+      "correct": 234,
+      "total": 300,
+      "review_agreement": 143,
+      "reviewed": 175
+    },
+    "Sol": {
+      "correct": 242,
+      "total": 300,
+      "review_agreement": 138,
+      "reviewed": 175
+    },
+    "Astra": {
+      "correct": 247,
+      "total": 300,
+      "review_agreement": 140,
+      "reviewed": 175
+    }
+  },
+  "differences": [
+    {
+      "question_id": "GRMN/2008/page_85.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "143.9 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "87.8",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "SNA/2013/page_83.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-11.9",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ZBH/2008/page_57.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "45.10 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "45",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "DVN/2012/page_77.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "10.72 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "150",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ETFC/2012/page_43.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "-10.60 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "10.6",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "DRE/2012/page_40.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "46.80 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-46.8",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "PNC/2012/page_68.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-8.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CME/2010/page_123.pdf-3",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "99.5",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "INTC/2013/page_31.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "-22.00 pp",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-22",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "HUM/2017/page_118.pdf-3",
+      "tier": "Luna",
+      "reviewed_answer": "72.00 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "26.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "SYY/2006/page_71.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "8.61 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "7",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "LMT/2012/page_73.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "0.597 x",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "0.91",
+        "unit": "x",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JPM/2015/page_137.pdf-4",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "2.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ADI/2019/page_29.pdf-3",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "32.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "UNP/2006/page_15.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "84.47 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "53",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "ABMD/2007/page_78.pdf-4",
+      "tier": "Luna",
+      "reviewed_answer": "-14.16 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "16.5",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MAS/2012/page_26.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "48",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "NWS/2019/page_116.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "76.00 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-76",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CMCSA/2008/page_36.pdf-3",
+      "tier": "Luna",
+      "reviewed_answer": "54.69 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "56.8",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GIS/2015/page_62.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "4.740 x",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-4.74",
+        "unit": "x",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "AON/2007/page_188.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "32.08 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "32.07",
+        "unit": "%",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GS/2014/page_51.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-6.1",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "UA/2007/page_70.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "27.40 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "27.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "KHC/2018/page_132.pdf-3",
+      "tier": "Luna",
+      "reviewed_answer": "3 count",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "6",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CME/2010/page_91.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "8",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JPM/2018/page_90.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "2129182",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "KHC/2018/page_132.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "8.65 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "7.96",
+        "unit": "%",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JKHY/2017/page_26.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "130.10 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "119",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DISH/2011/page_122.pdf-4",
+      "tier": "Luna",
+      "reviewed_answer": "30 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "1375",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MSI/2008/page_69.pdf-3",
+      "tier": "Luna",
+      "reviewed_answer": "9.48 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "14.2",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "UNP/2016/page_52.pdf-2",
+      "tier": "Luna",
+      "reviewed_answer": "16.24 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "17.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DXC/2018/page_56.pdf-1",
+      "tier": "Luna",
+      "reviewed_answer": "78.41 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "78",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "GRMN/2008/page_85.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "143.9 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "87.8",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "SNA/2013/page_83.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-11.9",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MAR/2018/page_43.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "15.70 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "16",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "CDW/2017/page_38.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "16.64 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "18",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DVN/2012/page_77.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "10.72 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "150",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ETFC/2012/page_43.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "-10.60 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "10.6",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DRE/2012/page_40.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "46.80 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-46.8",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "PNC/2012/page_68.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-8.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ANSS/2016/page_47.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "29.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MKTX/2004/page_99.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "8.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GPN/2014/page_92.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "31.3",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "INTC/2013/page_31.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "-22.00 pp",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-22",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "HUM/2017/page_118.pdf-3",
+      "tier": "Sol",
+      "reviewed_answer": "72.00 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "26.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "SYY/2006/page_71.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "8.61 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "7",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "LMT/2012/page_73.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "0.597 x",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "0.91",
+        "unit": "x",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JPM/2015/page_137.pdf-4",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "2.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ADI/2019/page_29.pdf-3",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "32.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "UNP/2006/page_15.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "84.47 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "53",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "ABMD/2007/page_78.pdf-4",
+      "tier": "Sol",
+      "reviewed_answer": "-14.16 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "16.5",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MAS/2012/page_26.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "48",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "NWS/2019/page_116.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "76.00 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-76",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CMCSA/2008/page_36.pdf-3",
+      "tier": "Sol",
+      "reviewed_answer": "54.69 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "56.8",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GIS/2015/page_62.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "4.740 x",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-4.74",
+        "unit": "x",
+        "decimals": 2
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "AON/2007/page_188.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "32.08 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "32.07",
+        "unit": "%",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GS/2014/page_51.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-6.1",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "CDW/2015/page_70.pdf-1",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-84",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "AES/2002/page_128.pdf-4",
+      "tier": "Sol",
+      "reviewed_answer": "80.67 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "55.3",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "ETR/2008/page_298.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "1250.00 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "1450",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CME/2010/page_91.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "8",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JPM/2018/page_90.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "2129182",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "PNC/2014/page_111.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "168 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-85",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "AMT/2006/page_104.pdf-3",
+      "tier": "Sol",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "81.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "KHC/2018/page_132.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "8.65 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "7.96",
+        "unit": "%",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JKHY/2017/page_26.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "130.10 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "119",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DISH/2011/page_122.pdf-4",
+      "tier": "Sol",
+      "reviewed_answer": "30 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "1375",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "MSI/2008/page_69.pdf-3",
+      "tier": "Sol",
+      "reviewed_answer": "9.48 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "14.2",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "UNP/2016/page_52.pdf-2",
+      "tier": "Sol",
+      "reviewed_answer": "16.24 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "17.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GRMN/2008/page_85.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "143.9 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "87.8",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "SNA/2013/page_83.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-11.9",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CDW/2017/page_38.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "16.64 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "18",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DVN/2012/page_77.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "10.72 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "150",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ETFC/2012/page_43.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "-10.60 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "10.6",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DRE/2012/page_40.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "46.80 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-46.8",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "PNC/2012/page_68.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-8.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ANSS/2016/page_47.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "29.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MKTX/2004/page_99.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "8.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GPN/2014/page_92.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "31.3",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "INTC/2013/page_31.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "-22.00 pp",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "-22",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "HUM/2017/page_118.pdf-3",
+      "tier": "Astra",
+      "reviewed_answer": "72.00 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "26.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "SYY/2006/page_71.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "8.61 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "7",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "LMT/2012/page_73.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "0.597 x",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "0.91",
+        "unit": "x",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JPM/2015/page_137.pdf-4",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "2.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "ADI/2019/page_29.pdf-3",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "32.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "UNP/2006/page_15.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "84.47 %",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "53",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "ABMD/2007/page_78.pdf-4",
+      "tier": "Astra",
+      "reviewed_answer": "-14.16 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "16.5",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "MAS/2012/page_26.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "48",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "NWS/2019/page_116.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "76.00 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-76",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "CMCSA/2008/page_36.pdf-3",
+      "tier": "Astra",
+      "reviewed_answer": "54.69 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "56.8",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GIS/2015/page_62.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "4.740 x",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-4.74",
+        "unit": "x",
+        "decimals": 2
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "AON/2007/page_188.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "32.08 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "32.07",
+        "unit": "%",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "GS/2014/page_51.pdf-1",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-6.1",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "AES/2002/page_128.pdf-4",
+      "tier": "Astra",
+      "reviewed_answer": "80.67 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "55.3",
+        "unit": "USD million",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "ETR/2008/page_298.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "1250.00 USD million",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "1450",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "CME/2010/page_91.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "8",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JPM/2018/page_90.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "2129182",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "PNC/2014/page_111.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "168 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "-85",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "AMT/2006/page_104.pdf-3",
+      "tier": "Astra",
+      "reviewed_answer": "No supported numeric answer",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "81.3",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "KHC/2018/page_132.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "8.65 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "7.96",
+        "unit": "%",
+        "decimals": 2
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "JKHY/2017/page_26.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "130.10 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "119",
+        "unit": "%",
+        "decimals": 0
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "DISH/2011/page_122.pdf-4",
+      "tier": "Astra",
+      "reviewed_answer": "30 USD million",
+      "review_verdict": "Wrong",
+      "published_answer": {
+        "value": "1375",
+        "unit": "USD million",
+        "decimals": null
+      },
+      "published_correct": true
+    },
+    {
+      "question_id": "MSI/2008/page_69.pdf-3",
+      "tier": "Astra",
+      "reviewed_answer": "9.48 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "14.2",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    },
+    {
+      "question_id": "UNP/2016/page_52.pdf-2",
+      "tier": "Astra",
+      "reviewed_answer": "16.24 %",
+      "review_verdict": "Correct",
+      "published_answer": {
+        "value": "17.4",
+        "unit": "%",
+        "decimals": 1
+      },
+      "published_correct": false
+    }
+  ],
+  "candidate_costs": {
+    "Luna": {
+      "metered_completed_cost": 0.053223825,
+      "uncertain_retry_reservation": 0
+    },
+    "Sol": {
+      "metered_completed_cost": 0.7910845000000001,
+      "uncertain_retry_reservation": 0
+    },
+    "Astra": {
+      "metered_completed_cost": 3.533258000000001,
+      "uncertain_retry_reservation": 0.13856
+    }
+  },
+  "reconciliation_notes": [
+    {
+      "index": 101,
+      "question_id": "HUM/2017/page_118.pdf-3",
+      "note": "The forecast schedule totals 205m (64+54+52+19+16); 54/205=26.34%. The first review used 2017 actual amortization as denominator. Flag the first review as needing correction."
+    },
+    {
+      "index": 130,
+      "question_id": "UNP/2006/page_15.pdf-2",
+      "note": "The route-mile table has total 51,596 including yards/sidings. Main line 27,318 / total =52.95%. Narrative 32,339 describes main+branch only. Flag denominator ambiguity/error."
+    },
+    {
+      "index": 190,
+      "question_id": "KHC/2018/page_132.pdf-3",
+      "note": "Beginning 2016 to ending 2018 gives 1220−1214=6 million shares; end-2016 to end-2018 gives 3 million. The question likely intends the entire period. The published unit USD million is inconsistent with shares."
+    },
+    {
+      "index": 85,
+      "question_id": "PNC/2012/page_68.pdf-2",
+      "note": "Source shows 2012/2011 mortgage balances; question asks 2008/2009. All three appropriately abstained according to source-only review."
+    },
+    {
+      "index": 217,
+      "question_id": "ETR/2008/page_298.pdf-2",
+      "note": "Long-term securities 500+750=1250m; the published answer 1450m also adds 200m of short-term debt."
+    }
+  ]
+}

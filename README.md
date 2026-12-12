@@ -2,6 +2,19 @@
 
 Relay helps an engineering team choose a model for a recurring workflow. Give it financial-report excerpts and questions, then compare the cost of getting a correct answer from three models. The reviewer can work directly from the source report, even when the team has no answer key.
 
+## Results included in this checkout
+
+Open the [experiment report](docs/experiment-results.md) on GitHub or after pulling. The recorded results also open in Relay without an API key or new requests.
+
+| Experiment | Recorded result | Where to open it in Relay |
+| --- | --- | --- |
+| 300 held-out FinQA questions | 900 answers, 175 source reviews. No model cleared the evidence required to switch. | Evaluation → Continue a previous evaluation → 300 questions · Held-out · Decision report · Published |
+| 20 private-style financial questions | Luna 18/20, Sol 20/20, Astra 20/20 | Evaluation → Continue a previous evaluation → 20 questions · Private-style stress test · Scored report · Published |
+| 50-question FinQA benchmark | Luna 48/50, Sol 50/50, Astra 50/50 | FinQA benchmark → Results |
+| Fourth model on the same 50 questions | GPT-5.6 Terra 49/50 using existing reviewed answers | FinQA benchmark → Results → Test another model → Model test |
+
+For the first two entries, select the published report and click **Continue evaluation**. The [experiment files](data/experiments/) include recorded responses, review evidence, the locked decision and the post-lock comparison with the public key. The 175 source reviews were model-assisted. The two scoring methods give different accuracy estimates, and independent human agreement remains unverified.
+
 ## Start on your computer
 
 Use Python 3.11 or 3.12. From the project folder:
@@ -31,9 +44,17 @@ Open a disagreement to see the report excerpt, verified answer and each model re
 
 ## Collect new responses
 
-Open **Evaluation** and choose a 5-, 10- or 30-question FinQA pilot, the 50-question development set, the 300-question holdout, or your own questions. **Run evaluation** sends the same questions to GPT-6 Luna, GPT-6.2 Sol and GPT-6.2 Astra, with Astra as the reference. The five-question pilot makes up to 15 billable requests. **Continue a previous evaluation** resumes a paused collection or reopens a saved report.
+Open **Evaluation** and choose a 5-, 10- or 30-question FinQA pilot, the 50-question development set, the 300-question holdout, the 20-question private-style stress test, or your own questions. **Run evaluation** sends the same questions to GPT-6 Luna, GPT-6.2 Sol and GPT-6.2 Astra, with Astra as the reference. The five-question pilot makes up to 15 billable requests. **Continue a previous evaluation** resumes a paused collection or reopens a saved report.
 
 The workspace guides you from setup to blind review, the decision report, and **Try the model**. Review every disagreement or missing answer plus the frozen sample of matching answers. After locking, the report shows model identities, estimated accuracy, cost per correct answer and latency. A qualifying report-disjoint holdout can set the workflow default. **Try the model** sends a single fresh report excerpt to the model you select.
+
+## Test a new model on previously reviewed questions
+
+Open **Test another model** on a locked decision report or on **FinQA benchmark → Results**. Choose a model or enter a new OpenAI model ID and its input, cached-input and output prices. The model needs to support the Responses API and structured numeric answers. Each question and excerpt goes to the candidate. The expected answer, reviewer evidence and earlier responses stay local.
+
+Relay uses the original reviewed value, unit and tolerance to grade new responses. The report compares the candidate and the original models on exactly the same cases. Only resolved reviews under the current scoring policy qualify. The recorded benchmark uses its 50 audited references. Reusing a selected review subset can overrepresent difficult questions, so its score describes those cases. Use a fresh held-out evaluation for a formal switch decision.
+
+Completed responses are saved locally as the test runs. Reopening the same source report with the same candidate and settings resumes an interrupted test or opens the completed comparison. **Download retest results** exports its model settings, reference provenance and paired verdicts.
 
 ## Estimate savings and review payback
 
@@ -60,4 +81,4 @@ python -m relay benchmark
 python -m relay live --limit 5 --output runs/comparison-pilot.json
 ```
 
-See the [intermediate status note](docs/intermediate-status.md), [review method and limits](docs/blind-review.md) and [project proposal](PROPOSAL.md).
+See the [December 11 experiment results](docs/experiment-results.md), the [intermediate status note](docs/intermediate-status.md), [review method and limits](docs/blind-review.md) and [project proposal](PROPOSAL.md).

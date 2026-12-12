@@ -7,9 +7,10 @@ from filelock import Timeout
 import streamlit as st
 
 from .credentials import get_key
-from .live import (RUNS, BUDGET, budget_used, bundled, client_for,
+from .live import (PUBLISHED_RESULTS, RUNS, BUDGET, budget_used, bundled, client_for,
                    metered_call, public_questions, run_comparison, run_settings)
 from .models import MODELS, PREVIOUS_OPENAI, REFERENCE, tiers_for
+from .review import fingerprint
 
 QUESTION_SETS = {
     "5 questions · Quick pilot": ("development", 5),
@@ -17,6 +18,7 @@ QUESTION_SETS = {
     "30 questions · Larger pilot": ("development", 30),
     "50 questions · Development set": ("development", 50),
     "300 questions · Held-out evaluation": ("holdout", 300),
+    "20 questions · Private-style stress test": ("stress", 20),
 }
 
 
@@ -72,21 +74,33 @@ def parse_saved_run(content):
 
 def open_previous():
     with st.expander("Continue a previous evaluation"):
-        st.caption("Reopen runs saved on this computer or import a real run exported from Relay.")
+        st.caption("Open a published result without an API key, resume a local run, or import an exported comparison.")
         recent = {}
-        for path in sorted(RUNS.glob("comparison-*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        published = sorted(PUBLISHED_RESULTS.glob("comparison-*.json"))
+        local = sorted(RUNS.glob("comparison-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        for path in [*published, *local]:
             try:
                 run = json.loads(path.read_bytes())
                 if run["mode"] != "live":
                     continue
-                date = datetime.fromtimestamp(path.stat().st_mtime).strftime("%b %d, %H:%M")
-                status = "Ready for review or report" if is_complete(run) else "Collection paused"
-                label = f"{len(run['questions'])} questions · {status} · {date}"
+                origin = "Published" if path.parent == PUBLISHED_RESULTS else datetime.fromtimestamp(path.stat().st_mtime).strftime("%b %d, %H:%M")
+                if run["schema_version"] == 1:
+                    status = "Scored report"
+                elif is_complete(run):
+                    review_path = path.parent / ("review-" + fingerprint(run) + ".json")
+                    session = json.loads(review_path.read_bytes()) if review_path.exists() else {}
+                    status = "Decision report" if session.get("locked") else "Ready for review"
+                else:
+                    status = f"{len(run['attempts'])}/{len(run['questions'])*3} responses"
+                purpose = "Held-out" if run.get("settings", {}).get("purpose") == "holdout" else "Pilot"
+                if all(q["report_id"].startswith("synthetic/") for q in run["questions"]):
+                    purpose = "Private-style stress test"
+                label = f"{len(run['questions'])} questions · {purpose} · {status} · {origin}"
                 recent[path] = (run, label)
             except (OSError, ValueError, TypeError, KeyError):
                 continue
         if recent:
-            path = st.selectbox("Saved on this computer", list(recent), format_func=lambda p: recent[p][1])
+            path = st.selectbox("Published and local evaluations", list(recent), format_func=lambda p: recent[p][1])
             if st.button("Continue evaluation"):
                 return recent[path][0], path
         st.caption("This importer is for saved model responses. For a file containing only questions, use Question set → Upload my own questions below.")

@@ -3,7 +3,7 @@ import json
 
 import streamlit as st
 
-from relay import review_ui, workspace
+from relay import review_ui, workspace, retest_ui
 from relay.benchmark import load_run
 from relay.models import MODELS, PREVIOUS_OPENAI
 from relay.published_benchmark import benchmark_run, scored_benchmark
@@ -60,6 +60,7 @@ def show_evaluation(run, path):
     show_steps(2)
     st.header("See the decision")
     review_ui.show_report(run, session, latest)
+    retest_ui.render(run, session)
     supported_ids = {model.id for lineup in (MODELS, PREVIOUS_OPENAI) for model in lineup.values()}
     if any(attempt.model_id in supported_ids for attempt in latest.values()):
         if st.button("Try the model", type="primary"):
@@ -76,6 +77,7 @@ try:
         view = st.sidebar.radio("Benchmark view", ("Results", "Review anonymous answers"))
         if view == "Results":
             show_scored_report(scored_benchmark(), published=True)
+            retest_ui.render(benchmark_run())
         else:
             show_evaluation(benchmark_run(), None)
     elif st.session_state.get("evaluation"):

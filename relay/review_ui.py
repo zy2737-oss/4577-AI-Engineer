@@ -4,11 +4,11 @@ import json
 import math
 import streamlit as st
 from .benchmark import UNITS, Question, score, SCORING_POLICY, precision_tolerance, typed_precision, number
-from .live import ROOT, RUNS
+from .live import PUBLISHED_RESULTS, ROOT, RUNS
 from .models import MODELS, PREVIOUS_OPENAI, tiers_for
 from .published_benchmark import benchmark_key, benchmark_run
 from .review import (create_session, validate, fingerprint, check_session, record, persist_review,
-                     save, estimate, grade_numeric, can_save_choice, holdout_overlap)
+                     save, estimate, grade_numeric, grade_label, can_save_choice, holdout_overlap)
 
 
 def review_form(q, latest, session):
@@ -27,26 +27,33 @@ def review_form(q, latest, session):
     # Widgets outside a form refresh the verdict preview before any save occurs.
     prefix = "review-" + session["run_hash"][:12] + qid
     reviewer = st.text_input("Reviewer", value=previous.get("reviewer", st.session_state.get("reviewer_name", "")), key=prefix+"reviewer")
+    unsupported = st.checkbox("The excerpt does not support a unique numeric answer", value=label.get("unanswerable", False), key=prefix+"unsupported")
     a, b, c = st.columns(3)
-    value = a.text_input("Your calculated value", value=label.get("value", ""), key=prefix+"value")
-    unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label["unit"]) if label else None,
-                       placeholder="Select unit", key=prefix+"unit")
-    custom = c.checkbox("Override suggested tolerance", value=bool(label), key=prefix+"custom")
+    value = a.text_input("Your calculated value", value=label.get("value", ""), key=prefix+"value", disabled=unsupported)
+    unit = b.selectbox("Unit", list(UNITS), index=list(UNITS).index(label["unit"]) if label.get("unit") else None,
+                       placeholder="Select unit", key=prefix+"unit", disabled=unsupported)
+    custom = c.checkbox("Override suggested tolerance", value=bool(label.get("tolerance")), key=prefix+"custom", disabled=unsupported)
     error = None
     tolerance = ""
     decimals = None
     try:
-        if custom:
+        if unsupported:
+            grades = grade_label(latest, qid, aliases.values(), {"unanswerable": True})
+            tolerance = "—"
+        elif custom:
             tolerance = c.text_input("Allowed difference (±)", value=label.get("tolerance", "0"), key=prefix+"tolerance")
         else:
             decimals = typed_precision(value) if value.strip() else None
             tolerance = str(precision_tolerance(decimals, unit))
             c.caption(f"Suggested allowed difference: ±{tolerance}")
-        grades = grade_numeric(latest, qid, aliases.values(), value, unit, tolerance) if value.strip() and unit else None
+        if not unsupported:
+            grades = grade_numeric(latest, qid, aliases.values(), value, unit, tolerance) if value.strip() and unit else None
     except ValueError as exc:
         error = str(exc)
         grades = None
-    if value.strip() and unit and not error:
+    if unsupported:
+        st.caption("A correct response to an unsupported question returns null for both value and unit. Record the reason from the source.")
+    elif value.strip() and unit and not error:
         st.caption(f"Policy: {SCORING_POLICY}. Accept absolute difference ≤ {tolerance} {unit}. "
                    + (f"Declared decimal places: {decimals}. " if decimals is not None else "Explicit tolerance. ")
                    + "Counts are exact. Set precision from the question/source before inspecting model answers.")
@@ -64,6 +71,9 @@ def review_form(q, latest, session):
         raise ValueError("Enter a reviewer name and the source figures, calculation or reason for uncertainty.")
     if unresolved:
         record(session, qid, {t: "Unresolved" for t in aliases.values()}, reviewer, "Unresolved", evidence)
+    elif unsupported:
+        record(session, qid, grades, reviewer, "No supported numeric answer", evidence,
+               dict(unanswerable=True, scoring_policy=SCORING_POLICY))
     else:
         record(session, qid, grades, reviewer, f"{value} {unit}", evidence,
                dict(value=value, unit=unit, tolerance=tolerance, decimals=decimals, scoring_policy=SCORING_POLICY))
@@ -76,8 +86,17 @@ def show_report(run, session, latest):
     if any(r.get("label", {}).get("scoring_policy") != SCORING_POLICY for r in session["reviews"].values()):
         st.warning("Historical review: verdicts retain their original scoring policy. They have not been rescored under the current policy.")
     st.subheader(result["decision"])
+    unsupported_count = sum(r.get("label", {}).get("unanswerable") is True for r in session["reviews"].values())
+    if unsupported_count:
+        st.caption(f"{unsupported_count} reviewed questions lack a unique numeric answer in the supplied source. A valid abstention receives credit on these cases.")
     st.caption(f"{result['total']} questions across {result['report_clusters']} reports · "
                f"{result['reviewed']} reviewed · {result['audit_sample']}/{result['audit_population']} matching answers audited")
+    if session.get("review_provenance"):
+        with st.expander("Review methodology"):
+            provenance = session["review_provenance"]
+            st.write(provenance["method"])
+            st.caption(provenance["note"])
+            st.caption(provenance["unsupported_policy"])
     if run.get("settings", {}).get("purpose") == "benchmark":
         st.caption("Opening this recorded comparison makes zero API calls.")
     elif "new_calls" in result:
@@ -130,7 +149,7 @@ def show_report(run, session, latest):
             if is_verified:
                 st.caption("The benchmark references were checked against their source reports before collection.")
             else:
-                st.caption("Published units and rounding are provisional. Inspect discrepancies before using these figures in the study.")
+                st.caption("Published units and rounding are provisional. This check also treats an unsupported answer as a numeric failure. Inspect disagreements before using either score as a production decision.")
         else:
             st.info("No matching published key for these source questions.")
     with st.expander("Export"):
@@ -141,7 +160,9 @@ def show_report(run, session, latest):
 def load_review(run):
     latest = validate(run)
     path = RUNS / ("review-" + fingerprint(run) + ".json")
-    session = json.loads(path.read_bytes()) if path.exists() else None
+    published = PUBLISHED_RESULTS / path.name
+    source = published if published.is_file() else path
+    session = json.loads(source.read_bytes()) if source.is_file() else None
     if session is not None:
         check_session(run, session)
     return latest, path, session

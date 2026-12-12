@@ -286,6 +286,23 @@ def grade_numeric(attempts, qid, tiers, value, unit, tolerance):
 
 
 
+def grade_label(attempts, qid, tiers, label):
+    """Score a reviewed numeric answer or an explicitly unsupported question."""
+    if label.get("unanswerable") is True:
+        grades = {}
+        for tier in tiers:
+            attempt = attempts[qid, tier]
+            try:
+                answer = read_json(attempt.response)
+            except (ValueError, TypeError):
+                answer = None
+            grades[tier] = ("Correct" if not attempt.error
+                            and attempt.stop_reason not in ("max_tokens", "refusal")
+                            and answer == {"value": None, "unit": None} else "Wrong")
+        return grades
+    return grade_numeric(attempts, qid, tiers, label["value"], label["unit"], label["tolerance"])
+
+
 def persist_review(path, session, previous):
     from filelock import FileLock
     path.parent.mkdir(parents=True, exist_ok=True)
