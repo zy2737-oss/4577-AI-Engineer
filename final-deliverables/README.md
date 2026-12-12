@@ -12,22 +12,6 @@ The prototype, datasets and recorded results remain in their existing repository
 | 4. Backup demo video, **3–5 minutes** | [Watch/download MP4](../docs/media/relay-demo.mp4) | Included; approximately 3 minutes 24 seconds, 1080p with audio. |
 | 5. Technical appendix: model choices, data sources, context/prompt strategy and engineering decisions | [PDF](technical-appendix.pdf) · [Markdown](technical-appendix.md) | **9 pages**, regenerated from Markdown and audited against saved evidence. No appendix page limit is stated. |
 
-## Submission checks
-
-- [x] Product brief has four pages, an architecture diagram and technical alternatives.
-- [x] Product brief and technical appendix PDFs are generated from their Markdown sources.
-- [x] Recorded results and key technical claims checked against repository evidence.
-- [x] Presentation PDF included (11 slides).
-- [x] Pricing aligned: free Community and proposed Managed service at 20% of verified net savings.
-- [x] Submitted deck corrected: $928 after the illustrative fee, and Astra cost per correct marked unknown.
-- [x] Fresh Python 3.11 environment on this Mac installed successfully; dependency check and all 33 tests passed.
-- [x] Published benchmark, holdout and stress reports opened without credentials or API calls.
-- [x] Video fully decoded, PDF rendering checked and public GitHub access verified.
-- [ ] Rehearse on the actual presentation computer, including sound, display and links.
-- [ ] Apply slides 7 and 8 corrections to Canva if presenting from the editable deck. The repository PDF is corrected.
-
-See [audit evidence and limitations](submission-checks.md). A fresh virtual environment on this Mac is not a separate-machine or cross-platform test.
-
 ## Evidence limits
 
 The 300-question evaluation includes model-assisted source review, not established independent human consensus. Its locked review and post-lock FinQA-key scoring differ. The recorded decision does **not** authorize a model switch. One Astra retry cost remains unreconciled. The 20-question stress set is fictional, not customer-private data. See the [full experiment report](../docs/experiment-results.md).
