@@ -15,6 +15,10 @@ Open the [experiment report](docs/experiment-results.md) on GitHub or after pull
 
 For the first two entries, select the published report and click **Continue evaluation**. The [experiment files](data/experiments/) include recorded responses, review evidence, the locked decision and the post-lock comparison with the public key. The 175 source reviews were model-assisted. The two scoring methods give different accuracy estimates, and independent human agreement remains unverified.
 
+## Demo video
+
+[Watch or download the Relay demo](docs/media/relay-demo.mp4) (3 minutes 24 seconds). Download the MP4 if GitHub does not show an inline player.
+
 ## Start on your computer
 
 Use Python 3.11 or 3.12. From the project folder:
