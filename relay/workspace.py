@@ -48,6 +48,28 @@ def is_complete(run):
     return completed == {(q["id"], tier) for q in run["questions"] for tier in tiers}
 
 
+def parse_saved_run(content):
+    """Distinguish question inputs from completed run exports before inspecting fields."""
+    try:
+        run = json.loads(content)
+    except (ValueError, UnicodeError) as exc:
+        raise ValueError("Choose a valid Relay run JSON file.") from exc
+    if isinstance(run, list) or (isinstance(run, dict) and "questions" in run and not run.get("attempts")):
+        raise ValueError("This file contains questions, not completed model responses. Under Question set, select Upload my own questions and upload it there.")
+    if not isinstance(run, dict) or run.get("mode") != "live" or run.get("schema_version") not in (1, 2):
+        raise ValueError("Choose an exported live Relay comparison. For new questions, select Upload my own questions below.")
+    try:
+        if run["schema_version"] == 2:
+            from .review import validate
+            validate(run)
+        else:
+            from .benchmark import load_run
+            load_run(content)
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:
+        raise ValueError("This is not a complete valid Relay run. Resume collection on the original computer and export the completed comparison.") from exc
+    return run
+
+
 def open_previous():
     with st.expander("Continue a previous evaluation"):
         st.caption("Reopen runs saved on this computer or import a real run exported from Relay.")
@@ -67,13 +89,14 @@ def open_previous():
             path = st.selectbox("Saved on this computer", list(recent), format_func=lambda p: recent[p][1])
             if st.button("Continue evaluation"):
                 return recent[path][0], path
+        st.caption("This importer is for saved model responses. For a file containing only questions, use Question set → Upload my own questions below.")
         upload = st.file_uploader("Import a Relay run (.json)", type="json")
         if upload and st.button("Open imported run"):
-            run = json.loads(upload.getvalue())
-            if run.get("mode") != "live" or run.get("schema_version") not in (1, 2):
-                raise ValueError("Choose an exported live Relay comparison.")
-            if run["schema_version"] == 2 and not is_complete(run):
-                raise ValueError("Resume collection on the original computer and export the completed run.")
+            try:
+                run = parse_saved_run(upload.getvalue())
+            except ValueError as exc:
+                st.error(str(exc))
+                return None
             return run, None
     return None
 

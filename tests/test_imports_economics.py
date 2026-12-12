@@ -36,6 +36,19 @@ def workbook(headers, row, formula=False):
 
 
 class ImportTests(unittest.TestCase):
+    def test_question_file_in_saved_run_importer(self):
+        from relay.workspace import parse_saved_run
+        rows=parse_questions(TEMPLATE.encode(),'questions.csv')
+        for data in (rows, {'questions':rows}):
+            with self.assertRaisesRegex(ValueError,'Upload my own questions'):
+                parse_saved_run(json.dumps(data))
+        for data in ('null','42','"text"','{broken'):
+            with self.assertRaises(ValueError):
+                parse_saved_run(data)
+        from relay.published_benchmark import benchmark_run
+        run=benchmark_run()
+        self.assertEqual(parse_saved_run(json.dumps(run)),run)
+
     def test_csv_defaults_and_excel_equivalence(self):
         rows=parse_questions(TEMPLATE.encode(),'questions.csv')
         self.assertEqual(rows[0]['steps'],'Unclassified')
