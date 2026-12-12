@@ -51,4 +51,4 @@ python -m unittest discover -s tests -v
 python -m relay benchmark
 ```
 
-These commands inspect/test existing functionality; they do not request a new paid model evaluation. Running the saved benchmark reproduces its scoring, not the original model generation. A fresh-machine installation still needs to be checked before final submission.
+These commands inspect/test existing functionality; they do not request a new paid model evaluation. Running the saved benchmark reproduces its scoring, not the original model generation. A new isolated Python 3.11 environment on this Mac installed successfully and passed all 33 tests. Published reports also opened without credentials; see [audit details](submission-checks.md). A separate machine and other operating systems have not been tested.

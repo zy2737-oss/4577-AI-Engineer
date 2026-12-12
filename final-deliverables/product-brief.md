@@ -1,98 +1,99 @@
 # Relay Product Brief
 
-**Choosing a cheaper model for a recurring AI workflow, with evidence**
+IEOR E4577 | The Omnissiah's Five | December 12, 2026
 
-IEOR E4577 capstone · Haoyang (Polly) Peng, Tianhui Zeng, Zhaojie Yan, Jingrui Zhang, Zhengyuan Wu · December 12, 2026 · `main` at `5e67954`
+Haoyang (Polly) Peng, Tianhui Zeng, Zhaojie Yan, Jingrui Zhang, Zhengyuan Wu
 
----
+## 1. Product, user and decision
 
-## 1. Summary
+Relay is a local evaluation workbench that asks whether a recurring financial-report QA workflow can move to a cheaper model without exceeding an agreed quality loss. It selects at most one model per workflow; it is not a production request router.
 
-Relay is a local evaluation workbench for one decision: **can a recurring AI workflow move to a cheaper model without losing more quality than we accept?** A team runs its own questions and source excerpts on three models. Reviewers check the anonymous answers against the source, so no answer key is needed. Relay then produces a frozen report with accuracy bounds, the worst-case gap to the current model, cost per correct answer and the review effort behind it.
+The user is an AI/ML engineer. A domain reviewer checks answers against report excerpts. The proposed buyer is the VP of Engineering or budget owner. Willingness to pay and acceptable review effort have not been established by customer evidence in this repository.
 
-On a 300-question held-out financial QA test, the cheapest model cost about 1.5% as much as the reference and scored 2.7 points lower. **Relay did not authorize a switch.** The reference missed the 90% floor, and the cheap model's worst-case loss (−5.67 points) exceeded the 5-point limit. Relay recommends one model per workflow; **it is not a live router.** Based on instructor feedback, the next version will run continuously: it will watch new models and prices, re-test them on already-reviewed questions, and send a weekly report (Section 7).
+Before Relay, the engineer must assemble comparisons, labels and cost calculations, often treating an expensive model as correct. With Relay, the same questions go to three models, reviewers settle disagreements and audit a random sample of agreements, and a locked report shows whether the evidence supports a switch.
 
-## 2. Problem
+## 2. Workflow and implemented architecture
 
-Teams usually pick a strong model and keep it. In our runs, the mid tier cost 22% of the reference and the cheapest 1.5%. Switching is risky: public benchmarks do not describe one team's workflow, and most teams have no answer key, so they treat the expensive model as ground truth, even though on our holdout it was wrong on about 7% of questions. Agreeing models can also share the same mistake. Enterprise model-API spending reached an estimated $8.4B by mid-2025 ([Menlo Ventures](https://menlovc.com/2025-mid-year-llm-market-update/)); we have not sized the market for workflow-level evaluation.
+Import CSV, Excel or JSON questions with report excerpts; set the accuracy floor and allowed loss; collect responses; review anonymous answers; lock the report; inspect quality, cost and latency. A fresh question can be tried on a selected model. A new candidate can be tested against existing reviewed references.
 
-## 3. Users and buyer
+```mermaid
+flowchart TD
+    A[Questions and report excerpts] --> B[Validated import and frozen settings]
+    B --> C[Three-model runner: cache, budget, resume]
+    C --> D[Saved responses and numeric normalization]
+    D --> E[All disagreements plus sampled agreements]
+    E --> F[Anonymous source review and locked labels]
+    F --> G[Accuracy bounds, paired gap, cost and decision]
+    F --> H[New candidate tested on reused references]
+```
 
-The **user** is the AI or ML engineer who owns a recurring workflow. The **reviewer** is a domain expert, such as a financial analyst, who derives answers from the source. The **buyer** is assumed to be the VP of Engineering or platform budget owner who approves a switch. We have **not** interviewed customers for Relay, so the buyer, the willingness to pay and the acceptable review effort are untested.
+Implementation: Streamlit UI, Python evaluation modules, JSON run/review records and a local SQLite call ledger. Models receive only excerpts and questions; reference answers stay local. No PDF extraction or production gateway is implemented.
 
-## 4. Product and workflow
+<!-- pagebreak -->
 
-1. **Import** a CSV, Excel or JSON file with `report_id`, `question` and `excerpt`. Answer columns are rejected. Preview the rows, then set the accuracy floor and the maximum loss before any paid call.
-2. **Run** identical prompts on GPT-6 Luna, GPT-6.2 Sol and GPT-6.2 Astra (the reference). Calls are saved and resumable, within a $20 local budget.
-3. **Review blind.** Every disagreement goes to a queue, plus a random sample of questions where all models agree. Reviewers see the source and anonymous answers A, B and C, enter their own value and unit, preview the verdicts, save evidence, and finally lock the review.
-4. **Decide.** The report shows accuracy with a 95% interval, the paired gap to the reference with a lower bound, cost per correct answer, latency and a savings scenario. Only a qualifying held-out run can recommend a switch.
-5. **Use and re-test.** *Try the model* answers a new question. *Test another model* grades a new model on the existing reviewed answers (GPT-5.6 Terra: 49/50 for $0.18).
+## 3. Design decisions and rejected alternatives
 
-**References without a key.** The reviewer derives one value, unit and tolerance from the source, and Relay applies it to all three answers. An answer is correct within half of the last typed decimal place, inclusive (−1.6 means ±0.05), so −20.48% and −20.5% are judged alike against −20%. Percent and percentage points are separate units: a margin falling from 19.0% to 17.4% changed by −1.6 pp, a −8.4% relative change.
-
-## 5. Evidence
-
-All figures were recomputed from saved records in the repository, with no new API calls.
-
-| Study | Luna | Sol | Astra (reference) | Takeaway |
-| --- | ---: | ---: | ---: | --- |
-| **300 held-out FinQA**, locked review | 90.0% (85.0–90.0) | 92.7% (87.7–92.7) | 92.7% (87.7–92.7) | **No switch.** Reference below the floor; Luna's gap bound −5.67 pp |
-| Same 300, public key after lock | 78.0% | 80.7% | 82.3% | Scoring method shifts levels by about 10 points; the ranking holds |
-| API cost for the 300 | $0.053 | $0.791 | $3.53 + unreconciled ≤ $0.14 | Luna ≈ 1.5% of Astra |
-| 50-question FinQA benchmark | 48/50 | 50/50 | 50/50 | Rescored after feedback; not held-out |
-| 20 fictional stress questions | 18/20 | 20/20 | 20/20 | Separate check; not customer data |
-
-**Important caveat:** the 175 holdout references came from a **model-assisted source review** (GPT-5.6 Sol extracted quoted figures and arithmetic), not from independent human reviewers. Their agreement with humans has not been measured. We cannot claim that Luna or Sol is safe to adopt, or that these results transfer to other reports.
-
-**Not built:** live routing, PDF ingestion, other providers, hosted deployment, measured human review agreement. All 33 automated tests pass.
-
-## 6. Positioning
-
-Routers choose a model **per request**. Relay answers an earlier question: **is a cheaper model good enough for this workflow, and how sure are we?**
-
-| Product (vendor docs) | What it does | Relation to Relay |
+| Decision | Alternative considered | Reason and tradeoff |
 | --- | --- | --- |
-| [Amazon Bedrock Intelligent Prompt Routing](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html) | Per-request routing within one model family; documented limitation: no tuning on application-specific performance data | Relay supplies workflow-specific evidence |
-| [Microsoft Foundry model router](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works), [OpenRouter Auto](https://openrouter.ai/docs/guides/routing/routers/auto-router) | Per-request routing chosen by the vendor's router | Same distinction |
-| [Not Diamond](https://docs.notdiamond.ai/docs/offline-personalization) | Trains custom routers from a team's evaluation scores | Complementary: Relay's locked labels are such data |
-| [Martian](https://docs.withmartian.com/) | Real-time routing with side-by-side benchmarking | Overlaps on benchmarking |
+| Source-based review with agreement audits | Treat the premium model or majority vote as truth | Models can share errors. Review requires domain effort and can itself be wrong. |
+| Review disagreements plus a random agreement sample | Label every question | Saves review work; weighted estimates and audit intervals express sampling uncertainty. |
+| Inclusive numeric tolerance and separate units | Round each model answer before comparison | Avoids rounding-boundary misclassification; explicit precision and units remain essential. |
+| Workflow-level evaluation | Build a live per-request router first | Keeps scope on evidence for a switch. Production routing and monitoring remain outside the MVP. |
+| Saved results and reusable references | Repeat every call and label from scratch | Enables offline inspection and cheaper re-testing; old labels can become stale. |
 
-Relay differs in four ways: it works without an answer key, it audits agreement, it keeps the current model when the evidence is inconclusive, and it re-tests new models on reviewed answers. An API gateway, such as one from a cloud provider, is a component the team must still configure and maintain. Relay's goal is to take the model-selection work off the team entirely. We have not benchmarked Relay against these products.
+These are implementation tradeoffs, not claims that competing products lack the same capabilities.
 
-## 7. Direction from instructor feedback
+## 4. Scoring and trust
 
-On December 12, 2026, our instructor noted a large improvement over the initial version and suggested where the value lies. Relay should be **dynamic and proactive**: a cost-optimization engine for the VP who owns the AI budget, clearly different from an API gateway the team must still build around. The sellable promise is that teams **stop tracking new models and prices themselves**: Relay handles this and sends a customizable weekly report. This is instructor feedback, not customer validation; it shapes the roadmap below.
+Reviewers derive a value, unit and tolerance from source figures. Numeric correctness uses absolute error less than or equal to the declared tolerance after compatible unit conversion. One decimal place implies a half-step tolerance of 0.05. A margin moving from 19.0% to 17.4% changes by -1.6 percentage points, not -1.6 percent relative change.
 
-| Capability | Status |
-| --- | --- |
-| Re-test a new model on already-reviewed questions, with no new review | **Built**; used once (Terra: 49/50 for $0.18) |
-| Catalog of new models and current prices | Planned; prices are fixed in code today |
-| Scheduled re-tests when a model or price changes | Planned; runs are started by hand today |
-| Weekly customizable report (models tested, quality vs. floor, projected savings) | Planned |
-| A few fresh, human-reviewed questions each cycle so references stay current | Planned |
+Every disagreement or unusable answer is reviewed. Agreements are sampled because identical answers can be wrong together. Model identities are hidden in the review UI, but available in local files, so blinding is procedural. Locking preserves judgments and their provenance; it does not certify that the judgments are true.
 
-Continuous monitoring is affordable because reviews are reused. A weekly re-test of one candidate on 50 reviewed questions would cost about $0.18, under $1 per month in API charges. The fresh-question reviews are the main recurring cost.
+A formal switch requires the reference and candidate to clear the accuracy lower-bound floor, the candidate's paired gap lower bound to clear the allowed loss, and known lower cost per correct answer. Inconclusive evidence does not authorize a switch. Public FinQA exposure and review errors remain validity limits.
 
-## 8. Business model (hypotheses)
+<!-- pagebreak -->
 
-**Community — Free.** Open-source evaluation runs locally with the customer's own API key. It includes manual model comparison and basic cost and quality analysis.
+## 5. Recorded evidence
 
-**Relay Managed — Proposed.** Charge **20% of verified net savings**, rather than a fixed monthly subscription. The planned service includes proactive model and price monitoring, automated re-evaluation, reusable judgments, customizable weekly reports and continuous quality and cost monitoring. These managed capabilities are a roadmap, not a deployed service.
+| Study | Luna | Sol | Astra | Interpretation |
+| --- | --- | --- | --- | --- |
+| 50-question benchmark | 48/50 | 50/50 | 50/50 | Post-hoc rescoring; exploratory |
+| 300-question holdout, locked review | 90.0% | 92.7% | 92.7% | No switch authorized |
+| Same holdout, public key after lock | 78.0% | 80.7% | 82.3% | Different reference method |
+| 20 fictional stress questions | 18/20 | 20/20 | 20/20 | Separate controlled pilot |
 
-The budget owner is the proposed buyer. Before billing, agree on the baseline, comparable workload, verification period and deductible costs. Production savings measurement is not built, and willingness to pay is unvalidated. No verified savings means no savings-based fee; quality thresholds remain independent of revenue.
+The holdout contains 900 recorded responses across 182 reports. All 143 disagreements and 32 of 157 agreements were reviewed. The resulting 175 references were model-assisted source checks, not validated independent human consensus. Known review errors and scoring differences are retained in the evidence record.
 
-## 9. Economics
+The locked accuracy intervals are 85.0–90.0% for Luna and 87.7–92.7% for Sol and Astra. Astra's lower bound fails the 90% floor. Luna's paired gap lower bound is -5.67 percentage points, below the -5-point limit. The point estimate alone is insufficient to recommend switching.
 
-Illustrative scenario only: a cheaper model must first qualify. At 100,000 questions per month, the recorded completed-call costs imply about **$1,178 on Astra versus $18 on Luna**, or **$1,160 in monthly API savings**. Assuming this amount qualifies as the fee base, the 20% fee is **$232**, leaving **$928 before re-test and review costs**. Actual verified net savings and the fee would depend on the agreed deductions; the Astra retry cost remains unreconciled.
+Completed-call metered costs on the holdout were approximately $0.0532, $0.7911 and $3.5333. Astra also has an unreconciled retry reservation of $0.13856; this is not a verified invoice or guaranteed upper bound. Its total cost and cost per correct answer remain unknown. Source-review costs also include an unresolved call.
 
-Initial review labor is 175 questions × 3 minutes × $50/hour = **$437.50**. Including about $4.38 in comparison calls and $2.59 in model-assisted checks gives approximately **$444.47**, or **14.4 days** to recover at $928/month using a 30-day month. This excludes integration and ongoing review costs. Deducting the earlier illustrative quarterly re-evaluation reserve of about $147/month leaves about **$781/month** under that simplified fee scenario.
+Repeat testing was demonstrated with GPT-5.6 Terra: 49/50 correct on the existing audited benchmark references, with estimated API cost $0.17736. This demonstrates reuse, not a new independent holdout.
 
-The recorded holdout did not authorize a switch. Realized savings and a savings-based fee are therefore **$0**. These scenarios are not demonstrated production savings.
+## 6. Current scope and roadmap
 
-## 10. Limitations and next steps
+Built: structured imports, three-model collection, cache/resume, local budget ledger, anonymous review and audit sampling, locked decisions, savings scenarios, fresh-question trials, repeat testing and offline published reports.
 
-**Limitations.** Holdout references are model-assisted, and post-lock checks found at least two review errors, which remain in the locked report by design. Accuracy is 90–93% under the review and 78–82% under the public key. FinQA is public, so the models may have seen it. The scope is narrow (one task, one provider, English, no PDF), the audit sample is small (32 agreements), and one Astra cost is unreconciled.
+Planned: model/price monitoring, scheduled re-tests, customizable weekly reports, cross-provider support and production savings verification. New human-reviewed questions are needed to keep references current. Neither continuous monitoring nor a hosted managed service is deployed.
 
-**Next steps.** (1) Build the model-and-price catalog, scheduled re-tests and the weekly report on top of the existing re-test feature. (2) Have two team members independently review a sample of holdout references and report agreement. (3) Run one paid pilot on a team's own reports and measure reviewer minutes. (4) Test buyer and pricing hypotheses with five or more budget owners. (5) Add PDF tables and a second provider.
+<!-- pagebreak -->
 
-**Sources.** [Technical appendix](technical-appendix.md) · [Experiment results](../docs/experiment-results.md) · [Holdout plan](../data/experiments/holdout-plan.json), [decision](../data/experiments/holdout-decision.json), [validation](../data/experiments/holdout-validation.json) · [Stress test](../data/finance-stress/README.md) · [50-question benchmark](../data/finqa/benchmark50/README.md) · [Scoring policy](../docs/scoring-policy.md). Vendor pages linked above were accessed December 12, 2026.
+## 7. Business model and economics
+
+**Community — Free:** open-source local evaluation, bring-your-own API key, manual model comparison and basic cost/quality analysis.
+
+**Relay Managed — Proposed:** charge **20% of verified net savings**, with proactive model/price monitoring, automated re-evaluation, reusable judgments and customizable weekly reports. This is an unvalidated commercial hypothesis. Agree on the baseline, comparable workload, verification period and deductible costs before billing. No verified savings means no savings-based fee; quality thresholds must remain independent of revenue.
+
+Illustrative qualifying switch at 100,000 questions/month: completed-call costs imply about $1,178 for Astra versus $18 for Luna, or $1,160 in monthly API savings. If that amount qualifies as the fee base, 20% is $232, leaving **$928 before re-test and review costs**. Actual net savings and fees depend on agreed deductions and reconciled costs.
+
+Initial review labor is 175 × 3 minutes × $50/hour = $437.50. Adding about $4.38 in comparison calls and $2.59 in source checks gives a known-cost illustration of $444.47, excluding unresolved charges. At $928/month and 30 days/month, the illustrative payback is 14.4 days. Integration, ongoing review and error costs are excluded. The recorded holdout authorized no switch; no realized production saving or earned fee has been demonstrated.
+
+## 8. Limits and next steps
+
+The task is narrow: English financial excerpts, one provider and small audit/stress samples. Public questions may have appeared in training. Intervals do not account for reference-label error. Human agreement and actual reviewer minutes remain unmeasured.
+
+Next: independently audit a sample of references, reconcile unknown charges, run a private-workflow pilot, measure review effort, and interview an engineer and budget owner before validating pricing. Build proactive monitoring only with clear quality and cost controls.
+
+## Sources
+
+[Technical appendix](technical-appendix.md), [experiment report](../docs/experiment-results.md), [locked decision](../data/experiments/holdout-decision.json), [post-lock validation](../data/experiments/holdout-validation.json), [stress-set documentation](../data/finance-stress/README.md), [scoring policy](../docs/scoring-policy.md), and the implementation in [relay](../relay/). Recorded model identifiers and rates describe these saved experiments, not a fresh provider-catalog verification.

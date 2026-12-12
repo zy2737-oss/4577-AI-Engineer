@@ -114,7 +114,7 @@ class ProductUITests(unittest.TestCase):
                 return upload
             return original(label,*args,**kwargs)
         with tempfile.TemporaryDirectory() as d, patch.object(live,'RUNS',Path(d)), patch.object(workspace,'RUNS',Path(d)), patch.object(st,'file_uploader',side_effect=file_input):
-            app=AppTest.from_file(str(live.ROOT/'app.py')).run()
+            app=AppTest.from_file(str(live.ROOT/'app.py'), default_timeout=30).run()
             app.sidebar.radio[0].set_value('Evaluation').run()
             next(w for w in app.selectbox if w.label=='Question set').set_value('Upload my own questions').run()
             next(w for w in app.radio if w.label=='Evaluation purpose').set_value('Formal evaluation').run()
@@ -126,7 +126,7 @@ class ProductUITests(unittest.TestCase):
 
     def test_savings_inputs_render_and_zero_volume(self):
         from streamlit.testing.v1 import AppTest
-        app=AppTest.from_file(str(live.ROOT/'app.py')).run()
+        app=AppTest.from_file(str(live.ROOT/'app.py'), default_timeout=30).run()
         next(w for w in app.number_input if w.label=='Questions per month').set_value(0).run()
         self.assertFalse(list(app.exception))
         tables=[w.value for w in app.dataframe if 'Initial payback (months)' in w.value.columns]

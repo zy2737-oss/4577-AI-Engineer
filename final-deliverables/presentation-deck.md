@@ -6,7 +6,7 @@
 
 [Direct Canva editor link](https://www.canva.com/design/DAHdc5XfTpM/tezpDI-iawQhtMExQu7vug/edit)
 
-The supplied PDF is included as a stable snapshot. The editable deck remains in Canva; later Canva edits do not automatically update this PDF.
+The submitted PDF is a corrected snapshot: slide 7 marks Astra cost per correct as unknown; slide 8 uses $928 after the illustrative 20% fee. The editable deck remains in Canva; later Canva edits do not automatically update this PDF.
 
 ## Required coverage
 
@@ -27,3 +27,5 @@ https://github.com/zy2737-oss/4577-AI-Engineer/blob/main/docs/media/relay-demo.m
 ```
 
 The video is a workflow demonstration. Use the [recorded experiment report](../docs/experiment-results.md) for final evaluation claims; a small demo does not establish a production switch recommendation.
+
+The editable Canva deck has not received these corrections. Use this PDF or update the corresponding Canva slides before presenting.

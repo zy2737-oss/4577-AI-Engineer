@@ -6,23 +6,27 @@ The prototype, datasets and recorded results remain in their existing repository
 
 | Required deliverable | Submission material | Status |
 | --- | --- | --- |
-| 1. Working prototype, reproducible setup, evaluation set and results | [Run instructions](working-prototype.md), [application](../app.py), [pinned application dependencies](../requirements-relay.txt), [results](../docs/experiment-results.md) | Code and recorded experiments included; a fresh-machine install has not been verified as part of this packaging task. |
-| 2. Product brief: what, who, workflow, design decisions, architecture diagram and rejected alternatives; **four pages maximum** | [PDF](product-brief.pdf) · [Markdown](product-brief.md) | Updated supplied PDF is **4 pages**, meeting the page limit. An architecture diagram and explicit technical alternatives/tradeoffs still need to be included. The PDF and Markdown pricing sections have been updated; other Markdown sections remain an older draft. |
+| 1. Working prototype, reproducible setup, evaluation set and results | [Run instructions](working-prototype.md), [application](../app.py), [pinned application dependencies](../requirements-relay.txt), [results](../docs/experiment-results.md) | Fresh isolated Python 3.11 installation and keyless report checks passed on this Mac; see audit. |
+| 2. Product brief: what, who, workflow, design decisions, architecture diagram and rejected alternatives; **four pages maximum** | [PDF](product-brief.pdf) · [Markdown](product-brief.md) | **4 pages**; includes architecture and alternatives. PDF generated from Markdown. |
 | 3. Presentation deck: problem, solution, full vision, before/after user story and technical diagram | [Presentation link and checklist](presentation-deck.md) | [11-slide PDF export](presentation-deck.pdf) included alongside the Canva link. |
 | 4. Backup demo video, **3–5 minutes** | [Watch/download MP4](../docs/media/relay-demo.mp4) | Included; approximately 3 minutes 24 seconds, 1080p with audio. |
-| 5. Technical appendix: model choices, data sources, context/prompt strategy and engineering decisions | [PDF](technical-appendix.pdf) · [Markdown](technical-appendix.md) | Current local draft included; 10 pages. No appendix page limit is stated in the supplied instructions. |
+| 5. Technical appendix: model choices, data sources, context/prompt strategy and engineering decisions | [PDF](technical-appendix.pdf) · [Markdown](technical-appendix.md) | **9 pages**, regenerated from Markdown and audited against saved evidence. No appendix page limit is stated. |
 
-## Before submission
+## Submission checks
 
-- [x] Product brief PDF meets the four-page limit.
-- [ ] Include the architecture diagram and technical alternatives within the product brief.
-- [ ] Review both documents for factual accuracy and make the PDF and Markdown versions consistent. These are snapshots of locally supplied drafts, not a new independent audit of every claim.
-- [x] Include the supplied presentation PDF (`presentation-deck.pdf`, 11 slides).
-- [x] Align brief pricing with the deck: free Community and proposed Managed service at 20% of verified net savings.
-- [ ] Correct the deck's $961 after-fee example: $1,160 less 20% is $928 before re-test costs. The updated brief uses $928.
-- [ ] Reconcile the deck's definitive Astra cost-per-correct figure with the unreconciled retry cost in the experiment report.
-- [ ] Test the setup on a clean machine and open the published reports without an API key.
-- [ ] Check video playback and deck access from the presentation computer.
+- [x] Product brief has four pages, an architecture diagram and technical alternatives.
+- [x] Product brief and technical appendix PDFs are generated from their Markdown sources.
+- [x] Recorded results and key technical claims checked against repository evidence.
+- [x] Presentation PDF included (11 slides).
+- [x] Pricing aligned: free Community and proposed Managed service at 20% of verified net savings.
+- [x] Submitted deck corrected: $928 after the illustrative fee, and Astra cost per correct marked unknown.
+- [x] Fresh Python 3.11 environment on this Mac installed successfully; dependency check and all 33 tests passed.
+- [x] Published benchmark, holdout and stress reports opened without credentials or API calls.
+- [x] Video fully decoded, PDF rendering checked and public GitHub access verified.
+- [ ] Rehearse on the actual presentation computer, including sound, display and links.
+- [ ] Apply slides 7 and 8 corrections to Canva if presenting from the editable deck. The repository PDF is corrected.
+
+See [audit evidence and limitations](submission-checks.md). A fresh virtual environment on this Mac is not a separate-machine or cross-platform test.
 
 ## Evidence limits
 
@@ -30,4 +34,4 @@ The 300-question evaluation includes model-assisted source review, not establish
 
 ## Package provenance
 
-Packaged December 12, 2026 against application commit `5e67954`. The product brief PDF and presentation PDF were updated from files supplied by the user on December 12; the brief Markdown and appendix remain earlier local drafts; application code and experimental records were not changed by this packaging task. The original documents remain in the author's local `docs/` directory. Update the copies in this directory when finalizing the submission.
+Audited December 12, 2026 using application snapshot `5e67954` and the published experiment records. PDFs and Markdown in this directory are the submission copies. Original local downloads and editable Canva files are not automatically synchronized. Only test timeouts were changed in code; recorded experiments remain intact.
