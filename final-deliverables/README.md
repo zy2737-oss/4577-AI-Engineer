@@ -7,7 +7,7 @@ The prototype, datasets and recorded results remain in their existing repository
 | Required deliverable | Submission material | Status |
 | --- | --- | --- |
 | 1. Working prototype, reproducible setup, evaluation set and results | [Run instructions](working-prototype.md), [application](../app.py), [pinned application dependencies](../requirements-relay.txt), [results](../docs/experiment-results.md) | Code and recorded experiments included; a fresh-machine install has not been verified as part of this packaging task. |
-| 2. Product brief: what, who, workflow, design decisions, architecture diagram and rejected alternatives; **four pages maximum** | [PDF](product-brief.pdf) · [Markdown](product-brief.md) | Updated supplied PDF is **4 pages**, meeting the page limit. An architecture diagram and explicit technical alternatives/tradeoffs still need to be included. The Markdown is an older draft. |
+| 2. Product brief: what, who, workflow, design decisions, architecture diagram and rejected alternatives; **four pages maximum** | [PDF](product-brief.pdf) · [Markdown](product-brief.md) | Updated supplied PDF is **4 pages**, meeting the page limit. An architecture diagram and explicit technical alternatives/tradeoffs still need to be included. The PDF and Markdown pricing sections have been updated; other Markdown sections remain an older draft. |
 | 3. Presentation deck: problem, solution, full vision, before/after user story and technical diagram | [Presentation link and checklist](presentation-deck.md) | [11-slide PDF export](presentation-deck.pdf) included alongside the Canva link. |
 | 4. Backup demo video, **3–5 minutes** | [Watch/download MP4](../docs/media/relay-demo.mp4) | Included; approximately 3 minutes 24 seconds, 1080p with audio. |
 | 5. Technical appendix: model choices, data sources, context/prompt strategy and engineering decisions | [PDF](technical-appendix.pdf) · [Markdown](technical-appendix.md) | Current local draft included; 10 pages. No appendix page limit is stated in the supplied instructions. |
@@ -18,7 +18,8 @@ The prototype, datasets and recorded results remain in their existing repository
 - [ ] Include the architecture diagram and technical alternatives within the product brief.
 - [ ] Review both documents for factual accuracy and make the PDF and Markdown versions consistent. These are snapshots of locally supplied drafts, not a new independent audit of every claim.
 - [x] Include the supplied presentation PDF (`presentation-deck.pdf`, 11 slides).
-- [ ] Reconcile pricing: the supplied deck proposes 20% of savings, while the supplied brief proposes $250 per workflow/month.
+- [x] Align brief pricing with the deck: free Community and proposed Managed service at 20% of verified net savings.
+- [ ] Correct the deck's $961 after-fee example: $1,160 less 20% is $928 before re-test costs. The updated brief uses $928.
 - [ ] Reconcile the deck's definitive Astra cost-per-correct figure with the unreconciled retry cost in the experiment report.
 - [ ] Test the setup on a clean machine and open the published reports without an API key.
 - [ ] Check video playback and deck access from the presentation computer.

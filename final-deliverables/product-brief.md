@@ -75,19 +75,19 @@ Continuous monitoring is affordable because reviews are reused. A weekly re-test
 
 ## 8. Business model (hypotheses)
 
-The engineering budget owner pays for ongoing monitoring that finds savings without risking quality, and for not having to track the model market. **Proposed price, to test in a pilot: about $250 per workflow per month**, covering continuous re-tests, the weekly report and quarterly re-evaluation. A subscription fits the continuous service the instructor described. The customer pays its own API charges and supplies reviewers. *Rationale:* at an assumed 100,000 questions per month, a qualifying Luna switch on this workload saves about $1,160 per month in API spend, so the customer would keep roughly 80% of the saving. We avoid a share-of-savings fee because Relay does not meter production traffic and cannot verify savings, and because tying the fee to switches would bias recommendations. A separate pitch deck for a related routing concept proposed a 20% savings share and cited an executive interview. Neither source is in this repository, so neither is used as evidence here.
+**Community — Free.** Open-source evaluation runs locally with the customer's own API key. It includes manual model comparison and basic cost and quality analysis.
+
+**Relay Managed — Proposed.** Charge **20% of verified net savings**, rather than a fixed monthly subscription. The planned service includes proactive model and price monitoring, automated re-evaluation, reusable judgments, customizable weekly reports and continuous quality and cost monitoring. These managed capabilities are a roadmap, not a deployed service.
+
+The budget owner is the proposed buyer. Before billing, agree on the baseline, comparable workload, verification period and deductible costs. Production savings measurement is not built, and willingness to pay is unvalidated. No verified savings means no savings-based fee; quality thresholds remain independent of revenue.
 
 ## 9. Economics
 
-The table uses recorded holdout costs and the app's calculator. Assumptions: 175 reviews at 3 minutes each, $50 per reviewer hour, re-evaluation every 3 months.
+Illustrative scenario only: a cheaper model must first qualify. At 100,000 questions per month, the recorded completed-call costs imply about **$1,178 on Astra versus $18 on Luna**, or **$1,160 in monthly API savings**. Assuming this amount qualifies as the fee base, the 20% fee is **$232**, leaving **$928 before re-test and review costs**. Actual verified net savings and the fee would depend on the agreed deductions; the Astra retry cost remains unreconciled.
 
-| Questions per month | Astra API cost | Luna API cost | Gross saving if a switch qualified | Net after re-evaluation reserve |
-| ---: | ---: | ---: | ---: | ---: |
-| 10,000 | $118 | $2 | $116 | **−$31** |
-| 100,000 | $1,178 | $18 | $1,160 | $1,013 |
-| 1,000,000 | $11,778 | $177 | $11,600 | $11,453 |
+Initial review labor is 175 questions × 3 minutes × $50/hour = **$437.50**. Including about $4.38 in comparison calls and $2.59 in model-assisted checks gives approximately **$444.47**, or **14.4 days** to recover at $928/month using a 30-day month. This excludes integration and ongoing review costs. Deducting the earlier illustrative quarterly re-evaluation reserve of about $147/month leaves about **$781/month** under that simplified fee scenario.
 
-One evaluation costs $4.38 in model calls (plus $2.59 for the model-assisted review) but about $438 in assumed reviewer time, so **labor dominates**. With quarterly re-evaluation, a switch pays off only above about **12,700 questions per month**. On the real holdout no switch qualified, so the realized saving was $0; the value was avoiding an unsupported switch. Integration work and the cost of wrong answers are excluded.
+The recorded holdout did not authorize a switch. Realized savings and a savings-based fee are therefore **$0**. These scenarios are not demonstrated production savings.
 
 ## 10. Limitations and next steps
 
