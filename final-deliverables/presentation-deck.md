@@ -1,10 +1,12 @@
 # Presentation deck
 
+[Download the supplied presentation PDF — 11 slides](presentation-deck.pdf)
+
 [Open the Relay presentation in Canva](https://canva.link/31gczj2mhyueaun)
 
 [Direct Canva editor link](https://www.canva.com/design/DAHdc5XfTpM/tezpDI-iawQhtMExQu7vug/edit)
 
-The live deck remains in Canva. A fixed PDF or PPTX export is not included in this package yet. Before submitting, verify that the grader can open the link and save an export in this directory for a stable submission snapshot.
+The supplied PDF is included as a stable snapshot. The editable deck remains in Canva; later Canva edits do not automatically update this PDF.
 
 ## Required coverage
 

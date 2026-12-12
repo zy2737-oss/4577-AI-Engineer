@@ -7,16 +7,19 @@ The prototype, datasets and recorded results remain in their existing repository
 | Required deliverable | Submission material | Status |
 | --- | --- | --- |
 | 1. Working prototype, reproducible setup, evaluation set and results | [Run instructions](working-prototype.md), [application](../app.py), [pinned application dependencies](../requirements-relay.txt), [results](../docs/experiment-results.md) | Code and recorded experiments included; a fresh-machine install has not been verified as part of this packaging task. |
-| 2. Product brief: what, who, workflow, design decisions, architecture diagram and rejected alternatives; **four pages maximum** | [PDF](product-brief.pdf) · [Markdown](product-brief.md) | **Draft: packaged PDF is 5 pages.** Reduce to at most 4 pages and include an architecture diagram and explicit technical alternatives/tradeoffs before submitting. |
-| 3. Presentation deck: problem, solution, full vision, before/after user story and technical diagram | [Presentation link and checklist](presentation-deck.md) | Canva link included; a fixed PDF/PPTX export is not yet included. Verify grader access and final slide coverage. |
+| 2. Product brief: what, who, workflow, design decisions, architecture diagram and rejected alternatives; **four pages maximum** | [PDF](product-brief.pdf) · [Markdown](product-brief.md) | Updated supplied PDF is **4 pages**, meeting the page limit. An architecture diagram and explicit technical alternatives/tradeoffs still need to be included. The Markdown is an older draft. |
+| 3. Presentation deck: problem, solution, full vision, before/after user story and technical diagram | [Presentation link and checklist](presentation-deck.md) | [11-slide PDF export](presentation-deck.pdf) included alongside the Canva link. |
 | 4. Backup demo video, **3–5 minutes** | [Watch/download MP4](../docs/media/relay-demo.mp4) | Included; approximately 3 minutes 24 seconds, 1080p with audio. |
 | 5. Technical appendix: model choices, data sources, context/prompt strategy and engineering decisions | [PDF](technical-appendix.pdf) · [Markdown](technical-appendix.md) | Current local draft included; 10 pages. No appendix page limit is stated in the supplied instructions. |
 
 ## Before submission
 
-- [ ] Finalize the product brief within the four-page limit, including its architecture diagram and alternatives considered.
+- [x] Product brief PDF meets the four-page limit.
+- [ ] Include the architecture diagram and technical alternatives within the product brief.
 - [ ] Review both documents for factual accuracy and make the PDF and Markdown versions consistent. These are snapshots of locally supplied drafts, not a new independent audit of every claim.
-- [ ] Export the finalized Canva deck to `presentation-deck.pdf` or `presentation-deck.pptx` here, and confirm the before/after demo narrative, future vision and technical diagram are present.
+- [x] Include the supplied presentation PDF (`presentation-deck.pdf`, 11 slides).
+- [ ] Reconcile pricing: the supplied deck proposes 20% of savings, while the supplied brief proposes $250 per workflow/month.
+- [ ] Reconcile the deck's definitive Astra cost-per-correct figure with the unreconciled retry cost in the experiment report.
 - [ ] Test the setup on a clean machine and open the published reports without an API key.
 - [ ] Check video playback and deck access from the presentation computer.
 
@@ -26,4 +29,4 @@ The 300-question evaluation includes model-assisted source review, not establish
 
 ## Package provenance
 
-Packaged December 12, 2026 against application commit `5e67954`. The brief and appendix were copied from the existing local drafts; application code and experimental records were not changed by this packaging task. The original documents remain in the author's local `docs/` directory. Update the copies in this directory when finalizing the submission.
+Packaged December 12, 2026 against application commit `5e67954`. The product brief PDF and presentation PDF were updated from files supplied by the user on December 12; the brief Markdown and appendix remain earlier local drafts; application code and experimental records were not changed by this packaging task. The original documents remain in the author's local `docs/` directory. Update the copies in this directory when finalizing the submission.
