@@ -2,6 +2,10 @@
 
 Relay helps an engineering team choose a model for a recurring workflow. Give it financial-report excerpts and questions, then compare the cost of getting a correct answer from three models. The reviewer can work directly from the source report, even when the team has no answer key.
 
+## Final submission
+
+[Open the final deliverables folder](final-deliverables/README.md) for the prototype, product brief, presentation, demo video, technical appendix, and remaining submission checks.
+
 ## Results included in this checkout
 
 Open the [experiment report](docs/experiment-results.md) on GitHub or after pulling. The recorded results also open in Relay without an API key or new requests.
