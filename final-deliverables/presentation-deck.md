@@ -1,12 +1,12 @@
 # Presentation deck
 
-[Download the supplied presentation PDF — 11 slides](presentation-deck.pdf)
+[Download the final presentation PDF — 11 slides](Relay_Final_Deck.pdf)
 
 [Open the Relay presentation in Canva](https://canva.link/31gczj2mhyueaun)
 
 [Direct Canva editor link](https://www.canva.com/design/DAHdc5XfTpM/tezpDI-iawQhtMExQu7vug/edit)
 
-The submitted PDF is a corrected snapshot: slide 7 marks Astra cost per correct as unknown; slide 8 uses $928 after the illustrative 20% fee. The editable deck remains in Canva; later Canva edits do not automatically update this PDF.
+The submitted PDF is the final export of the Canva deck. Slide 8 uses $928 per month kept after the illustrative 20% fee. Slide 7's Astra cost of $12.71 per 1,000 correct answers excludes one unreconciled retry reservation ($0.13856); see the technical appendix, Section 11.
 
 ## Required coverage
 
@@ -27,5 +27,3 @@ https://github.com/zy2737-oss/4577-AI-Engineer/blob/main/docs/media/relay-demo.m
 ```
 
 The video is a workflow demonstration. Use the [recorded experiment report](../docs/experiment-results.md) for final evaluation claims; a small demo does not establish a production switch recommendation.
-
-The editable Canva deck has not received these corrections. Use this PDF or update the corresponding Canva slides before presenting.
