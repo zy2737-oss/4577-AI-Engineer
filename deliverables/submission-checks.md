@@ -1,5 +1,7 @@
 # Submission audit — December 12, 2026
 
+The December 13 check covers the [final deck](Relay_Final_Deck.pdf) and the links in the submission package.
+
 ## Results
 
 | Checklist item | Result | Evidence and boundary |
@@ -10,15 +12,15 @@
 | Factual consistency | PASS within repository scope | Recomputed locked holdout report exactly equals its published JSON; benchmark and stress summaries reproduce. Model-assisted review, public-key differences and unknown charges remain explicit. No independent re-review of all source answers or fresh provider catalog/pricing verification was performed. |
 | Presentation included | PASS | 11-page PDF remains included; architecture is on slide 6. |
 | Pricing alignment | PASS | Free Community; proposed Managed service at 20% of verified net savings. Verification/billing remains a roadmap. |
-| After-fee arithmetic | PASS in submitted PDF | Slide 8 now says $928 rather than $961: $1,160 × 80%. Brief uses the same illustrative fee base and flags deductions. |
-| Astra cost per correct | PASS in submitted PDF | Slide 7 now says Unknown with a note about the unreconciled retry. A local reservation is not a provider-confirmed cost or guaranteed upper bound. |
+| After-fee arithmetic | PASS | Slide 8 shows $928 per month after the proposed 20% fee on $1,160 in potential monthly savings, before re-testing costs. This scenario assumes a cheaper model qualifies. |
+| Astra cost per correct | Completed calls only | Slide 7 shows $12.71 per 1,000 correct answers based on $3.533258 for completed calls and an estimated 278 correct answers. The total cost remains unknown because one retry is unreconciled. See [technical appendix, section 11](technical-appendix.md#11-discrepancies-found). |
 | Fresh environment | PASS on this Mac | New isolated Python 3.11.2 virtual environment installed from `requirements-relay.txt`; `pip check` passed. This is not a separate clean physical machine or Windows/Linux validation. |
 | Tests | PASS | 33/33. Initial run hit a three-second Streamlit UI startup timeout. Two UI tests now specify 30 seconds; final full suite passed. Application behavior was not changed. |
 | Keyless report access | PASS | Streamlit AppTest opened the benchmark, published 300-question decision and 20-question stress report with credentials disabled and API-client creation blocked. |
 | Video integrity | PASS | Entire H.264 video and AAC stereo audio decoded without errors; 1920×1080, approximately 3:24. |
-| Deck readability and repository access | PASS | PDFs rendered and inspected; public GitHub submission folder returned HTTP 200 without authentication. |
+| Deck readability and repository access | PASS | The PDFs rendered successfully. The original submission folder was accessible without authentication during the December 12 check. |
 | Actual presentation-room rehearsal | PENDING | Speaker output, projector, live Canva access and presentation-mode clicks require the actual presentation setup. Decoding is not an audible playback test. |
-| Editable Canva synchronization | PENDING | Corrections were applied to the submitted PDF, not the editable Canva deck. Update slides 7 and 8 in Canva before presenting from Canva; use the corrected repository PDF otherwise. |
+| Presentation version | Checked | The [11-slide PDF](Relay_Final_Deck.pdf) is the submission copy exported from Canva on December 13. Later Canva edits require a new export. |
 
 ## Reproduced results
 
@@ -43,7 +45,7 @@ python -m relay benchmark
 To regenerate the two documents, install ReportLab in a separate document-build environment and run:
 
 ```sh
-python final-deliverables/tools/render_documents.py
+python deliverables/tools/render_documents.py
 ```
 
 No new paid model requests were made during this audit. The app source and recorded experiment artifacts are unchanged; only UI test timeouts and submission materials were updated.

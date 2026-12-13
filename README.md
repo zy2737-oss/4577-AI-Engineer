@@ -4,7 +4,7 @@ Relay helps an engineering team choose a model for a recurring workflow. Give it
 
 ## Final submission
 
-[Open the final deliverables folder](final-deliverables/README.md) for the prototype, product brief, presentation, demo video, technical appendix, and remaining submission checks.
+The [deliverables folder](deliverables/) contains the [product brief](deliverables/product-brief.pdf), [presentation deck](deliverables/Relay_Final_Deck.pdf) and [technical appendix](deliverables/technical-appendix.pdf). See the [setup guide](deliverables/working-prototype.md), [demo video](docs/media/relay-demo.mp4) and [submission checks](deliverables/submission-checks.md).
 
 ## Results included in this checkout
 
